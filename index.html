@@ -204,14 +204,41 @@ body.focus .anuline,body.focus .dedic{display:none}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
 
-.modebar{display:flex;gap:4px;margin:7px auto 0;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);max-width:94%}
-.modebar[hidden]{display:none}
-body.focus .modebar{display:none}
-.modebar button{flex:1;min-width:0;border:0;background:none;color:var(--muted);border-radius:999px;padding:5px 10px;font:500 13px Mukta,sans-serif;cursor:pointer;white-space:nowrap;display:flex;gap:5px;align-items:baseline;justify-content:center}
-.modebar button b{font:600 15px 'Cormorant Garamond',serif;color:var(--gold)}
-.modebar button.on{background:linear-gradient(180deg,var(--btn1),var(--btn2));color:var(--btnInk);font-weight:600}
-.modebar button.on b{color:var(--btnInk)}
-body.bigtxt .modebar button{font-size:15.5px}
+.modecard{position:relative;margin:6px auto 0;width:min(90%,420px);padding:0 2px}
+.modecard::before{content:"";position:absolute;inset:-14px -10px auto;height:120px;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 0,rgba(255,170,60,.13),transparent 75%)}
+body.focus .modecard{display:none}
+.mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(242,184,75,.38);border-bottom:1px solid rgba(242,184,75,.38);padding:7px 0 6px}
+.mcols div{text-align:center;min-width:0}
+.mcols div+div{border-left:1px solid rgba(242,184,75,.24)}
+.mcols small{display:block;font:500 10.5px Mukta,sans-serif;letter-spacing:.12em;color:var(--muted)}
+html[lang=hi] .mcols small{letter-spacing:.04em;font-size:11.5px}
+.mcols b{font:600 23px/1.15 'Cormorant Garamond',serif;color:var(--mantra);font-variant-numeric:lining-nums;white-space:nowrap}
+.mtabs{display:flex;justify-content:center;gap:18px;margin-top:8px}
+.mtabs[hidden]{display:none}
+.mtabs button{border:0;background:none;color:var(--muted);font:500 13.5px Mukta,sans-serif;padding:2px 2px 4px;border-bottom:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.mtabs button b{font:600 15px 'Cormorant Garamond',serif;margin-left:4px;color:inherit}
+.mtabs button.on{color:var(--mantra);border-bottom-color:var(--gold);font-weight:600}
+.mline{display:block;width:100%;border:0;background:none;color:var(--muted);font:400 12.5px/1.3 Mukta,sans-serif;padding:5px 6px 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.mline b{color:var(--gold);font:600 14px 'Cormorant Garamond',serif}
+.mline:empty{display:none}
+.mlive{display:flex;justify-content:center;gap:12px;margin-top:6px;cursor:pointer}
+.mlive:empty{display:none}
+.mlive div{display:flex;flex-direction:column;align-items:center;gap:0;font:500 10.5px Mukta,sans-serif;color:var(--muted);max-width:56px}
+.mlive span{max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlive svg{width:38px;height:46px;overflow:visible}
+.mlive .fl,.symgrid .fl{transform-origin:0 0;animation:flick 1.3s ease-in-out infinite alternate}
+.symgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.symgrid button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px 6px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 12.5px Mukta,sans-serif}
+.symgrid button.sel{border:2px solid var(--gold);background:rgba(242,184,75,.1)}
+.symgrid svg{width:52px;height:62px}
+.mlive .more{font:600 12px Mukta,sans-serif;color:var(--gold);align-self:center}
+body.bigtxt .mtabs button{font-size:16px}
+body.bigtxt .mline{font-size:14.5px}
+body.bigtxt .mcols b{font-size:27px}
+#anuLine,#dedic,#gStrip,#statline{display:none!important}
+.brand span{white-space:nowrap}
+.count .of{letter-spacing:.06em;font-size:11.5px}
 .split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .split div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
 .split b{display:block;font:600 22px/1.1 'Cormorant Garamond',serif;color:var(--gold)}
@@ -256,6 +283,8 @@ body.bigtxt .gstrip,body.bigtxt .anuline{font-size:15px}
 .calday{font-size:13.5px;color:var(--ink);min-height:20px;margin:8px 2px 0;line-height:1.45}
 .calday small{color:var(--muted)}
 .row2.wrap{flex-wrap:wrap}
+.seg.occ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg.occ button{white-space:normal;line-height:1.2;padding:9px 4px;min-width:0}
 /* tithi list */
 .tnext{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-top:6px}
 .tnext svg{width:54px;height:54px;flex:none}
@@ -431,7 +460,7 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
     <span class="translit"><span id="translit">Radhe Radhe</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
   </button>
   <div class="statline" id="statline"></div>
-  <div class="modebar" id="modeBar" hidden></div>
+  <div class="modecard" id="modeBar"><div class="mcols" id="mCols"></div><div class="mtabs" id="mTabs"></div><button class="mline" id="mLine"></button><div class="mlive" id="mLive"></div></div>
   <div class="dedic" id="dedic" hidden></div>
   <button class="anuline" id="anuLine" hidden></button>
   <button class="anuline tline" id="tithiLine" hidden></button>
@@ -743,6 +772,9 @@ hi:{brand:'नाम जप',help:'उपयोग कैसे करें',so
 };
 
 Object.assign(T.en,{
+ symT:'My jyoti',symNote:'This is how you appear on everyone\'s screen while you chant. The flame grows with today\'s malas; a lotus seat shows sanyam mode, a garland a 7-day streak, a halo today\'s first place.',sym_diya:'Clay diya',sym_kalash:'Kalash',sym_shankh:'Shankh',sym_kamal:'Kamal',sym_om:'Om',sym_mor:'Mor pankh',sym_pital:'Brass diya',sym_tulsi:'Tulsi',sym_rudraksh:'Rudraksh',
+ cToday:'TODAY',cSank:'SANKALP',cStreak:'STREAK',moreLive:'+{n}',
+ ctxNiji:'🙏 Private jap today <b>{b}</b> naam',ctxAnu:'🪔 Day <b>{d}</b>/{n} · today <b>{b}</b> / {t}',ctxAnuDone:'🪔 Anushthan complete · {total} naam 🙏',ctxOffered:'🙏 {f}',
  snT:'Sanyam mode',snNote:'For calm jap with feeling. Each naam should take at least the time below; it is set from your mantra.',snOff:'Off',snSoft:'Gentle reminder',snLock:'Strict lock',snSec:'At least {s} s per naam',snAuto:'From mantra',snToast:'Slowly, with feeling 🙏',snToastS:'Take each naam fully · at least {s} s',snLockT:'Slowly…',snBadge:'Sanyam mode on',
  mNiji:'Private',mAnu:'Anushthan',mGroup:'Group',todayBy:'Today, by jap',paceT:'Pace',paceMala:'Average mala (7 days)',paceNaam:'Per naam',paceLast:'Last mala',paceToday:'Average mala today',paceNone:'Complete a mala to see your pace. Pauses over 20 seconds are not counted.',paceIn:'This mala took {d}',
  nightT:'Night mode',nOff:'Off',nOn:'On',nAuto:'Auto (9 pm–5 am)',bigL:'Big letters',bigS:'Larger count and text, easier for elders',
@@ -772,6 +804,9 @@ Object.assign(T.en,{
  shareCard:'Send card'
 });
 Object.assign(T.hi,{
+ symT:'मेरी ज्योति',symNote:'जप करते समय आप सबकी स्क्रीन पर ऐसे दिखेंगे। आज की मालाओं के साथ लौ बड़ी होती है; कमल का आसन = संयम मोड, गेंदे की माला = 7 दिन लगातार, सुनहरा घेरा = आज पहला स्थान।',sym_diya:'मिट्टी का दीया',sym_kalash:'कलश',sym_shankh:'शंख',sym_kamal:'कमल',sym_om:'ॐ',sym_mor:'मोर पंख',sym_pital:'पीतल दीया',sym_tulsi:'तुलसी',sym_rudraksh:'रुद्राक्ष',
+ cToday:'आज',cSank:'संकल्प',cStreak:'लगातार',moreLive:'+{n}',
+ ctxNiji:'🙏 आज निजी जप <b>{b}</b> नाम',ctxAnu:'🪔 दिन <b>{d}</b>/{n} · आज <b>{b}</b> / {t}',ctxAnuDone:'🪔 अनुष्ठान पूर्ण · {total} नाम 🙏',ctxOffered:'🙏 {f}',
  snT:'संयम मोड',snNote:'शांत, भाव से जप के लिए। हर नाम में कम से कम नीचे लिखा समय लगना चाहिए; यह आपके मंत्र से अपने-आप तय होता है।',snOff:'बंद',snSoft:'प्यार से टोकना',snLock:'सख़्त ताला',snSec:'हर नाम कम से कम {s} से',snAuto:'मंत्र से',snToast:'धीरे, भाव से 🙏',snToastS:'हर नाम पूरा लें · कम से कम {s} सेकंड',snLockT:'धीरे…',snBadge:'संयम मोड चालू',
  mNiji:'निजी',mAnu:'अनुष्ठान',mGroup:'समूह',todayBy:'आज, जप के हिसाब से',paceT:'गति',paceMala:'औसत एक माला (7 दिन)',paceNaam:'एक नाम में',paceLast:'पिछली माला',paceToday:'आज की औसत माला',paceNone:'एक माला पूरी करें, फिर आपकी गति दिखेगी। 20 सेकंड से लंबा रुकना नहीं गिना जाता।',paceIn:'यह माला {d} में हुई',
  nightT:'रात का मोड',nOff:'बंद',nOn:'चालू',nAuto:'अपने-आप (रात 9 – सुबह 5)',bigL:'बड़े अक्षर',bigS:'बड़ी गिनती और अक्षर, बुज़ुर्गों के लिए आसान',
@@ -819,7 +854,7 @@ const MANTRAS=[
 const KEY='naamjap.v1';
 const DEF={lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
-  amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sanyam:'off',sanyamSec:0,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
+  amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')S=Object.assign(S,j);}catch(e){}
 if(!S.hist||typeof S.hist!=='object')S.hist={};
@@ -1031,10 +1066,15 @@ function iosTick(){try{if(!hapLbl){const i=document.createElement('input');i.typ
   i.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';const l=document.createElement('label');l.htmlFor='hapSw';l.setAttribute('aria-hidden','true');
   l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l.addEventListener('click',e=>e.stopPropagation());document.body.append(i,l);hapLbl=l;}
   hapLbl.click();}catch(e){}}
+// Safari plays the tick only inside a touch's own start/end event, so a bead pulled while the thumb is moving
+// ticks the moment the thumb lifts (and the turn at the Meru gives a second tick)
+let hapPend=0;const GEST={pointerdown:1,pointerup:1,touchstart:1,touchend:1,click:1,keydown:1,mousedown:1,mouseup:1};
 const buzz=p=>{if(!S.haptic)return;
   if(navigator.vibrate){try{navigator.vibrate(p)}catch(e){}return;}
-  if(!IOS)return;const a=Array.isArray(p)?p:[p];let t=0;
-  a.forEach((d,i)=>{if(i%2===0){if(t===0)iosTick();else setTimeout(iosTick,t);}t+=d;});};
+  if(!IOS)return;const n=Array.isArray(p)?Math.ceil(p.length/2):1,ev=window.event;
+  if(ev&&GEST[ev.type]){iosTick();if(n>1)hapPend=Math.max(hapPend,n-1);}else hapPend=Math.max(hapPend,n);};
+function flushHap(){if(!hapPend||!IOS)return;iosTick();hapPend--;}
+['touchend','pointerup','touchstart'].forEach(ty=>document.addEventListener(ty,flushHap,{passive:true}));
 
 /* ================= wake lock ================= */
 let wl=null;
@@ -1326,7 +1366,7 @@ function updateUI(){
   $('#n').textContent=S.n;
   $('#of').textContent=S.n>=BEADS?t('malaDone'):t('of',{m:td.m+1});
   $('#dir').textContent=S.n>=BEADS?t('turning'):t(S.turned?'dirUp':'dirDown');
-  $('#hint').innerHTML=t(S.turned?'hintUp':'hintDown');
+  $('#hint').innerHTML=S.total>=1080?'':t(S.turned?'hintUp':'hintDown');
   $('#statline').innerHTML=t('stat',{m:td.m,t:effT(),b:fmt(td.b),s:st,d:t(st===1?'dayOne':'dayMany')});
   $('#bUndo').disabled=busy||S.n<=0;
   renderAnuLine();renderDedic();renderTithiLine();applyNight();renderModeBar();
@@ -1630,7 +1670,7 @@ function mockBackend(){   // ?demo=1 : sample members so the group screens can b
   };
   function seed(code){members[code]=members[code]||{};names.forEach((n,i)=>{const td=200+i*317;
     members[code]['u'+i]={name:n,today:td,malas:Math.floor(td/108),day:dkey(),total:td*7+i*911,streak:3+i,lastMs:i<2?Date.now():Date.now()-3600e3,
-      wkKey:weekKey(),wkB:td*5+i*300,wkM:Math.floor((td*5+i*300)/108),moKey:monthKey(),moB:td*18+i*900,moM:Math.floor((td*18+i*900)/108),pace:[260,410,95,520,340][i],sanyam:i===1||i===3};});
+      wkKey:weekKey(),wkB:td*5+i*300,wkM:Math.floor((td*5+i*300)/108),moKey:monthKey(),moB:td*18+i*900,moM:Math.floor((td*18+i*900)/108),pace:[260,410,95,520,340][i],sanyam:i===1||i===3,sym:['kalash','pital','shankh','kamal','tulsi'][i],streak:[9,2,12,4,1][i]};});
     members[code].old1={name:'Anita',today:0,malas:0,day:'2026-11-20',total:3240,streak:0,lastMs:Date.now()-20*864e5};
     members[code].old2={name:'Ramesh',today:0,malas:0,day:'2026-11-02',total:1080,streak:0,lastMs:Date.now()-40*864e5};
     const now=Date.now();msgs[code]=[
@@ -1656,7 +1696,7 @@ const monthKey=()=>dkey().slice(0,7)+'-01';
 function sumFrom(from,k){let b=0,m=0;const to=dkey();for(const d in S.hist)if(d>=from&&d<=to){const x=k?part(S.hist[d],k):S.hist[d];b+=+x.b||0;m+=+x.m||0;}return{b,m};}
 function paceFrom(from){let s=0,c=0;for(const d in S.hist)if(d>=from){s+=+S.hist[d].ts||0;c+=+S.hist[d].tc||0;}return c?s/c:0;}
 const weekAgo=()=>{const d=new Date();d.setDate(d.getDate()-6);return dkey(d);};
-function periodRow(){const w=sumFrom(weekKey(),'g'),mo=sumFrom(monthKey(),'g');return{wkKey:weekKey(),wkB:w.b,wkM:w.m,moKey:monthKey(),moB:mo.b,moM:mo.m,pace:Math.round(paceFrom(weekAgo())),sanyam:S.sanyam!=='off'};}
+function periodRow(){const w=sumFrom(weekKey(),'g'),mo=sumFrom(monthKey(),'g');return{wkKey:weekKey(),wkB:w.b,wkM:w.m,moKey:monthKey(),moB:mo.b,moM:mo.m,pace:Math.round(paceFrom(weekAgo())),sanyam:S.sanyam!=='off',sym:S.sym||'diya'};}
 async function gPush(){
   clearTimeout(gTimer);gTimer=null;
   if(!S.gCode||!gDirty||!GB)return;gDirty=false;const td=today();
@@ -1697,6 +1737,7 @@ function checkGoal(before){
 }
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function renderStrip(){
+  renderModeBar();
   const st=$('#gStrip');if(!st)return;
   if(!S.gCode||!gGroup){st.hidden=true;return;}
   st.hidden=false;st.innerHTML='';
@@ -1742,6 +1783,11 @@ function renderGroup(){
     if(gTab==='prayer'){const pa=el('div');pa.id='prArea';B.append(pa);renderPrayers();updateBadge();return;}
     const ss=el('div');ss.id='sessArea';B.append(ss);renderSession();
     const live=el('div');live.id='gLiveArea';B.append(live);gLive();updateBadge();
+    B.append(el('h3',null,t('symT')));const sg=el('div','symgrid');
+    const drawSym=()=>{sg.innerHTML='';const me={id:GB&&GB.uid,day:dkey(),malas:today().m,sanyam:S.sanyam!=='off',streak:streak()};
+      SYMS.forEach(k=>{const b=el('button',(S.sym||'diya')===k?'sel':'');b.innerHTML=jyoti({...me,sym:k},false);b.append(el('span',null,t('sym_'+k)));
+        b.onclick=()=>{S.sym=k;save();drawSym();gDirty=true;gPush();renderModeBar();};sg.append(b);});};
+    drawSym();B.append(sg,el('p','note',t('symNote')));
     const ft=el('div','gfoot');
     const en=el('button','btn',t('editName'));en.onclick=()=>{const f=$('#gEdit');f.hidden=!f.hidden;$('#gEditIn').value=S.gName;$('#gEditIn').dataset.mode='name';};ft.append(en);
     if(GB&&gGroup.createdBy===GB.uid){const cg=el('button','btn',t('changeGoal'));
@@ -2174,8 +2220,8 @@ function renderPrayers(){
     c.append(row);A.append(c);});
   A.append(el('h3',null,t('prAdd')));
   A.append(el('h3',null,t('occT')));
-  const oc=el('div','seg');let occ='none';const dro=()=>seg(oc,OCC.map(k=>[k,t('occ_'+k)]),occ,v=>{occ=v;dro();});dro();A.append(oc);
-  const fi=el('input','field');fi.maxLength=80;fi.placeholder=t('prForPh');fi.style.marginTop='10px';fi.addEventListener('keydown',e=>e.stopPropagation());A.append(fi);
+  const oc=el('div','seg occ');let occ='none';const dro=()=>seg(oc,OCC.map(k=>[k,t('occ_'+k)]),occ,v=>{occ=v;dro();});dro();A.append(oc);
+  const fi=el('input','field');fi.maxLength=80;fi.placeholder=t('prForPh');fi.style.cssText='margin-top:10px;width:100%;display:block';fi.addEventListener('keydown',e=>e.stopPropagation());A.append(fi);
   A.append(el('h3',null,t('occDate')));
   const di=el('input','field');di.type='date';di.min=dkey();di.style.maxWidth='200px';di.addEventListener('keydown',e=>e.stopPropagation());A.append(di);
   A.append(el('h3',null,t('prTarget')));
@@ -2192,12 +2238,101 @@ let gPendingCode=null;
   try{history.replaceState(null,'',location.pathname+(DEMO?'?demo=1':''));}catch(e){}}})();
 
 /* ================= v2: niji / anushthan / samooh ================= */
+/* each member's own jyoti: a symbol they choose, a colour of their own, a flame that grows with today's malas,
+   a lotus seat for sanyam mode, a marigold garland for a 7-day streak and a halo for today's first place */
+/* each member's own jyoti: a symbol they choose, drawn like the real thing, in a finish of their own;
+   the flame grows with today's malas, a lotus seat shows sanyam mode, a marigold garland a 7-day streak,
+   a golden halo today's first place */
+const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraksh'];
+// finishes: [light, mid, dark] for the metal or clay
+const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
+  ['#ffd0b0','#e07a4a','#7a3418'],['#fbe7a9','#c99a3a','#6b4a12'],['#f7d7c4','#c9826a','#704030'],['#e8d9b8','#a88d55','#54441f']];
+const hashId=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);};
+let jid=0;
+function flame(u,x,y,s){return`<g transform="translate(${x} ${y}) scale(${s})">
+  <ellipse cx="0" cy="-9" rx="11" ry="14" fill="url(#g${u})" opacity=".85"><animate attributeName="opacity" values=".7;.95;.75;.9;.7" dur="2.6s" repeatCount="indefinite"/></ellipse>
+  <g class="fl"><path d="M0-22C-5.5-13-6-6-3.4-1.5Q0 1.5 3.4-1.5C6-6 5.5-13 0-22z" fill="url(#f${u})"/>
+  <path d="M0-14C-2.4-8.5-2.4-4.5-1.2-2.4Q0-1 1.2-2.4C2.4-4.5 2.4-8.5 0-14z" fill="#fffbe8"/>
+  <ellipse cx="0" cy="-1.6" rx="1.6" ry="1.4" fill="#7fb6ff" opacity=".8"/></g>
+  <path d="M0-1.5v3" stroke="#2a1a10" stroke-width=".9"/></g>`;}
+function defs(u,c){const [l,m,d]=c;return`<defs>
+  <radialGradient id="g${u}" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset=".55" stop-color="#ff9a2e" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a12" stop-opacity="0"/></radialGradient>
+  <linearGradient id="f${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a12" stop-opacity=".2"/><stop offset=".35" stop-color="#ff9a1f"/><stop offset=".75" stop-color="#ffd04a"/><stop offset="1" stop-color="#fff2b0"/></linearGradient>
+  <linearGradient id="m${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".45" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>
+  <linearGradient id="v${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>
+  <radialGradient id="p${u}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f3ece0"/><stop offset="1" stop-color="#bfb3a0"/></radialGradient>
+  <radialGradient id="r${u}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#d98a55"/><stop offset=".6" stop-color="#7a3418"/><stop offset="1" stop-color="#3a1208"/></radialGradient>
+  <linearGradient id="k${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3e6"/><stop offset=".6" stop-color="#f06fa6"/><stop offset="1" stop-color="#b83a74"/></linearGradient></defs>`;}
+function symSvg(sym,c,u){const D=defs(u,c);
+  if(sym==='pital')return D+`<ellipse cx="20" cy="38" rx="9" ry="2.4" fill="url(#v${u})"/><path d="M17 38q3-7 0-10h6q-3 3 0 10z" fill="url(#m${u})"/>
+    <path d="M6 24q14 12 28 0q-2-3-14-3t-14 3z" fill="url(#m${u})"/><path d="M6 24q14 3 28 0" stroke="${c[0]}" stroke-width="1" fill="none" opacity=".8"/>`+flame(u,20,23,1);
+  if(sym==='kalash')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".35"/>
+    ${[[-9,-6,-34],[-4,-9,-14],[4,-9,14],[9,-6,34]].map(([x,y,r])=>`<path d="M${20+x} ${13+y}q-3 6 0 8q3-2 0-8z" fill="#3f9a4a" transform="rotate(${r} ${20+x} ${17+y})"/>`).join('')}
+    <ellipse cx="20" cy="8" rx="5.5" ry="6" fill="url(#r${u})"/><path d="M16 5q4-3 8 0" stroke="#e0a060" stroke-width=".8" fill="none"/>
+    <path d="M12 15h16l-1.6 2.6q8 5 4.6 14q-2.6 6.4-11 6.4t-11-6.4q-3.4-9 4.6-14z" fill="url(#m${u})"/>
+    <path d="M11.5 22h17" stroke="#d81e2c" stroke-width="1.6"/><path d="M12.6 24h14.8" stroke="#ffcc33" stroke-width=".8"/>
+    <path d="M17 29l3-3 3 3-3 3z" fill="#d81e2c"/><ellipse cx="15" cy="27" rx="1.6" ry="4" fill="#fff" opacity=".35"/>`;
+  if(sym==='shankh')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".3"/>
+    <path d="M7 27q1-15 16-17q9-1 10 7q-1 11-15 14q-7 1.5-11-4z" fill="url(#p${u})"/>
+    <path d="M23 10q6 1 5 8t-9 8q-4 0-4-4q0-4 4-5" stroke="#c9a98a" stroke-width="1.4" fill="none"/>
+    <path d="M7 27l-4 6 8-2" fill="url(#p${u})"/><path d="M12 22q6 4 14-2" stroke="#d9c4a8" stroke-width=".8" fill="none"/>
+    <path d="M28 15q2 1 1 3" stroke="#e8a3a3" stroke-width="2" fill="none" opacity=".7"/>`;
+  if(sym==='kamal')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".3"/>
+    <path d="M20 30q-12 0-17-6q8-3 17 6zM20 30q12 0 17-6q-8-3-17 6z" fill="#3f9a4a"/>
+    <path d="M20 29q-10-2-12-12q9 2 12 12zM20 29q10-2 12-12q-9 2-12 12z" fill="url(#k${u})"/>
+    <path d="M20 29q-6-4-5-15q6 5 5 15zM20 29q6-4 5-15q-6 5-5 15z" fill="url(#k${u})" opacity=".95"/>
+    <path d="M20 29q-3-8 0-18q3 10 0 18z" fill="#ffe3ef"/><circle cx="20" cy="27" r="1.6" fill="#ffcc33"/>`;
+  if(sym==='om')return D+`<circle cx="20" cy="20" r="17" fill="url(#g${u})" opacity=".55"/><circle cx="20" cy="20" r="14" fill="none" stroke="url(#m${u})" stroke-width="1.4"/>
+    <text x="20" y="28" text-anchor="middle" font-size="22" font-family="'Tiro Devanagari Hindi',serif" fill="url(#m${u})" stroke="#3a1a08" stroke-width=".3">ॐ</text>`;
+  if(sym==='mor')return D+`<path d="M20 4q14 12 1 30q-15-16-1-30z" fill="#1d6b5f"/>
+    ${Array.from({length:9},(_,k)=>`<path d="M20 ${8+k*3}q${-9+k*.4} ${-1} ${-11+k*.6} ${2}M20 ${8+k*3}q${9-k*.4} ${-1} ${11-k*.6} ${2}" stroke="#2f9a7f" stroke-width=".7" fill="none" opacity=".8"/>`).join('')}
+    <ellipse cx="20" cy="14" rx="6.4" ry="8" fill="#2fb08a"/><ellipse cx="20" cy="14.6" rx="4.6" ry="6" fill="#2a5fc8"/><ellipse cx="20" cy="15" rx="2.6" ry="3.6" fill="#0e1d48"/>
+    <ellipse cx="19.4" cy="13.8" rx="1" ry="1.3" fill="#c9e3ff"/><path d="M20 30v8" stroke="#9cc9b8" stroke-width="1.2"/>`;
+  if(sym==='tulsi')return D+`<path d="M11 38h18l-2-11H13z" fill="url(#m${u})"/><path d="M10 27h20v-2H10z" fill="url(#v${u})"/>
+    <path d="M17 31l3-3 3 3-3 3z" fill="#fff3d0" opacity=".7"/>
+    <g stroke="#2f7a3a" stroke-width="1.1" fill="none"><path d="M20 25V6M20 18l-6-5M20 13l6-5M20 21l5-3"/></g>
+    <g fill="#4fae5a">${[[14,13,-30],[13,11,-50],[26,8,30],[27,6,50],[25,18,30],[20,6,0],[18,5,-20],[22,5,20]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.5" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>
+    <g fill="#8a5aa8">${[[20,3],[21,4],[19,4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9"/>`).join('')}</g>`;
+  if(sym==='rudraksh')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".25"/><circle cx="20" cy="20" r="12" fill="url(#r${u})"/>
+    ${[0,1,2,3,4].map(k=>`<path d="M20 8q${-7+k*3.5} 12 0 24" stroke="#2a0c04" stroke-width="1.1" fill="none" opacity=".75"/>`).join('')}
+    <circle cx="20" cy="20" r="12" fill="none" stroke="#e0a060" stroke-width=".6" stroke-dasharray="1 1.4" opacity=".6"/><ellipse cx="16" cy="14" rx="3" ry="2" fill="#fff" opacity=".2"/>
+    <path d="M20 8V3M20 32v5" stroke="#d81e2c" stroke-width="1.4"/>`;
+  // clay diya
+  return D+`<path d="M5 27q15 12 30 0q-3-4-15-4t-15 4z" fill="url(#m${u})"/><path d="M5 27q15 4 30 0" stroke="${c[0]}" stroke-width="1" fill="none" opacity=".9"/>
+    <path d="M33 26q4-1 5-3q-3 0-6 2z" fill="url(#m${u})"/>
+    <path d="M10 30q10 5 20 0" stroke="${c[2]}" stroke-width=".6" fill="none" opacity=".6"/>`+flame(u,20,26,1.05);}
+function jyoti(m,rank1){const sym=SYMS.includes(m.sym)?m.sym:'diya',c=sym==='pital'?['#fff0b0','#d9a531','#7a5212']:JPAL[hashId(m.id)%JPAL.length],u='j'+(++jid),td=m.day===dkey()?(+m.malas||0):0;
+  const sc=(.84+Math.min(1,td/21)*.3).toFixed(2);
+  let x=`<svg viewBox="0 0 40 48" aria-hidden="true"><g transform="translate(20 22) scale(${sc}) translate(-20 -22)">${symSvg(sym,c,u)}</g>`;
+  if(rank1)x+=`<circle cx="20" cy="21" r="19" fill="none" stroke="#ffd36b" stroke-width="1.3" stroke-dasharray="2 2.6" opacity=".95"><animateTransform attributeName="transform" type="rotate" from="0 20 21" to="360 20 21" dur="24s" repeatCount="indefinite"/></circle>`;
+  if(m.sanyam===true)x+=`<path d="M10 44q10-7 20 0q-10 3.5-20 0z" fill="#f2a6c4"/><path d="M14 44q6-6 12 0" fill="#f7c4d8"/><path d="M18 44q2-4 4 0" fill="#fff0f6"/>`;
+  if((+m.streak||0)>=7)x+=[8,12,16,20,24,28,32].map((cx,i)=>`<circle cx="${cx}" cy="${41+Math.sin(i*.9)*1.3}" r="2" fill="${i%2?'#ff8a1f':'#ffc23d'}"/>`).join('');
+  return x+'</svg>';}
 function renderModeBar(){
-  const B=$('#modeBar');if(!B)return;const av=[['niji','mNiji','n']];
-  if(S.anu)av.push(['anu','mAnu','a']);if(S.gCode)av.push(['group','mGroup','g']);
-  if(av.length<2){B.hidden=true;return;}B.hidden=false;B.innerHTML='';const cur=curMode(),td=today();
-  av.forEach(([id,lb,k])=>{const b=el('button',id===cur?'on':'');b.append(document.createTextNode(t(lb)),el('b',null,fmt(part(td,k).b)));
-    b.onclick=()=>{S.mode=id;save();updateUI();buzz(10);};B.append(b);});
+  const C=$('#modeBar'),Tb=$('#mTabs'),L=$('#mLine'),Cl=$('#mCols'),Lv=$('#mLive');if(!C)return;
+  const td=today(),st=streak();
+  Cl.innerHTML='';[[fmt(td.b),'cToday'],[td.m+'/'+effT(),'cSank'],[String(st),'cStreak']].forEach(([v,k])=>{const d=el('div');d.append(el('small',null,t(k)),el('b',null,v));Cl.append(d);});
+  const av=[['niji','mNiji','n']];if(S.anu)av.push(['anu','mAnu','a']);if(S.gCode)av.push(['group','mGroup','g']);
+  const cur=curMode();Tb.hidden=av.length<2;Tb.innerHTML='';
+  av.forEach(([id,lb,k])=>{const b=el('button',id===cur?'on':'',t(lb));b.append(el('b',null,fmt(part(td,k).b)));
+    if(id==='group'){const un=unread();if(un)b.append(document.createTextNode(' 💬'));}
+    b.onclick=()=>{S.mode=id;save();updateUI();buzz(10);};Tb.append(b);});
+  // one quiet line for the chosen jap
+  L.innerHTML='';L.onclick=null;
+  if(cur==='anu'){const a=anuStats();if(a)L.innerHTML=a.complete?t('ctxAnuDone',{total:fmt(S.anu.total)}):t('ctxAnu',{d:Math.min(a.day,S.anu.days),n:S.anu.days,b:fmt(a.todayDone),t:fmt(a.todayTarget)});L.onclick=openAnu;}
+  else if(cur==='group'){
+    if(gGroup){const si=sessInfo();L.append(document.createTextNode((si&&si.live?'🔔 ':'👥 ')+(gGroup.name||S.gCode)+' · '),el('b',null,fmt(groupToday())),document.createTextNode(' '+t('stripToday')));
+      const p=S.gPrayer&&gPrayers.find(x=>x.id===S.gPrayer);if(p&&p.count<p.target)L.append(document.createTextNode(' · '+t('ctxOffered',{f:p.for})));
+      if(!navigator.onLine)L.append(document.createTextNode(' · 📴'));}
+    else L.textContent='👥 '+t('gConnecting');
+    L.onclick=()=>{if(unread())gTab='chat';openGroup();};}
+  // a lit diya for everyone in the group who is chanting right now
+  Lv.innerHTML='';Lv.onclick=null;
+  if(S.gCode&&gGroup){const me=GB&&GB.uid,live=members().filter(isLive).sort((a,b)=>(a.id===me)-(b.id===me));
+    const top=ranked('today')[0];
+    live.slice(0,6).forEach(m=>{const d=el('div');d.innerHTML=jyoti(m,top&&top.id===m.id&&top.v.b>0);d.append(el('span',null,m.id===me?t('you'):((m.name||'—').trim().split(/\s+/)[0])));Lv.append(d);});
+    if(live.length>6)Lv.append(el('span','more',t('moreLive',{n:live.length-6})));
+    Lv.onclick=()=>{gTab='members';openGroup();};}
 }
 /* ================= v2: look (night, big letters, festivals) ================= */
 function applyNight(){
@@ -2334,26 +2469,41 @@ function renderYear(){
 
 /* ================= v2: picture cards for WhatsApp ================= */
 async function drawCard(o){
-  try{await Promise.all(["400 60px 'Tiro Devanagari Hindi'","600 100px 'Cormorant Garamond'","500 40px Mukta"].map(f=>document.fonts.load(f)));}catch(e){}
-  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  let g=x.createRadialGradient(W/2,H*.28,40,W/2,H*.4,H*.8);g.addColorStop(0,'#6b260b');g.addColorStop(.55,'#2a0e05');g.addColorStop(1,'#0b0402');x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.globalAlpha=.06;x.strokeStyle='#f2b84b';for(let r=40;r<1400;r+=46){x.beginPath();x.arc(W/2,H*.3,r,0,7);x.stroke();}x.globalAlpha=1;
+  try{await Promise.all(["400 60px 'Tiro Devanagari Hindi'","600 100px 'Cormorant Garamond'","500 40px Mukta","600 40px Mukta"].map(f=>document.fonts.load(f)));}catch(e){}
+  const pod=o.podium&&o.podium.length===3,rest=(o.rows||[]).slice(0,pod?2:5);
+  const W=1080,H=pod?(rest.length?1510:1320):Math.max(1080,770+rest.length*92+110),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  let g=x.createRadialGradient(W/2,260,40,W/2,420,H*.85);g.addColorStop(0,'#6b260b');g.addColorStop(.55,'#2a0e05');g.addColorStop(1,'#0b0402');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=.06;x.strokeStyle='#f2b84b';for(let r=40;r<1600;r+=46){x.beginPath();x.arc(W/2,260,r,0,7);x.stroke();}x.globalAlpha=1;
   // diya
-  const dx=W/2,dy=250;g=x.createRadialGradient(dx,dy-40,5,dx,dy-40,170);g.addColorStop(0,'rgba(255,210,122,.55)');g.addColorStop(1,'rgba(255,138,31,0)');x.fillStyle=g;x.beginPath();x.arc(dx,dy-40,170,0,7);x.fill();
+  const dx=W/2,dy=215;g=x.createRadialGradient(dx,dy-40,5,dx,dy-40,160);g.addColorStop(0,'rgba(255,210,122,.55)');g.addColorStop(1,'rgba(255,138,31,0)');x.fillStyle=g;x.beginPath();x.arc(dx,dy-40,160,0,7);x.fill();
   g=x.createLinearGradient(0,dy-120,0,dy);g.addColorStop(0,'#fffbe0');g.addColorStop(.45,'#ffd04a');g.addColorStop(1,'#ff7a12');x.fillStyle=g;
-  x.beginPath();x.moveTo(dx,dy-130);x.bezierCurveTo(dx-40,dy-70,dx-30,dy-20,dx,dy-5);x.bezierCurveTo(dx+30,dy-20,dx+40,dy-70,dx,dy-130);x.fill();
+  x.beginPath();x.moveTo(dx,dy-125);x.bezierCurveTo(dx-38,dy-68,dx-28,dy-20,dx,dy-5);x.bezierCurveTo(dx+28,dy-20,dx+38,dy-68,dx,dy-125);x.fill();
   g=x.createLinearGradient(0,dy,0,dy+60);g.addColorStop(0,'#f6c25a');g.addColorStop(1,'#8a5212');x.fillStyle=g;
-  x.beginPath();x.moveTo(dx-110,dy);x.quadraticCurveTo(dx,dy+90,dx+110,dy);x.closePath();x.fill();
+  x.beginPath();x.moveTo(dx-105,dy);x.quadraticCurveTo(dx,dy+85,dx+105,dy);x.closePath();x.fill();
   x.textAlign='center';x.textBaseline='alphabetic';
-  x.fillStyle='#f2b84b';x.font="500 38px Mukta";x.fillText(o.eyebrow,W/2,390);
-  x.fillStyle='#ffd994';x.font="400 62px 'Tiro Devanagari Hindi'";fitText(x,o.title,W/2,475,W-140);
-  x.fillStyle='#f7e9d3';x.font="600 190px 'Cormorant Garamond'";x.fillText(o.big,W/2,665);
-  x.fillStyle='#e8d2b4';x.font="400 40px Mukta";x.fillText(o.bigSub,W/2,725);
-  let y=800;
-  (o.rows||[]).slice(0,5).forEach((r,i)=>{x.fillStyle=i===0?'rgba(242,184,75,.18)':'rgba(255,236,200,.07)';roundRect(x,110,y,W-220,82,22);x.fill();
-    x.textAlign='left';x.fillStyle='#f7e9d3';x.font="500 40px Mukta";fitText(x,r[0],150,y+55,W-520,'left');
-    x.textAlign='right';x.fillStyle='#f2b84b';x.font="600 48px 'Cormorant Garamond'";x.fillText(r[1],W-150,y+57);y+=98;});
-  x.textAlign='center';x.fillStyle='#b59d84';x.font="400 32px Mukta";x.fillText(o.foot,W/2,H-60);
+  x.fillStyle='#f2b84b';x.font="500 38px Mukta";x.fillText(o.eyebrow,W/2,350);
+  x.fillStyle='#ffd994';x.font="400 62px 'Tiro Devanagari Hindi'";fitText(x,o.title,W/2,432,W-140);
+  // the big number: Cormorant's figures dip below the line, so the caption sits well under it
+  x.fillStyle='#f7e9d3';x.font="600 168px 'Cormorant Garamond'";x.fillText(o.big,W/2,598);
+  x.fillStyle='#e8d2b4';x.font="400 38px Mukta";fitText(x,o.bigSub,W/2,712,W-120);
+  let y=770;
+  const init=n=>((n||'?').replace(/^\d+\s·\s/,'').trim()[0]||'?').toUpperCase();
+  if(pod){   // winners' podium: 2nd · 1st · 3rd
+    const base=1190,colW=270,gap=20,x0=(W-(colW*3+gap*2))/2,hs=[185,245,150],order=[1,0,2];
+    order.forEach((ri,k)=>{const m=o.podium[ri],cx=x0+k*(colW+gap),top=base-hs[k];
+      g=x.createLinearGradient(0,top,0,base);if(ri===0){g.addColorStop(0,'#ffd36b');g.addColorStop(1,'#e09a2a');}else{g.addColorStop(0,'#ecc98e');g.addColorStop(1,'#b98446');}
+      x.fillStyle=g;roundRect(x,cx,top,colW,hs[k],22);x.fill();
+      x.textAlign='center';x.fillStyle='#2a1004';x.font="600 78px 'Cormorant Garamond'";x.fillText(String(ri+1),cx+colW/2,top+Math.min(92,hs[k]*.55));
+      x.font="600 32px Mukta";x.fillText(m[1],cx+colW/2,top+Math.min(146,hs[k]-22));
+      x.font="500 36px Mukta";x.fillStyle='#f7e9d3';fitText(x,m[0],cx+colW/2,top-22,colW-10);
+      const ay=top-102;g=x.createRadialGradient(cx+colW/2-14,ay-14,4,cx+colW/2,ay,48);g.addColorStop(0,'#ffd98a');g.addColorStop(.7,'#d98a1e');g.addColorStop(1,'#8a4a10');
+      x.fillStyle=g;x.beginPath();x.arc(cx+colW/2,ay,46,0,7);x.fill();x.lineWidth=5;x.strokeStyle=ri===0?'#ffe08a':'#f2b84b';x.stroke();
+      x.fillStyle='#2a1004';x.font="600 44px Mukta";x.fillText(init(m[0]),cx+colW/2,ay+15);});
+    y=base+30;}
+  rest.forEach((r,i)=>{x.fillStyle=(!pod&&i===0)?'rgba(242,184,75,.18)':'rgba(255,236,200,.07)';roundRect(x,110,y,W-220,78,22);x.fill();
+    x.textAlign='left';x.fillStyle='#f7e9d3';x.font="500 38px Mukta";fitText(x,r[0],150,y+53,W-520,'left');
+    x.textAlign='right';x.fillStyle='#f2b84b';x.font="600 46px 'Cormorant Garamond'";x.fillText(r[1],W-150,y+55);y+=92;});
+  x.textAlign='center';x.fillStyle='#b59d84';x.font="400 30px Mukta";x.fillText(o.foot,W/2,H-46);
   return c;
 }
 function fitText(x,s,cx,y,maxW,align){let f=x.font;const m=/(\d+)px/.exec(f);let sz=m?+m[1]:40;while(sz>20&&x.measureText(s).width>maxW){sz-=2;x.font=f.replace(/\d+px/,sz+'px');}
@@ -2372,7 +2522,8 @@ async function shareGroupCard(p){
   const list=ranked(p),sumM=list.reduce((a,m)=>a+m.v.m,0),sumB=list.reduce((a,m)=>a+m.v.b,0);
   const lbl=t(p==='week'?'cardWeek':p==='month'?'cardMonth':'cardToday');
   const c=await drawCard({eyebrow:lbl,title:(gGroup&&gGroup.name)||'',big:fmt(sumM),bigSub:t('yearSub',{n:fmt(sumB)})+' · '+curMantra().dev.split('\n')[0],
-    rows:list.filter(m=>m.v.b>0).slice(0,5).map((m,i)=>[(i+1)+' · '+(m.name||'—'),fmt(m.v.m)]),foot:t('cardApp')});
+    ...(()=>{const L=list.filter(m=>m.v.b>0),row=(m,i)=>[(i+1)+' · '+(m.name||'—'),fmt(m.v.m)];
+      return L.length>=3?{podium:L.slice(0,3).map(m=>[m.name||'—',fmt(m.v.m)+' '+t('malasW')]),rows:L.slice(3,5).map((m,i)=>row(m,i+3))}:{rows:L.slice(0,5).map(row)};})(),foot:t('cardApp')});
   shareCanvas(c,t('shareText',{g:(gGroup&&gGroup.name)||'',n:fmt(sumM),p:lbl,link:appLink()}),'naam-jap.png');
 }
 async function shareMine(){
