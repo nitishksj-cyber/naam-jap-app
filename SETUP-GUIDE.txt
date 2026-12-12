@@ -1,0 +1,92 @@
+NAAM JAP · GROUP JAP SETUP GUIDE
+================================
+Time needed: about 20–30 minutes, once. Use a computer if you can.
+You need: a Google account (Gmail). Everything below is free.
+
+PART A — CREATE YOUR FREE FIREBASE DATABASE
+-------------------------------------------
+1. Create the project
+   • Open  https://console.firebase.google.com  and sign in with Google.
+   • Click "Create a project" (or "Add project"). Name it, e.g.  naam-jap
+   • Google Analytics: you can turn it OFF. Click Create, wait, then Continue.
+
+2. Register the app and copy its settings
+   • On the project home page click the Web icon  </>  ("Add app" → Web).
+   • App nickname: Naam Jap. Leave "Firebase Hosting" unticked. Click Register.
+   • You will see a block called  firebaseConfig  with apiKey, authDomain,
+     projectId, storageBucket, messagingSenderId and appId.
+     Copy these values (keep the page open or paste them into a note).
+     They are not secret — the rules in step 5 protect your data.
+
+3. Turn on anonymous sign-in (so nobody needs a password)
+   • Left menu: Security → Authentication  (older menus: Build → Authentication).
+   • Click "Get started" → "Sign-in method" tab → "Anonymous" → Enable → Save.
+
+4. Create the database
+   • Left menu: Firestore Database (if you can't see it, type "Firestore" in the
+     console search bar). Click "Create database".
+   • If asked for an edition, choose Standard.
+   • Location: asia-south1 (Mumbai) — closest to India. This can't be changed later.
+   • Choose "Start in production mode". Click Create.
+
+5. Paste the security rules
+   • In Firestore Database open the "Rules" tab.
+   • Delete what is there, open the file  firestore.rules  from this folder
+     (Notepad / TextEdit), copy ALL of it, paste it in, and click Publish.
+
+PART B — CONNECT THE APP
+------------------------
+6. Put your settings into the app (choose one):
+   EASIEST: send the firebaseConfig block to Claude in the same chat, and
+            you'll get back a ready ZIP.
+   OR do it yourself: open  firebase-config.js  in Notepad, replace each value
+            between the quotes with yours, and save.
+
+PART C — PUT IT ONLINE AND INSTALL
+----------------------------------
+7. Go to  https://app.netlify.com/drop  and drag the whole folder (or ZIP) onto it.
+   Sign up for free and CLAIM the site straight away — unclaimed sites are
+   deleted within about an hour. Optional: rename it in Site settings,
+   e.g.  naamjap-satsang.netlify.app
+
+8. (Recommended) In Firebase: Security → Authentication → Settings →
+   Authorized domains → Add domain → paste your Netlify address
+   (e.g. naamjap-satsang.netlify.app, without https://).
+
+9. On your phone open your Netlify address →
+   Android/Chrome: ⋮ → "Install app".  iPhone/Safari: Share → "Add to Home Screen".
+
+PART D — START YOUR GROUP
+-------------------------
+10. In the app tap the 👥 button → type your name → give the group a name and a
+    sankalp (e.g. 1,00,000 naam) → Create group.
+11. Tap "Invite" → share in WhatsApp. People open the link, type their name and
+    tap Join — no account, no password. The group code (e.g. RADHE-4821) also
+    works if typed in.
+
+HOW IT WORKS / GOOD TO KNOW
+---------------------------
+• Everyone sees each member's jap today, malas today, total since joining, and a
+  green dot for whoever is chanting right now. The group bar fills toward the sankalp.
+• Your count is saved on your phone first, then sent to the group about every
+  30 seconds while you chant, and when a mala completes or you close the app.
+  Without internet you keep counting; it catches up when you're back online.
+• Free limits (Firebase Spark plan): 20,000 saves and 50,000 reads per day.
+  That comfortably covers a group of about 20–30 people chanting daily. If a
+  much bigger group ever hits the limit, group numbers pause until the daily reset
+  (about 1:30 pm IST) — personal counting is never affected. Upgrading to the
+  pay-as-you-go Blaze plan removes the limit; small groups usually cost nothing.
+• Names are visible to everyone who has the group code. Share the code only with
+  people you want in the group.
+• To try the group screens without Firebase, add  ?demo=1  to the address.
+
+-----------------------------------------------------------------
+हिंदी में संक्षेप
+1. console.firebase.google.com पर Google से साइन इन करें → नया प्रोजेक्ट बनाएँ (naam-jap)।
+2. Web ऐप </> जोड़ें → firebaseConfig की वैल्यू कॉपी करें।
+3. Security → Authentication → Sign-in method → Anonymous चालू करें।
+4. Firestore Database → Create database → स्थान asia-south1 (मुंबई) → production mode।
+5. Rules टैब में firestore.rules फ़ाइल की पूरी सामग्री पेस्ट करके Publish करें।
+6. firebaseConfig Claude को भेजें (तैयार ZIP मिल जाएगी) या firebase-config.js में खुद भरें।
+7. app.netlify.com/drop पर फ़ोल्डर डालें, मुफ़्त खाता बनाकर तुरंत Claim करें।
+8. फ़ोन पर पता खोलकर ऐप इंस्टॉल करें → 👥 → समूह बनाएँ → "आमंत्रित करें" से WhatsApp पर भेजें।
