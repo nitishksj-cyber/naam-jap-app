@@ -438,6 +438,99 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
 .begin{width:100%;padding:13px;font-size:16px;box-shadow:0 6px 20px rgba(217,138,30,.35)}
 .dont{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px;cursor:pointer}
 .dont input{accent-color:#d98a1e;width:16px;height:16px}
+/* ===== premium polish ===== */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%)}
+header{padding:12px 16px 0;gap:2px}
+.brand{font-size:20px;letter-spacing:.04em}
+header .icon{width:40px;height:40px;border:none;background:transparent;color:var(--gold);opacity:.85}
+header .icon svg{width:20px;height:20px;stroke-width:1.4}
+header .icon:active{background:rgba(242,184,75,.1)}
+.mantra{background:linear-gradient(180deg,#fff3d6 0%,var(--gold) 70%,#b9822c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 10px rgba(242,170,60,.25))}
+.mcols{border:none;padding:11px 0 10px;border-radius:18px;position:relative;
+ background:linear-gradient(180deg,rgba(255,236,200,.075),rgba(255,236,200,.02));
+ box-shadow:inset 0 1px 0 rgba(255,230,180,.12),0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mcols::after{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;pointer-events:none;
+ background:linear-gradient(135deg,rgba(242,184,75,.6),rgba(242,184,75,.08) 40%,rgba(242,184,75,.08) 60%,rgba(242,184,75,.5));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.mcols div+div{border-left:1px solid;border-image:linear-gradient(180deg,transparent,rgba(242,184,75,.35),transparent) 1}
+.mcols small{font-size:10.5px;letter-spacing:.14em;color:rgba(242,184,75,.75)}
+.mcols b{font-size:25px;background:linear-gradient(180deg,#fff6e3,#f0cf8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.count .n{background:linear-gradient(180deg,#fffaf0 0%,#f6dca6 60%,#d9a85a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.count .of{letter-spacing:.2em;font-size:11px;color:rgba(242,214,160,.7)}
+footer{padding:4px 18px 16px}
+footer .btn{border-radius:999px;border:1px solid rgba(242,184,75,.28);background:linear-gradient(180deg,rgba(255,236,200,.08),rgba(255,236,200,.02));
+ box-shadow:inset 0 1px 0 rgba(255,230,180,.1),0 6px 18px rgba(0,0,0,.3);color:#f3e2c2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+footer .btn svg{stroke-width:1.5;color:var(--gold)}
+body.t-ganga .mantra,body.t-ganga .mcols b,body.t-ganga .count .n{background:none;color:var(--mantra);-webkit-text-fill-color:currentColor;filter:none}
+/* sheets */
+.sheet{background:linear-gradient(180deg,color-mix(in srgb,var(--sheet) 88%,#3a2410) 0%,var(--sheet) 120px);border-top:none;border-radius:26px 26px 0 0;
+ box-shadow:0 -1px 0 rgba(242,184,75,.35),0 -24px 70px rgba(0,0,0,.55)}
+.grab{width:44px;height:4px;background:linear-gradient(90deg,transparent,rgba(242,184,75,.7),transparent)}
+.sheet h2{font-size:26px;letter-spacing:.01em}
+.sheet h3{color:var(--gold);opacity:.8;display:flex;align-items:center;gap:10px}
+.sheet h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(242,184,75,.4),transparent)}
+.big,.gtabs,.seg button,.cal button,.field{border-color:rgba(242,184,75,.16)}
+.big{border-radius:16px;background:linear-gradient(160deg,rgba(255,236,200,.08),rgba(255,236,200,.015));box-shadow:inset 0 1px 0 rgba(255,230,180,.08)}
+.big b{font-variant-numeric:lining-nums;background:linear-gradient(180deg,#fff2d4,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sheet .btn{border-color:rgba(242,184,75,.28);box-shadow:inset 0 1px 0 rgba(255,230,180,.08)}
+.btn.gold{box-shadow:0 6px 18px rgba(217,138,30,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.seg button.sel,.gtabs button.on{box-shadow:0 4px 14px rgba(217,138,30,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.cal button{border-radius:12px}
+body.t-ganga .big b{background:none;color:var(--gold);-webkit-text-fill-color:currentColor}
+body.t-ganga .sheet{background:var(--sheet)}
+body.t-ganga .count .of{color:var(--muted)}
+body.t-ganga footer .btn{color:var(--ink);background:rgba(255,255,255,.55);border-color:rgba(181,101,14,.3);box-shadow:0 4px 14px rgba(90,40,0,.12)}
+body.t-ganga .mcols{background:rgba(255,255,255,.5);box-shadow:0 6px 20px rgba(90,40,0,.12)}
+body.t-ganga .mcols small{color:var(--gold)}
+body.t-ganga body::after,body.t-ganga::after{background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(120,60,0,.12) 100%)}
+body.t-ganga header .icon{color:var(--gold)}
+.pcard{display:block;width:100%;text-align:left;position:relative;margin:0 0 10px;padding:14px 16px;border-radius:16px;cursor:pointer;color:var(--ink);
+ border:1px solid rgba(242,184,75,.2);background:linear-gradient(160deg,rgba(255,236,200,.08),rgba(255,236,200,.015));box-shadow:inset 0 1px 0 rgba(255,230,180,.08)}
+.pcard .pt{font:400 21px/1.3 'Tiro Devanagari Hindi',serif;color:var(--mantra);display:flex;align-items:center;gap:8px;padding-right:70px}
+.pcard .pt em{font:600 10.5px Mukta,sans-serif;font-style:normal;color:var(--btnInk);background:linear-gradient(180deg,var(--btn1),var(--btn2));padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pcard .ps{font-size:12.5px;color:var(--muted);margin-top:3px}
+.pcard .pn{position:absolute;right:14px;top:16px;font:600 12px Mukta,sans-serif;color:var(--gold);border:1px solid rgba(242,184,75,.4);border-radius:999px;padding:1px 9px}
+.pcard.vach{background:linear-gradient(135deg,rgba(242,184,75,.16),rgba(242,184,75,.03))}
+.pcard.vach .pt{font-size:18px}
+.reader{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:radial-gradient(130% 75% at 50% 30%,var(--bgA) 0%,var(--bgB) 55%,var(--bgC) 100%);
+ opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;--rs:1}
+.reader.on{opacity:1;pointer-events:auto;transform:none}
+.rdbar{display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid rgba(242,184,75,.18)}
+.rdbar .icon{border:none;background:transparent;color:var(--gold)}
+.rdbar .aa{font:600 15px Mukta,sans-serif;color:var(--gold);background:none;border:1px solid rgba(242,184,75,.3);border-radius:999px;width:40px;height:34px;cursor:pointer}
+.rdscroll{flex:1;overflow:auto;padding:18px 22px calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.rdhead{text-align:center;margin-bottom:14px}
+.rdhead h2{font:400 calc(28px * var(--rs))/1.3 'Tiro Devanagari Hindi',serif;margin:6px 0 4px;background:linear-gradient(180deg,#fff3d6,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rdhead .w{font-size:13px;color:var(--muted)}
+.rdhead .m{font-size:12px;color:var(--gold);margin-top:4px;letter-spacing:.03em}
+.rdhead .orn{color:var(--gold);opacity:.7;letter-spacing:.5em;font-size:12px}
+.rdtext{max-width:560px;margin:0 auto;text-align:center;font:400 calc(19px * var(--rs))/1.85 'Tiro Devanagari Hindi',serif;color:var(--ink)}
+.rdtext p{margin:0 0 1.1em}
+.rdtext p.cp{margin:0 0 .9em;padding-bottom:.9em;border-bottom:1px solid rgba(242,184,75,.1)}
+.rdtext h4{font:600 calc(14px * var(--rs)) Mukta,sans-serif;letter-spacing:0;color:var(--gold);margin:1.4em 0 .6em;display:flex;align-items:center;gap:12px}
+.rdtext h4::before,.rdtext h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(242,184,75,.45),transparent)}
+.rdtext i{font-style:normal;color:var(--gold);font-size:.85em}
+.rddone{display:block;margin:26px auto 10px;min-width:220px}
+body.t-ganga .rdhead h2{background:none;color:var(--mantra);-webkit-text-fill-color:currentColor}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.g3 .big{text-align:center;padding:10px 4px}
+.grid.g3 .big b{font-size:26px;font-variant-numeric:lining-nums}
+.regHm{text-align:center;margin:8px 0 2px;color:var(--gold)}
+.regTbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.regTbl th{font:500 11.5px Mukta,sans-serif;color:var(--gold);letter-spacing:.04em;padding:6px 2px;border-bottom:1px solid rgba(242,184,75,.35);text-align:center}
+.regTbl td{text-align:center;padding:7px 2px;border-bottom:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.regTbl td:first-child{width:44px}.regTbl td b{display:block;font:600 19px/1 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:lining-nums}
+.regTbl td small{display:block;font-size:10.5px;color:var(--muted)}
+.regTbl td.ti{text-align:left;font-size:12.5px;color:var(--ink);padding-left:6px}.regTbl td.ti small{color:var(--accent)}
+.regTbl td.tm{font:600 17px 'Cormorant Garamond',serif;color:var(--gold);font-variant-numeric:lining-nums}
+.regTbl tr.vr td{background:rgba(242,140,40,.08)}
+.regTbl tr.z td{opacity:.55}
+#shReg .calhead button:disabled{opacity:.3}
+
 </style>
 </head>
 <body>
@@ -448,7 +541,7 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
     <div class="brand"><i></i><span data-t="brand">नाम जप</span></div>
     <div class="spacer"></div>
     <button class="icon" id="bGroup" data-ta="group"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2c2.3.2 3.9 1.8 4.4 4.3"/></svg></button>
-    <button class="icon" id="bVachan" data-ta="vachanT"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.3 5.6-1.3 8 .8 2.4-2.1 5.2-2.1 8-.8V19c-2.8-1.3-5.6-1.3-8 .8-2.4-2.1-5.2-2.1-8-.8z"/><path d="M12 6.3v13.5"/></svg></button>
+    <button class="icon" id="bVachan" data-ta="pathT"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.3 5.6-1.3 8 .8 2.4-2.1 5.2-2.1 8-.8V19c-2.8-1.3-5.6-1.3-8 .8-2.4-2.1-5.2-2.1-8-.8z"/><path d="M12 6.3v13.5"/></svg></button>
     <button class="icon" id="bHelp" hidden data-ta="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17.2v.1"/></svg></button>
     <button class="icon" id="bSound" data-ta="sound"></button>
     <button class="icon" id="bStats" data-ta="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>
@@ -546,6 +639,10 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
   <h3 data-t="remindT"></h3>
   <p class="note" data-t="remindNote"></p>
   <div class="row2"><input class="field" type="time" id="remTime" style="max-width:140px"><button class="btn" id="remAdd" data-t="remindAdd"></button></div>
+  <h3 data-t="bkT"></h3>
+  <p class="note" id="bkNote"></p>
+  <div class="row2"><button class="btn gold" id="bkMake" style="flex:1" data-t="bkMake"></button><button class="btn" id="bkLoad" style="flex:1" data-t="bkLoad"></button></div>
+  <input type="file" id="bkIn" accept=".txt,.json,text/plain,application/json" hidden>
   <h3 data-t="reset"></h3>
   <div class="actions">
     <button class="btn" id="rMala" data-t="rMala"></button>
@@ -588,7 +685,7 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
     <div id="calTitle"></div><button class="icon" id="calNext" data-ta="nextM"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="cal" id="cal"></div>
   <div class="calday" id="calDay"></div>
-  <div class="row2 wrap"><button class="btn" id="bTithi3" data-t="tithiOpen"></button><button class="btn" id="bYear" data-t="yearT"></button><button class="btn gold" id="bShareMe" data-t="shareMine"></button></div>
+  <div class="row2 wrap"><button class="btn" id="bTithi3" data-t="tithiOpen"></button><button class="btn" id="bYear" data-t="yearT"></button><button class="btn" id="bReg" data-t="regOpen"></button><button class="btn gold" id="bShareMe" data-t="shareMine"></button></div>
 </section>
 
 <section class="sheet" id="shTithi">
@@ -596,6 +693,31 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
   <h2><span data-t="tithiT"></span> <button class="x" data-close>×</button></h2>
   <div id="tithiBody"></div>
 </section>
+
+<section class="sheet" id="shReg">
+  <div class="grab"></div>
+  <h2><span data-t="regT"></span> <button class="x" data-close>×</button></h2>
+  <div class="calhead"><button class="icon" id="regPrev" data-ta="prevM"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="regTitle"></div><button class="icon" id="regNext" data-ta="nextM"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div id="regBody"></div>
+  <div class="row2"><button class="btn gold" id="bRegPdf" style="flex:1" data-t="regPdf"></button></div>
+</section>
+
+<section class="sheet" id="shPath">
+  <div class="grab"></div>
+  <h2><span data-t="pathT"></span> <button class="x" data-close>×</button></h2>
+  <div id="pathList" style="margin-top:10px"></div>
+</section>
+
+<div class="reader" id="reader" role="dialog">
+  <div class="rdbar"><button class="icon" id="rdBack" data-ta="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="spacer"></div><button class="aa" id="rdMinus" aria-label="A-">अ−</button><button class="aa" id="rdPlus" aria-label="A+">अ+</button></div>
+  <div class="rdscroll" id="rdScroll">
+    <div class="rdhead"><div class="orn">❖ ❖ ❖</div><h2 id="rdTitle"></h2><div class="w" id="rdWhy"></div><div class="m" id="rdMeta"></div></div>
+    <div class="rdtext" id="rdText"></div>
+    <button class="btn gold rddone" id="rdDone" data-t="pathDone"></button>
+  </div>
+</div>
 
 <section class="sheet" id="shYear">
   <div class="grab"></div>
@@ -854,7 +976,7 @@ const MANTRAS=[
 const KEY='naamjap.v1';
 const DEF={lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
-  amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
+  amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')S=Object.assign(S,j);}catch(e){}
 if(!S.hist||typeof S.hist!=='object')S.hist={};
@@ -1330,7 +1452,7 @@ function count(){
   const mk=MK[curMode()],now=Date.now();
   if(S.sanyam!=='off'&&S.mt&&S.mt.last){const gap=now-S.mt.last,min=sanSec()*1000;
     if(gap<min){
-      if(S.sanyam==='lock'){target=POS();kick();buzz(4);if(now-fastToastAt>2500){fastToastAt=now;toast(t('snLockT'),t('snToastS',{s:sanSec()}),1600);}return;}
+      if(S.sanyam==='lock'){target=POS();kick();buzz(4);if(now-fastToastAt>2500){fastToastAt=now;toast(t('snLockT'),t('snToastS',{s:sanSec()}),1600);}return false;}
       if(++fastRun>=5&&now-fastToastAt>15000){fastRun=0;fastToastAt=now;toast(t('snToast'),t('snToastS',{s:sanSec()}),2600);buzz([30,50,30]);}
     }else fastRun=Math.max(0,fastRun-1);}
   if(S.mt&&S.mt.last){const gap=now-S.mt.last;if(gap<20000){S.mt.acc+=gap;S.mt.n++;}}   // pauses over 20 s are not counted as jap time
@@ -1350,7 +1472,7 @@ function count(){
     setTimeout(turnAtMeru,1300);setTimeout(gPush,200);
     if(S.gCode&&S.gPrayer&&mk==='g')prayerMala();
   }
-  anuCheck();save();updateUI();kick();
+  anuCheck();save();updateUI();kick();return true;
 }
 function turnAtMeru(){S.n=0;S.turned=!S.turned;target=POS();busy=false;save();updateUI();kick();
   const p=pending;pending=0;for(let i=0;i<p;i++)count();}
@@ -2552,6 +2674,460 @@ function renderSettings2(){
 ['#bTithi2','#bTithi3'].forEach(id=>$(id).onclick=openTithi);
 $('#tithiLine').onclick=openTithi;
 $('#bYear').onclick=openYear;
+/* ================= v3: jap register (month sheet + PDF) ================= */
+Object.assign(T.en,{regT:'Jap register',regOpen:'Jap register',regPdf:'Make PDF',regMaking:'Making PDF…',regDate:'Date',regDay:'Day',regTithi:'Tithi',
+  regN:'Private',regA:'Anushthan',regG:'Group',regM:'Malas',regB:'Naam',regTot:'Total',regMalas:'malas',regNaam:'naam',regDays:'days of jap',
+  regTitle:'Naam Jap Register',regSign:'Signature',regMade:'Made with Naam Jap app',regNone:'No jap recorded this month.',regOld:'Days before the update show only the total.',
+  regShare:'My jap register — {m}'});
+Object.assign(T.hi,{regT:'जप रजिस्टर',regOpen:'जप रजिस्टर',regPdf:'PDF बनाएँ',regMaking:'PDF बन रहा है…',regDate:'दिनांक',regDay:'वार',regTithi:'तिथि',
+  regN:'निजी',regA:'अनुष्ठान',regG:'समूह',regM:'माला',regB:'नाम',regTot:'कुल',regMalas:'माला',regNaam:'नाम',regDays:'जप के दिन',
+  regTitle:'नाम जप रजिस्टर',regSign:'हस्ताक्षर',regMade:'नाम जप ऐप से बना',regNone:'इस महीने कोई जप दर्ज नहीं।',regOld:'अपडेट से पहले के दिनों में केवल कुल दिखता है।',
+  regShare:'मेरा जप रजिस्टर — {m}'});
+const TITHI={hi:['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी'],
+  en:['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi']};
+const HMONTH={hi:['चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'],
+  en:['Chaitra','Vaishakh','Jyeshtha','Ashadh','Shravan','Bhadrapad','Ashwin','Kartik','Margashirsha','Paush','Magh','Phalgun']};
+function tithiName(n,short){const L=S.lang==='hi'?'hi':'en';
+  if(n===15)return L==='hi'?'पूर्णिमा':'Purnima';if(n===30)return L==='hi'?'अमावस्या':'Amavasya';
+  const sh=n<15,p=short?(L==='hi'?(sh?'शु. ':'कृ. '):(sh?'S. ':'K. ')):(L==='hi'?(sh?'शुक्ल ':'कृष्ण '):(sh?'Shukla ':'Krishna '));
+  return p+TITHI[L][(n-1)%15];}
+let regOff=0;
+function regMonth(){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+regOff);return b;}
+function regData(){
+  const base=regMonth(),y=base.getFullYear(),mo=base.getMonth(),days=new Date(y,mo+1,0).getDate(),now=dkey();
+  const rows=[],tot={m:0,b:0,n:0,a:0,g:0,days:0},hm=new Set();let old=false;
+  for(let d=1;d<=days;d++){const dt=new Date(y,mo,d),k=dkey(dt),h=S.hist[k],fut=k>now;
+    let r={k,dt,d,fut,b:0,m:0,n:null,a:null,g:null,tithi:'',tag:''};
+    if(!fut){const pd=PJ.day(k);r.tithi=tithiName(pd.rise,true);hm.add(HMONTH[S.lang==='hi'?'hi':'en'][pd.month.m]);
+      const v=PJ.vrat(k).filter(x=>x!=='amavasya'),f=S.fest?PJ.festivals(k):[];r.tag=f.length?festLabel(f[0]):v.length?t(v[0]):'';
+      if(h&&(+h.b||0)>0){r.b=+h.b||0;r.m=+h.m||0;tot.b+=r.b;tot.m+=r.m;tot.days++;
+        if(isSplit(h)){r.n=part(h,'n').m;r.a=part(h,'a').m;r.g=part(h,'g').m;tot.n+=r.n;tot.a+=r.a;tot.g+=r.g;}else old=true;}}
+    rows.push(r);}
+  return{base,rows,tot,old,hmonths:[...hm].join(' – '),title:base.toLocaleDateString(loc(),{month:'long',year:'numeric'})};
+}
+function renderReg(){
+  const D=regData(),B=$('#regBody');B.innerHTML='';$('#regTitle').textContent=D.title;$('#regNext').disabled=regOff>=0;
+  const sm=el('div','grid g3');[[fmt(D.tot.m),t('regMalas')],[fmt(D.tot.b),t('regNaam')],[D.tot.days,t('regDays')]].forEach(([v,l])=>{const c=el('div','big');c.append(el('b',null,String(v)),el('small',null,l));sm.append(c);});B.append(sm);
+  if(D.hmonths)B.append(el('p','note regHm',D.hmonths));
+  if(!D.tot.days){B.append(el('p','note',t('regNone')));return;}
+  const tb=el('table','regTbl'),hd=el('tr');[t('regDate'),t('regTithi'),t('regN'),t('regA'),t('regG'),t('regM')].forEach(x=>hd.append(el('th',null,x)));tb.append(hd);
+  const c=v=>v==null?'·':v?String(v):'—';
+  D.rows.filter(r=>!r.fut).reverse().forEach(r=>{const tr=el('tr',r.b?'':'z');if(r.tag)tr.classList.add('vr');
+    const d=el('td');d.append(el('b',null,String(r.d)),el('small',null,r.dt.toLocaleDateString(loc(),{weekday:'short'})));
+    const ti=el('td','ti',r.tithi);if(r.tag)ti.append(el('small',null,r.tag));
+    tr.append(d,ti,el('td',null,c(r.n)),el('td',null,c(r.a)),el('td',null,c(r.g)),el('td','tm',r.b?String(r.m):'—'));tb.append(tr);});
+  B.append(tb);if(D.old)B.append(el('p','note',t('regOld')));
+}
+function openReg(){regOff=0;renderReg();openSheet('#shReg');}
+async function drawReg(D){
+  const W=1240,H=1754,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  try{await Promise.all(["44px 'Tiro Devanagari Hindi'","400 24px Mukta","600 24px Mukta","600 30px 'Cormorant Garamond'"].map(f=>document.fonts.load(f,'नाम 123')));}catch(e){}
+  const INK='#3b1607',MAR='#7a1f12',GOLD='#b5650e',MUT='#8b6a4f',DEV="'Tiro Devanagari Hindi',serif",MU='Mukta,sans-serif';
+  const g=x.createRadialGradient(W/2,H*.4,100,W/2,H/2,H*.8);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#f3e4c6');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle=MAR;x.lineWidth=4;x.strokeRect(34,34,W-68,H-68);x.lineWidth=1.5;x.strokeRect(46,46,W-92,H-92);
+  [[46,46],[W-46,46],[46,H-46],[W-46,H-46]].forEach(([a,b])=>{x.fillStyle=GOLD;x.beginPath();x.arc(a,b,7,0,7);x.fill();});
+  x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle=MAR;x.font=`40px ${DEV}`;x.fillText('॥ '+curMantra().dev.split('\n')[0]+' ॥',W/2,118);
+  x.fillStyle=GOLD;x.font=`64px ${DEV}`;x.fillText(t('regTitle'),W/2,196);
+  x.fillStyle=INK;x.font=`500 28px ${MU}`;x.fillText([S.gName,D.title,D.hmonths].filter(Boolean).join('  ·  '),W/2,244);
+  const bx=[[fmt(D.tot.m),t('regMalas')],[fmt(D.tot.b),t('regNaam')],[String(D.tot.days),t('regDays')]],bw=320,gap=36,x0=(W-3*bw-2*gap)/2;
+  bx.forEach(([v,l],i)=>{const X=x0+i*(bw+gap);x.fillStyle='rgba(181,101,14,.08)';x.strokeStyle='rgba(122,31,18,.35)';x.lineWidth=1.5;
+    x.beginPath();x.roundRect(X,276,bw,110,16);x.fill();x.stroke();
+    x.fillStyle=MAR;x.font=`600 46px ${MU}`;x.fillText(v,X+bw/2,336);x.fillStyle=MUT;x.font=`400 24px ${MU}`;x.fillText(l,X+bw/2,370);});
+  const cols=[[t('regDate'),150],[t('regDay'),100],[t('regTithi'),260],[t('regN'),120],[t('regA'),130],[t('regG'),110],[t('regM'),120],[t('regB'),146]];
+  const TX=64,TW=W-128,top=414,hh=52,n=D.rows.length,rh=Math.min(38,(H-130-top-hh-44)/n);const tot=cols.reduce((a,c)=>a+c[1],0),sc=TW/tot;
+  const cx=[];let acc=TX;cols.forEach(([,w])=>{cx.push(acc);acc+=w*sc;});
+  x.fillStyle=MAR;x.fillRect(TX,top,TW,hh);x.fillStyle='#fdf3df';x.font=`600 24px ${MU}`;
+  cols.forEach(([l,w],i)=>x.fillText(l,cx[i]+w*sc/2,top+34));
+  D.rows.forEach((r,i)=>{const Y=top+hh+i*rh;
+    if(r.tag){x.fillStyle='rgba(230,140,40,.16)';x.fillRect(TX,Y,TW,rh);}else if(i%2){x.fillStyle='rgba(122,31,18,.035)';x.fillRect(TX,Y,TW,rh);}
+    x.strokeStyle='rgba(122,31,18,.18)';x.lineWidth=1;x.beginPath();x.moveTo(TX,Y+rh);x.lineTo(TX+TW,Y+rh);x.stroke();
+    const mid=Y+rh/2+8,c=v=>r.fut?'':v==null?(r.b?'·':'—'):v?String(v):'—';
+    const cells=[r.dt.toLocaleDateString(loc(),{day:'numeric',month:'short'}),r.dt.toLocaleDateString(loc(),{weekday:'short'}),r.tithi,c(r.n),c(r.a),c(r.g),r.fut?'':r.b?String(r.m):'—',r.fut?'':r.b?fmt(r.b):'—'];
+    cells.forEach((v,j)=>{const w=cols[j][1]*sc;x.fillStyle=r.fut?'#c9b79c':j>=6&&r.b?INK:j<3?INK:MUT;
+      x.font=(j>=6&&r.b)?`600 25px ${MU}`:`400 ${j===2?21:23}px ${MU}`;
+      if(j===2&&r.tag){x.textAlign='left';x.fillStyle=MAR;x.fillText(v,cx[j]+10,mid-7);x.font=`500 15px ${MU}`;x.fillStyle=GOLD;x.fillText(r.tag,cx[j]+10,mid+11);x.textAlign='center';}
+      else if(j===2){x.textAlign='left';x.fillText(v,cx[j]+10,mid);x.textAlign='center';}
+      else x.fillText(v,cx[j]+w/2,mid);});});
+  const fy=top+hh+n*rh;x.fillStyle='rgba(181,101,14,.14)';x.fillRect(TX,fy,TW,44);x.fillStyle=MAR;x.font=`600 25px ${MU}`;
+  x.textAlign='left';x.fillText(t('regTot'),cx[0]+12,fy+31);x.textAlign='center';
+  [[3,D.tot.n],[4,D.tot.a],[5,D.tot.g],[6,D.tot.m],[7,fmt(D.tot.b)]].forEach(([j,v])=>x.fillText(D.old&&j<6?'':String(v),cx[j]+cols[j][1]*sc/2,fy+31));
+  x.strokeStyle=MAR;x.lineWidth=2;x.strokeRect(TX,top,TW,fy+44-top);
+  cx.slice(1).forEach(X=>{x.strokeStyle='rgba(122,31,18,.22)';x.lineWidth=1;x.beginPath();x.moveTo(X,top+hh);x.lineTo(X,fy+44);x.stroke();});
+  const by=H-76;x.fillStyle=MUT;x.font=`400 21px ${MU}`;x.textAlign='left';
+  x.fillText(t('regMade')+' · '+new Date().toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'}),TX,by);
+  if(D.old){x.fillText('* '+t('regOld'),TX,by-30);}
+  x.textAlign='right';x.strokeStyle=MUT;x.beginPath();x.moveTo(W-TX-260,by-26);x.lineTo(W-TX,by-26);x.stroke();x.fillText(t('regSign'),W-TX,by);
+  return c;
+}
+function jpegPdf(pages){   // pages: [{bytes:Uint8Array,w,h}] → PDF blob, one full-bleed A4 image per page
+  const E=new TextEncoder(),parts=[],off=[];let len=0;const push=b=>{if(typeof b==='string')b=E.encode(b);parts.push(b);len+=b.length;};
+  const obj=(id,body,stream)=>{off[id]=len;push(id+' 0 obj\n'+body);if(stream){push('\nstream\n');push(stream);push('\nendstream');}push('\nendobj\n');};
+  const n=pages.length,N=2+3*n;push('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Count '+n+' /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>');
+  pages.forEach((p,i)=>{const P=3+3*i,C=P+1,I=P+2,cs=E.encode('q 595.28 0 0 841.89 0 0 cm /Im0 Do Q');
+    obj(P,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+I+' 0 R >> >> /Contents '+C+' 0 R >>');
+    obj(C,'<< /Length '+cs.length+' >>',cs);
+    obj(I,'<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.bytes.length+' >>',p.bytes);});
+  const xr=len;let s='xref\n0 '+(N+1)+'\n0000000000 65535 f \n';for(let i=1;i<=N;i++)s+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+  push(s+'trailer\n<< /Size '+(N+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function regPdf(){
+  const b=$('#bRegPdf');if(b.disabled)return;b.disabled=true;const old=b.textContent;b.textContent=t('regMaking');
+  try{const D=regData(),c=await drawReg(D);
+    const jb=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const bytes=new Uint8Array(await jb.arrayBuffer());
+    const pdf=jpegPdf([{bytes,w:c.width,h:c.height}]),k=D.base,name='naam-jap-register-'+k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'.pdf';
+    const file=new File([pdf],name,{type:'application/pdf'}),text=t('regShare',{m:D.title});
+    let done=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});done=true;}}catch(e){if(e&&e.name==='AbortError')done=true;}
+    if(!done){const a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=name;document.body.append(a);a.click();a.remove();toast(t('shareDl'),'',3600);}
+  }finally{b.disabled=false;b.textContent=old;}
+}
+$('#bReg').onclick=openReg;
+$('#bRegPdf').onclick=regPdf;
+const PAATH=[
+{id:'hanuman',dev:'श्री हनुमान चालीसा',en:'Shri Hanuman Chalisa',by:'गोस्वामी तुलसीदास',byEn:'Goswami Tulsidas',days:[2,6],
+ why:'रोज़ सुबह-शाम; मंगलवार और शनिवार को विशेष।',whyEn:'Morning and evening; special on Tuesday and Saturday.',
+ text:`# दोहा
+श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।
+बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥
+
+बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।
+बल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार॥
+
+# चौपाई
+जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥१॥
+राम दूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥२॥
+महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥३॥
+कंचन बरन बिराज सुबेसा। कानन कुंडल कुंचित केसा॥४॥
+हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥५॥
+संकर सुवन केसरीनंदन। तेज प्रताप महा जग बंदन॥६॥
+बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥७॥
+प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥८॥
+सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥९॥
+भीम रूप धरि असुर सँहारे। रामचंद्र के काज सँवारे॥१०॥
+लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥११॥
+रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥१२॥
+सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥१३॥
+सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥१४॥
+जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥१५॥
+तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥१६॥
+तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥१७॥
+जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥१८॥
+प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥१९॥
+दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥२०॥
+राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥२१॥
+सब सुख लहै तुम्हारी सरना। तुम रच्छक काहू को डर ना॥२२॥
+आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥२३॥
+भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥२४॥
+नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥२५॥
+संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥२६॥
+सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥२७॥
+और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥२८॥
+चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥२९॥
+साधु संत के तुम रखवारे। असुर निकंदन राम दुलारे॥३०॥
+अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥३१॥
+राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥३२॥
+तुम्हरे भजन राम को पावै। जनम जनम के दुख बिसरावै॥३३॥
+अंत काल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥३४॥
+और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥३५॥
+संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥३६॥
+जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥३७॥
+जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥३८॥
+जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥३९॥
+तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय महँ डेरा॥४०॥
+
+# दोहा
+पवन तनय संकट हरन, मंगल मूरति रूप।
+राम लखन सीता सहित, हृदय बसहु सुर भूप॥`},
+
+{id:'shiv',dev:'श्री शिव चालीसा',en:'Shri Shiv Chalisa',by:'अयोध्यादास',byEn:'Ayodhyadas',days:[1],
+ why:'सोमवार और प्रदोष (त्रयोदशी) को विशेष।',whyEn:'Special on Monday and on Pradosh (Trayodashi).',
+ text:`# दोहा
+जय गणेश गिरिजा सुवन, मंगल मूल सुजान।
+कहत अयोध्यादास तुम, देहु अभय वरदान॥
+
+# चौपाई
+जय गिरिजा पति दीन दयाला। सदा करत सन्तन प्रतिपाला॥
+भाल चन्द्रमा सोहत नीके। कानन कुण्डल नागफनी के॥
+अंग गौर शिर गंग बहाये। मुण्डमाल तन क्षार लगाये॥
+वस्त्र खाल बाघम्बर सोहे। छवि को देखि नाग मन मोहे॥
+मैना मातु की ह्वै दुलारी। बाम अंग सोहत छवि न्यारी॥
+कर त्रिशूल सोहत छवि भारी। करत सदा शत्रुन क्षयकारी॥
+नन्दि गणेश सोहै तहँ कैसे। सागर मध्य कमल हैं जैसे॥
+कार्तिक श्याम और गणराऊ। या छवि को कहि जात न काऊ॥
+देवन जबहीं जाय पुकारा। तब ही दुख प्रभु आप निवारा॥
+किया उपद्रव तारक भारी। देवन सब मिलि तुमहिं जुहारी॥
+तुरत षडानन आप पठायउ। लवनिमेष महँ मारि गिरायउ॥
+आप जलंधर असुर संहारा। सुयश तुम्हार विदित संसारा॥
+त्रिपुरासुर सन युद्ध मचाई। सबहिं कृपा कर लीन बचाई॥
+किया तपहिं भागीरथ भारी। पुरब प्रतिज्ञा तासु पुरारी॥
+दानिन महँ तुम सम कोउ नाहीं। सेवक स्तुति करत सदाहीं॥
+वेद नाम महिमा तव गाई। अकथ अनादि भेद नहिं पाई॥
+प्रकटी उदधि मंथन में ज्वाला। जरत सुरासुर भए विहाला॥
+कीन्ह दया तहँ करी सहाई। नीलकण्ठ तब नाम कहाई॥
+पूजन रामचन्द्र जब कीन्हा। जीत के लंक विभीषण दीन्हा॥
+सहस कमल में हो रहे धारी। कीन्ह परीक्षा तबहिं पुरारी॥
+एक कमल प्रभु राखेउ जोई। कमल नयन पूजन चहं सोई॥
+कठिन भक्ति देखी प्रभु शंकर। भए प्रसन्न दिए इच्छित वर॥
+जय जय जय अनन्त अविनाशी। करत कृपा सब के घटवासी॥
+दुष्ट सकल नित मोहि सतावै। भ्रमत रहौं मोहि चैन न आवै॥
+त्राहि त्राहि मैं नाथ पुकारो। येहि अवसर मोहि आन उबारो॥
+लै त्रिशूल शत्रुन को मारो। संकट से मोहि आन उबारो॥
+मात-पिता भ्राता सब होई। संकट में पूछत नहिं कोई॥
+स्वामी एक है आस तुम्हारी। आय हरहु मम संकट भारी॥
+धन निर्धन को देत सदा हीं। जो कोई जांचे सो फल पाहीं॥
+अस्तुति केहि विधि करैं तुम्हारी। क्षमहु नाथ अब चूक हमारी॥
+शंकर हो संकट के नाशन। मंगल कारण विघ्न विनाशन॥
+योगी यति मुनि ध्यान लगावैं। शारद नारद शीश नवावैं॥
+नमो नमो जय नमः शिवाय। सुर ब्रह्मादिक पार न पाय॥
+जो यह पाठ करे मन लाई। ता पर होत है शम्भु सहाई॥
+ॠनियां जो कोई हो अधिकारी। पाठ करे सो पावन हारी॥
+पुत्र हीन कर इच्छा जोई। निश्चय शिव प्रसाद तेहि होई॥
+पण्डित त्रयोदशी को लावे। ध्यान पूर्वक होम करावे॥
+त्रयोदशी व्रत करै हमेशा। ताके तन नहीं रहै कलेशा॥
+धूप दीप नैवेद्य चढ़ावे। शंकर सम्मुख पाठ सुनावे॥
+जन्म जन्म के पाप नसावे। अन्त धाम शिवपुर में पावे॥
+कहैं अयोध्यादास आस तुम्हारी। जानि सकल दुःख हरहु हमारी॥
+
+# दोहा
+नित्त नेम उठि प्रातः ही, पाठ करो चालीसा।
+तुम मेरी मनोकामना, पूर्ण करो जगदीश॥
+
+मगसर छठि हेमन्त ॠतु, संवत चौसठ जान।
+अस्तुति चालीसा शिवहि, पूर्ण कीन कल्यान॥`},
+
+{id:'aditya',dev:'आदित्य हृदय स्तोत्र',en:'Aditya Hriday Stotra',by:'वाल्मीकि रामायण, युद्धकाण्ड',byEn:'Valmiki Ramayana, Yuddha Kanda',days:[0],
+ why:'रविवार को, सूर्योदय के समय सूर्य की ओर मुख करके।',whyEn:'On Sunday, at sunrise, facing the sun.',
+ text:`ततो युद्धपरिश्रान्तं समरे चिन्तया स्थितम्।
+रावणं चाग्रतो दृष्ट्वा युद्धाय समुपस्थितम्॥१॥
+दैवतैश्च समागम्य द्रष्टुमभ्यागतो रणम्।
+उपागम्याब्रवीद्राममगस्त्यो भगवानृषिः॥२॥
+राम राम महाबाहो शृणु गुह्यं सनातनम्।
+येन सर्वानरीन्वत्स समरे विजयिष्यसि॥३॥
+आदित्यहृदयं पुण्यं सर्वशत्रुविनाशनम्।
+जयावहं जपेन्नित्यमक्षय्यं परमं शिवम्॥४॥
+सर्वमङ्गलमाङ्गल्यं सर्वपापप्रणाशनम्।
+चिन्ताशोकप्रशमनमायुर्वर्धनमुत्तमम्॥५॥
+रश्मिमन्तं समुद्यन्तं देवासुरनमस्कृतम्।
+पूजयस्व विवस्वन्तं भास्करं भुवनेश्वरम्॥६॥
+सर्वदेवात्मको ह्येष तेजस्वी रश्मिभावनः।
+एष देवासुरगणाँल्लोकान् पाति गभस्तिभिः॥७॥
+एष ब्रह्मा च विष्णुश्च शिवः स्कन्दः प्रजापतिः।
+महेन्द्रो धनदः कालो यमः सोमो ह्यपां पतिः॥८॥
+पितरो वसवः साध्या ह्यश्विनौ मरुतो मनुः।
+वायुर्वह्निः प्रजाप्राण ऋतुकर्ता प्रभाकरः॥९॥
+आदित्यः सविता सूर्यः खगः पूषा गभस्तिमान्।
+सुवर्णसदृशो भानुर्हिरण्यरेता दिवाकरः॥१०॥
+हरिदश्वः सहस्रार्चिः सप्तसप्तिर्मरीचिमान्।
+तिमिरोन्मथनः शम्भुस्त्वष्टा मार्ताण्ड अंशुमान्॥११॥
+हिरण्यगर्भः शिशिरस्तपनो भास्करो रविः।
+अग्निगर्भोऽदितेः पुत्रः शङ्खः शिशिरनाशनः॥१२॥
+व्योमनाथस्तमोभेदी ऋग्यजुःसामपारगः।
+घनवृष्टिरपां मित्रो विन्ध्यवीथीप्लवङ्गमः॥१३॥
+आतपी मण्डली मृत्युः पिङ्गलः सर्वतापनः।
+कविर्विश्वो महातेजाः रक्तः सर्वभवोद्भवः॥१४॥
+नक्षत्रग्रहताराणामधिपो विश्वभावनः।
+तेजसामपि तेजस्वी द्वादशात्मन्नमोऽस्तु ते॥१५॥
+नमः पूर्वाय गिरये पश्चिमायाद्रये नमः।
+ज्योतिर्गणानां पतये दिनाधिपतये नमः॥१६॥
+जयाय जयभद्राय हर्यश्वाय नमो नमः।
+नमो नमः सहस्रांशो आदित्याय नमो नमः॥१७॥
+नम उग्राय वीराय सारङ्गाय नमो नमः।
+नमः पद्मप्रबोधाय मार्ताण्डाय नमो नमः॥१८॥
+ब्रह्मेशानाच्युतेशाय सूर्यायादित्यवर्चसे।
+भास्वते सर्वभक्षाय रौद्राय वपुषे नमः॥१९॥
+तमोघ्नाय हिमघ्नाय शत्रुघ्नायामितात्मने।
+कृतघ्नघ्नाय देवाय ज्योतिषां पतये नमः॥२०॥
+तप्तचामीकराभाय वह्नये विश्वकर्मणे।
+नमस्तमोऽभिनिघ्नाय रुचये लोकसाक्षिणे॥२१॥
+नाशयत्येष वै भूतं तदेव सृजति प्रभुः।
+पायत्येष तपत्येष वर्षत्येष गभस्तिभिः॥२२॥
+एष सुप्तेषु जागर्ति भूतेषु परिनिष्ठितः।
+एष एवाग्निहोत्रं च फलं चैवाग्निहोत्रिणाम्॥२३॥
+वेदाश्च क्रतवश्चैव क्रतूनां फलमेव च।
+यानि कृत्यानि लोकेषु सर्व एष रविः प्रभुः॥२४॥
+एनमापत्सु कृच्छ्रेषु कान्तारेषु भयेषु च।
+कीर्तयन् पुरुषः कश्चिन्नावसीदति राघव॥२५॥
+पूजयस्वैनमेकाग्रो देवदेवं जगत्पतिम्।
+एतत् त्रिगुणितं जप्त्वा युद्धेषु विजयिष्यसि॥२६॥
+अस्मिन् क्षणे महाबाहो रावणं त्वं वधिष्यसि।
+एवमुक्त्वा तदागस्त्यो जगाम च यथागतम्॥२७॥
+एतच्छ्रुत्वा महातेजा नष्टशोकोऽभवत्तदा।
+धारयामास सुप्रीतो राघवः प्रयतात्मवान्॥२८॥
+आदित्यं प्रेक्ष्य जप्त्वा तु परं हर्षमवाप्तवान्।
+त्रिराचम्य शुचिर्भूत्वा धनुरादाय वीर्यवान्॥२९॥
+रावणं प्रेक्ष्य हृष्टात्मा युद्धाय समुपागमत्।
+सर्वयत्नेन महता वधे तस्य धृतोऽभवत्॥३०॥
+अथ रविरवदन्निरीक्ष्य रामं मुदितमनाः परमं प्रहृष्यमाणः।
+निशिचरपतिसंक्षयं विदित्वा सुरगणमध्यगतो वचस्त्वरेति॥३१॥`},
+
+{id:'ashtak',dev:'संकटमोचन हनुमानाष्टक',en:'Sankat Mochan Hanumanashtak',by:'गोस्वामी तुलसीदास',byEn:'Goswami Tulsidas',days:[2],
+ why:'संकट के समय, और मंगलवार को हनुमान चालीसा के बाद।',whyEn:'In times of trouble, and on Tuesday after the Hanuman Chalisa.',
+ text:`बाल समय रबि भक्षि लियो तब, तीनहुँ लोक भयो अँधियारो।
+ताहि सों त्रास भयो जग को, यह संकट काहु सों जात न टारो।
+देवन आनि करी बिनती तब, छाँड़ि दियो रबि कष्ट निवारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥१॥
+
+बालि की त्रास कपीस बसै गिरि, जात महाप्रभु पंथ निहारो।
+चौंकि महामुनि साप दियो तब, चाहिय कौन बिचार बिचारो।
+कै द्विज रूप लिवाय महाप्रभु, सो तुम दास के सोक निवारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥२॥
+
+अंगद के सँग लेन गये सिय, खोज कपीस यह बैन उचारो।
+जीवत ना बचिहौ हम सो जु, बिना सुधि लाए इहाँ पगु धारो।
+हेरि थके तट सिंधु सबै तब, लाय सिया-सुधि प्रान उबारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥३॥
+
+रावन त्रास दई सिय को सब, राक्षसि सों कहि सोक निवारो।
+ताहि समय हनुमान महाप्रभु, जाय महा रजनीचर मारो।
+चाहत सीय असोक सों आगि सु, दै प्रभु मुद्रिका सोक निवारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥४॥
+
+बान लग्यो उर लछिमन के तब, प्रान तजे सुत रावन मारो।
+लै गृह बैद्य सुषेन समेत, तबै गिरि द्रोन सु बीर उपारो।
+आनि सजीवन हाथ दई तब, लछिमन के तुम प्रान उबारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥५॥
+
+रावन जुद्ध अजान कियो तब, नाग कि फाँस सबै सिर डारो।
+श्रीरघुनाथ समेत सबै दल, मोह भयो यह संकट भारो।
+आनि खगेस तबै हनुमान जु, बंधन काटि सुत्रास निवारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥६॥
+
+बंधु समेत जबै अहिरावन, लै रघुनाथ पताल सिधारो।
+देबिहिं पूजि भली बिधि सों बलि, देउ सबै मिलि मंत्र बिचारो।
+जाय सहाय भयो तब ही, अहिरावन सैन्य समेत सँहारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥७॥
+
+काज किये बड़ देवन के तुम, बीर महाप्रभु देखि बिचारो।
+कौन सो संकट मोर गरीब को, जो तुमसों नहिं जात है टारो।
+बेगि हरो हनुमान महाप्रभु, जो कछु संकट होय हमारो।
+को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥८॥
+
+# दोहा
+लाल देह लाली लसे, अरु धरि लाल लँगूर।
+बज्र देह दानव दलन, जय जय जय कपि सूर॥`},
+
+{id:'aarti',dev:'ॐ जय जगदीश हरे',en:'Om Jai Jagdish Hare',by:'पं. श्रद्धाराम फिल्लौरी',byEn:'Pt. Shardha Ram Phillauri',days:[],
+ why:'संध्या आरती; हर पूजा के अंत में।',whyEn:'Evening aarti; at the end of every puja.',
+ text:`ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।
+भक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे॥
+ॐ जय जगदीश हरे॥
+
+जो ध्यावे फल पावे, दुख बिनसे मन का, स्वामी दुख बिनसे मन का।
+सुख सम्पति घर आवे, कष्ट मिटे तन का॥
+ॐ जय जगदीश हरे॥
+
+मात पिता तुम मेरे, शरण गहूँ किसकी, स्वामी शरण गहूँ मैं किसकी।
+तुम बिन और न दूजा, आस करूँ जिसकी॥
+ॐ जय जगदीश हरे॥
+
+तुम पूरण परमात्मा, तुम अन्तर्यामी, स्वामी तुम अन्तर्यामी।
+पारब्रह्म परमेश्वर, तुम सब के स्वामी॥
+ॐ जय जगदीश हरे॥
+
+तुम करुणा के सागर, तुम पालनकर्ता, स्वामी तुम पालनकर्ता।
+मैं मूरख खल कामी, कृपा करो भर्ता॥
+ॐ जय जगदीश हरे॥
+
+तुम हो एक अगोचर, सबके प्राणपति, स्वामी सबके प्राणपति।
+किस विध मिलूँ दयामय, तुमको मैं कुमति॥
+ॐ जय जगदीश हरे॥
+
+दीनबन्धु दुखहर्ता, ठाकुर तुम मेरे, स्वामी रक्षक तुम मेरे।
+अपने हाथ उठाओ, अपनी शरण लगाओ, द्वार पड़ा तेरे॥
+ॐ जय जगदीश हरे॥
+
+विषय विकार मिटाओ, पाप हरो देवा, स्वामी पाप हरो देवा।
+श्रद्धा भक्ति बढ़ाओ, सन्तन की सेवा॥
+ॐ जय जगदीश हरे॥`}
+];
+/* ================= v3: paath (chalisa, stotra, aarti) ================= */
+Object.assign(T.en,{pathT:'Paath',pathVachan:"Today's vachan",pathVachanS:'A line of wisdom for the day',pathToday:'today {n}×',pathTodaySp:'Special today',
+  pathDone:'Paath complete 🙏',pathDoneT:'Paath complete · today {n}×',pathDoneS:'{n} in all',pathTot:'In all {n}×',pathSize:'Text size'});
+Object.assign(T.hi,{pathT:'पाठ',pathVachan:'आज का वचन',pathVachanS:'दिन के लिए एक सुंदर वचन',pathToday:'आज {n} बार',pathTodaySp:'आज विशेष',
+  pathDone:'पाठ पूरा हुआ 🙏',pathDoneT:'पाठ पूरा · आज {n} बार',pathDoneS:'कुल {n} बार',pathTot:'कुल {n} बार',pathSize:'अक्षर का आकार'});
+function pathToday(id){const P=S.pathDay;return P&&P.d===dkey()&&P.c?+P.c[id]||0:0;}
+function renderPaath(){
+  const B=$('#pathList');B.innerHTML='';const wd=new Date().getDay(),hi=S.lang==='hi';
+  const v=el('button','pcard vach');v.append(el('div','pt',t('pathVachan')),el('div','ps',t('pathVachanS')));v.onclick=()=>{closeSheets();showVachan(0);};B.append(v);
+  PAATH.forEach(p=>{const c=el('button','pcard'),n=pathToday(p.id),sp=p.days.includes(wd);
+    const top=el('div','pt',hi?p.dev:p.en);if(sp)top.append(el('em',null,t('pathTodaySp')));
+    c.append(top,el('div','ps',hi?p.why:p.whyEn));
+    if(n)c.append(el('span','pn',t('pathToday',{n})));
+    c.onclick=()=>openPath(p.id);B.append(c);});
+}
+let pathCur=null;
+function pathHtml(p){
+  const parts=p.text.split('\n');let h='',buf=[];const flush=()=>{if(buf.length)h+='<p>'+buf.join('<br>')+'</p>';buf=[];};
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  parts.forEach(l=>{if(l.startsWith('# ')){flush();h+='<h4>'+esc(l.slice(2))+'</h4>';}else if(!l.trim())flush();
+    else{const x=esc(l).replace(/(॥[०-९]+॥)$/,'<i>$1</i>'),k=x.indexOf('। ');
+      if(k>0&&k<x.length-6){flush();h+='<p class="cp">'+x.slice(0,k+1)+'<br>'+x.slice(k+2)+'</p>';}else buf.push(x);}});flush();return h;
+}
+function pathMeta(){const p=pathCur,n=pathToday(p.id),tot=(S.pathTot&&S.pathTot[p.id])||0;
+  $('#rdMeta').textContent=(S.lang==='hi'?p.by:p.byEn)+(n?' · '+t('pathToday',{n}):'')+(tot?' · '+t('pathTot',{n:tot}):'');}
+function openPath(id){
+  const p=PAATH.find(x=>x.id===id);if(!p)return;pathCur=p;closeSheets();const hi=S.lang==='hi';
+  $('#rdTitle').textContent=hi?p.dev:p.en;$('#rdWhy').textContent=hi?p.why:p.whyEn;$('#rdText').innerHTML=pathHtml(p);pathMeta();
+  const R=$('#reader');R.style.setProperty('--rs',S.pathSize||1);R.classList.add('on');
+  const pos=(S.pathPos&&S.pathPos[id])||0,sc=$('#rdScroll');requestAnimationFrame(()=>{sc.scrollTop=pos*(sc.scrollHeight-sc.clientHeight);});
+}
+function closePath(){const R=$('#reader');if(!R.classList.contains('on'))return;const sc=$('#rdScroll'),max=sc.scrollHeight-sc.clientHeight;
+  S.pathPos=S.pathPos||{};S.pathPos[pathCur.id]=max>0?Math.round(sc.scrollTop/max*100)/100:0;save();R.classList.remove('on');}
+$('#bVachan').onclick=()=>{renderPaath();openSheet('#shPath');};
+$('#rdBack').onclick=()=>{closePath();renderPaath();openSheet('#shPath');};
+$('#rdMinus').onclick=()=>{S.pathSize=Math.max(.8,Math.round(((S.pathSize||1)-.1)*10)/10);save();$('#reader').style.setProperty('--rs',S.pathSize);};
+$('#rdPlus').onclick=()=>{S.pathSize=Math.min(1.8,Math.round(((S.pathSize||1)+.1)*10)/10);save();$('#reader').style.setProperty('--rs',S.pathSize);};
+$('#rdDone').onclick=()=>{const id=pathCur.id,d=dkey();
+  if(!S.pathDay||S.pathDay.d!==d)S.pathDay={d,c:{}};S.pathDay.c[id]=(+S.pathDay.c[id]||0)+1;
+  S.pathTot=S.pathTot||{};S.pathTot[id]=(+S.pathTot[id]||0)+1;
+  S.pathLog=S.pathLog||{};S.pathLog[d]=S.pathLog[d]||{};S.pathLog[d][id]=S.pathDay.c[id];
+  S.pathPos=S.pathPos||{};S.pathPos[id]=0;save();pathMeta();
+  const b=$('#rdDone');b.textContent='✓ '+t('pathDoneT',{n:S.pathDay.c[id]});b.disabled=true;setTimeout(()=>{b.textContent=t('pathDone');b.disabled=false;$('#rdScroll').scrollTo({top:0,behavior:'smooth'});},1800);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePath();},true);
+
+/* ================= v3: backup / restore ================= */
+Object.assign(T.en,{bkT:'Backup',bkMake:'Make backup',bkLoad:'Restore from backup',bkNote:'If you change phones or the app gets removed, this file brings back your whole count. Send it to yourself on WhatsApp or keep it in Google Drive.',
+  bkLast:'Last backup: {d}',bkNever:'No backup made yet.',bkShare:'Naam Jap backup — {d}. Keep this file safe.',bkBad:'This is not a Naam Jap backup file.',
+  bkDone:'Backup restored · {n} days added',bkSame:'Everything in this backup is already here.',bkFrom:'Backup of {d}: {m} malas, {days} days'});
+Object.assign(T.hi,{bkT:'बैकअप',bkMake:'बैकअप बनाएँ',bkLoad:'बैकअप से वापस लाएँ',bkNote:'फ़ोन बदले या ऐप हट जाए, तो इस फ़ाइल से पूरी गिनती वापस आ जाएगी। इसे WhatsApp पर खुद को भेज दें या Google Drive में रख लें।',
+  bkLast:'आखिरी बैकअप: {d}',bkNever:'अभी तक कोई बैकअप नहीं बना।',bkShare:'नाम जप बैकअप — {d}। यह फ़ाइल सँभाल कर रखें।',bkBad:'यह नाम जप की बैकअप फ़ाइल नहीं है।',
+  bkDone:'बैकअप वापस आ गया · {n} दिन जुड़े',bkSame:'इस बैकअप का सब कुछ पहले से यहाँ है।',bkFrom:'{d} का बैकअप: {m} माला, {days} दिन'});
+function bkRender(){const N=$('#bkNote');if(!N)return;N.textContent=t('bkNote')+' '+(S.lastBackup?t('bkLast',{d:new Date(S.lastBackup).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}):t('bkNever'));}
+async function bkMake(){
+  const now=new Date(),d=dkey(now),data=JSON.parse(JSON.stringify(S));delete data.lastBackup;
+  const txt=JSON.stringify({app:'naamjap',v:1,at:now.toISOString(),data});
+  const name='naam-jap-backup-'+d+'.txt',file=new File([txt],name,{type:'text/plain'}),text=t('bkShare',{d:now.toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})});
+  let done=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});done=true;}}catch(e){if(e&&e.name==='AbortError')return;}
+  if(!done){try{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();toast(t('shareDl'),'',3600);}catch(e){}}
+  S.lastBackup=now.getTime();save();bkRender();
+}
+function bkMerge(B){
+  const loc0=S,keep=['hist','total','malas','n','turned','lastBackup'];let added=0;
+  for(const k in B){if(keep.includes(k)||!(k in DEF))continue;if(JSON.stringify(loc0[k])===JSON.stringify(DEF[k]))loc0[k]=B[k];}
+  const H=B.hist&&typeof B.hist==='object'?B.hist:{};
+  for(const k in H){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!H[k]||typeof H[k]!=='object')continue;const a=loc0.hist[k];
+    if(!a||(+a.b||0)<(+H[k].b||0)){if(!a||!(+a.b))added++;loc0.hist[k]=H[k];}}
+  loc0.total=Math.max(+loc0.total||0,+B.total||0);loc0.malas=Math.max(+loc0.malas||0,+B.malas||0);
+  return added;
+}
+$('#bkMake').onclick=bkMake;
+$('#bkLoad').onclick=()=>$('#bkIn').click();
+$('#bkIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  let j=null;try{if(f.size<5e6)j=JSON.parse(await f.text());}catch(x){}
+  if(!j||j.app!=='naamjap'||!j.data||typeof j.data.hist!=='object'){closeSheets();toast(t('bkBad'),'',4000);return;}
+  if(busy)return;const B=j.data,hd=Object.values(B.hist).filter(h=>h&&+h.b>0);
+  const info=t('bkFrom',{d:new Date(j.at).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}),m:fmt(B.malas||hd.reduce((a,h)=>a+(+h.m||0),0)),days:hd.length});
+  const n=bkMerge(B);save();closeSheets();
+  toast(n?t('bkDone',{n}):t('bkSame'),info,4000);setTimeout(()=>location.reload(),2200);
+};
+{const _rs=renderSettings;renderSettings=function(){_rs.apply(this,arguments);bkRender();};}
+
+$('#regPrev').onclick=()=>{regOff--;renderReg();};
+$('#regNext').onclick=()=>{if(regOff<0){regOff++;renderReg();}};
+
 $('#bShareMe').onclick=shareMine;
 const onNet=()=>{const o=$('#gOff');if(o)o.hidden=navigator.onLine;renderStrip();if(navigator.onLine&&S.gCode){gDirty=true;gPush();}};
 window.addEventListener('online',onNet);window.addEventListener('offline',onNet);
@@ -2585,7 +3161,7 @@ $('#bHelp').onclick=showIntro;
 $('#bHelp2').onclick=()=>{closeSheets();showIntro();};
 $('#bAnu2').onclick=openAnu;
 $('#anuLine').onclick=openAnu;
-$('#bVachan').onclick=()=>showVachan(0);
+
 $('#bGroup').onclick=openGroup;
 $('#gStrip').onclick=()=>{if(unread())gTab='chat';openGroup();};
 
