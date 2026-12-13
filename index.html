@@ -233,8 +233,10 @@ html[lang=hi] .mcols small{letter-spacing:.04em;font-size:11.5px}
 .symgrid button.sel{border:2px solid var(--gold);background:rgba(242,184,75,.1)}
 .symgrid svg{width:52px;height:62px}
 .mlive div b{font:600 13px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold);margin-top:1px}
-.mlive div.off svg{filter:grayscale(.5) brightness(.6)}
-.mlive div.off .fl{display:none}
+.mlive div.off svg{filter:grayscale(1) brightness(.5);opacity:.55}
+.mlive div.off .fw,.mlive div.off [fill^="url(#g"]{display:none}
+.mlive div.off span{opacity:.6}
+.mlive div:not(.off) span{color:var(--gold)}
 .mlive{gap:8px}
 .mlive .more{font:600 12px Mukta,sans-serif;color:var(--gold);align-self:center}
 body.bigtxt .mtabs button{font-size:16px}
@@ -1788,7 +1790,7 @@ async function firebaseBackend(cfg){
     async createGroup(code,data){await F.setDoc(F.doc(db,'groups',code),{...data,code,createdBy:uid,createdAt:F.serverTimestamp()});},
     async updateGroup(code,data){await F.updateDoc(F.doc(db,'groups',code),data);},
     async getMember(code){const s=await F.getDoc(mdoc(code));return s.exists()?s.data():null;},
-    async setMember(code,data){await F.setDoc(mdoc(code),{...data,last:F.serverTimestamp()},{merge:true});},
+    async setMember(code,data){const d={...data,last:F.serverTimestamp()};if(d.jl==='now')d.jl=F.serverTimestamp();else delete d.jl;await F.setDoc(mdoc(code),d,{merge:true});},
     async removeMember(code,id){await F.deleteDoc(mdoc(code,id));},
     async addCarry(code,n){await F.updateDoc(F.doc(db,'groups',code),{carry:F.increment(n)});},
     async sendMsg(code,data,id){const d={...data,uid,at:F.serverTimestamp()};
@@ -1805,7 +1807,7 @@ async function firebaseBackend(cfg){
     watch(code,onG,onM,onE){
       const u1=F.onSnapshot(F.doc(db,'groups',code),s=>onG(s.exists()?s.data():null),onE);
       const u2=F.onSnapshot(F.collection(db,'groups',code,'members'),qs=>onM(qs.docs.map(d=>{
-        const x=d.data({serverTimestamps:'estimate'});return{...x,id:d.id,lastMs:x.last&&x.last.toMillis?x.last.toMillis():0};})),onE);
+        const x=d.data({serverTimestamps:'estimate'});return{...x,id:d.id,lastMs:x.last&&x.last.toMillis?x.last.toMillis():0,jlMs:x.jl&&x.jl.toMillis?x.jl.toMillis():(x.jl===undefined?undefined:0)};})),onE);
       return()=>{u1();u2();};}
   };
 }
@@ -1815,8 +1817,8 @@ function mockBackend(){   // ?demo=1 : sample members so the group screens can b
   const prs={},psubs=[],pemit=code=>psubs.filter(x=>x.code===code).forEach(x=>x.cb((prs[code]||[]).map(p=>({...p,by:{...p.by}}))));
   const names=['Sita Devi','Ramesh','Gopal ji','Anita','Meera'];
   const emit=code=>subs.filter(x=>x.code===code).forEach(x=>{x.onG(groups[code]||null);x.onM(Object.entries(members[code]||{}).map(([id,m])=>({...m,id})));});
-  setInterval(()=>{for(const code in members)for(const id in members[code]){if(id===uid||Math.random()<.5)continue;const m=members[code][id];
-    m.today+=1+Math.floor(Math.random()*4);m.total+=0;m.total=Math.max(m.total,m.today);m.malas=Math.floor(m.today/108);m.lastMs=Date.now();}
+  setInterval(()=>{for(const code in members)for(const id in members[code]){if(id===uid||!/^u[01]$/.test(id)||Math.random()<.5)continue;const m=members[code][id];
+    m.today+=1+Math.floor(Math.random()*4);m.total+=0;m.total=Math.max(m.total,m.today);m.malas=Math.floor(m.today/108);m.lastMs=m.jlMs=Date.now();}
     for(const code in members)emit(code);},2500);
   setInterval(()=>{for(const code in msgs){if(Math.random()<.6)continue;const i=Math.floor(Math.random()*names.length);
     msgs[code].push({id:'m'+Date.now(),uid:'u'+i,name:names[i],kind:'bless',b:['pranam','flower','jaiho','radhe'][Math.floor(Math.random()*4)],atMs:Date.now()});memit(code);}},9000);
@@ -1825,7 +1827,7 @@ function mockBackend(){   // ?demo=1 : sample members so the group screens can b
     async createGroup(code,data){groups[code]={...data,code,createdBy:uid};seed(code);},
     async updateGroup(code,data){Object.assign(groups[code],data);emit(code);},
     async getMember(code){return (members[code]||{})[uid]||null;},
-    async setMember(code,data){(members[code]=members[code]||{})[uid]={...((members[code]||{})[uid]||{}),...data,lastMs:Date.now()};emit(code);},
+    async setMember(code,data){const j=data.jl==='now';const d={...data};delete d.jl;(members[code]=members[code]||{})[uid]={...((members[code]||{})[uid]||{}),...d,lastMs:Date.now(),...(j?{jlMs:Date.now()}:{})};emit(code);},
     async removeMember(code,id){delete members[code][id||uid];emit(code);},
     async addCarry(code,n){groups[code].carry=(groups[code].carry||0)+n;emit(code);},
     async sendMsg(code,data,id){const L=msgs[code]=msgs[code]||[];if(id&&L.some(m=>m.id===id))throw new Error('exists');
@@ -1860,7 +1862,8 @@ function backend(){
   if(!gbPromise)gbPromise=(DEMO?Promise.resolve(mockBackend()):firebaseBackend(FB_CFG)).then(b=>(GB=b)).catch(e=>{gbPromise=null;throw e;});
   return gbPromise;
 }
-function gMark(d){if(!S.gCode)return;gLocalMs=Date.now();S.gTotal=Math.max(0,(S.gTotal||0)+d);gDirty=true;if(!gTimer)gTimer=setTimeout(gPush,30000);}
+let gJap=false;
+function gMark(d){if(!S.gCode)return;gLocalMs=Date.now();if(d>0)gJap=true;S.gTotal=Math.max(0,(S.gTotal||0)+d);gDirty=true;if(!gTimer)gTimer=setTimeout(gPush,30000);}
 function weekKey(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d);}   // Monday
 const monthKey=()=>dkey().slice(0,7)+'-01';
 function sumFrom(from,k){let b=0,m=0;const to=dkey();for(const d in S.hist)if(d>=from&&d<=to){const x=k?part(S.hist[d],k):S.hist[d];b+=+x.b||0;m+=+x.m||0;}return{b,m};}
@@ -1876,8 +1879,8 @@ function periodRow(){const w=sumFrom(weekKey(),'g'),mo=sumFrom(monthKey(),'g');r
 async function gPush(){
   clearTimeout(gTimer);gTimer=null;
   if(!S.gCode||!gDirty||!GB)return;gDirty=false;const td=today();
-  const gp=part(td,'g');try{await GB.setMember(S.gCode,{name:S.gName||'—',today:gp.b,malas:gp.m,day:dkey(),total:S.gTotal||0,streak:streak(),...periodRow()});}
-  catch(e){gDirty=true;}
+  const gp=part(td,'g'),j=gJap;gJap=false;try{await GB.setMember(S.gCode,{name:S.gName||'—',today:gp.b,malas:gp.m,day:dkey(),total:S.gTotal||0,streak:streak(),...periodRow(),...(j?{jl:'now'}:{})});}
+  catch(e){gDirty=true;if(j)gJap=true;}
 }
 function gUnwatch(){if(gUnsub){gUnsub();gUnsub=null;}if(gMsgUnsub){gMsgUnsub();gMsgUnsub=null;}if(gPrUnsub){gPrUnsub();gPrUnsub=null;}}
 let gPrayers=[],gPrUnsub=null;
@@ -1900,11 +1903,12 @@ function members(){   // what the group sees, with my own row always up to date 
   const td=part(today(),'g'),mine={id:me,name:S.gName||'—',today:td.b,malas:td.m,day:dkey(),total:S.gTotal||0,...periodRow(),lastMs:Math.max(gLocalMs,0)};
   const out=gMembers.filter(m=>m.id!==me),old=gMembers.find(m=>m.id===me);
   if(old&&old.lastMs>mine.lastMs)mine.lastMs=old.lastMs;
+  mine.jlMs=Math.max(gLocalMs,(old&&old.jlMs)||0);
   out.push(mine);return out;
 }
 const groupTotal=()=>members().reduce((a,m)=>a+(+m.total||0),0)+(+(gGroup&&gGroup.carry)||0);
 const groupToday=()=>members().reduce((a,m)=>a+(m.day===dkey()?(+m.today||0):0),0);
-const isLive=m=>m.lastMs&&Date.now()-m.lastMs<120000;
+const isLive=m=>{const t0=m.jlMs!==undefined?m.jlMs:m.lastMs;return !!t0&&Date.now()-t0<120000;};
 function checkGoal(before){
   const g=gGroup;if(!g||!g.goal)return;const now=groupTotal();
   if(before>0)[25,50,75,100].forEach(q=>{const mark=g.goal*q/100;if(before<mark&&now>=mark)postEvent({ev:'goal',pct:q},'goal-'+q);});
@@ -2431,7 +2435,7 @@ const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f
   ['#ffd0b0','#e07a4a','#7a3418'],['#fbe7a9','#c99a3a','#6b4a12'],['#f7d7c4','#c9826a','#704030'],['#e8d9b8','#a88d55','#54441f']];
 const hashId=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);};
 let jid=0;
-function flame(u,x,y,s){return`<g transform="translate(${x} ${y}) scale(${s})">
+function flame(u,x,y,s){return`<g class="fw" transform="translate(${x} ${y}) scale(${s})">
   <ellipse cx="0" cy="-9" rx="11" ry="14" fill="url(#g${u})" opacity=".85"><animate attributeName="opacity" values=".7;.95;.75;.9;.7" dur="2.6s" repeatCount="indefinite"/></ellipse>
   <g class="fl"><path d="M0-22C-5.5-13-6-6-3.4-1.5Q0 1.5 3.4-1.5C6-6 5.5-13 0-22z" fill="url(#f${u})"/>
   <path d="M0-14C-2.4-8.5-2.4-4.5-1.2-2.4Q0-1 1.2-2.4C2.4-4.5 2.4-8.5 0-14z" fill="#fffbe8"/>
