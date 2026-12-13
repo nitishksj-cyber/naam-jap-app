@@ -567,6 +567,16 @@ body:not(.atZero) .guruAdd{display:none}
 .guNew[hidden]{display:none}
 .gnc{width:100%;max-width:420px;border-radius:22px;padding:20px 18px 16px;text-align:center;background:var(--sheet);box-shadow:0 -1px 0 rgba(242,184,75,.4),0 -12px 30px rgba(0,0,0,.45)}
 .gnc .gnI{font-size:34px}.gnc h3{margin:6px 0 4px;color:var(--gold);font:500 19px Mukta,sans-serif}.gnc p{margin:0 0 14px;color:var(--ink);font-size:14px}
+body.darshan header,body.darshan .banner,body.darshan .statline,body.darshan #modeBar,body.darshan .dedic,body.darshan footer,body.darshan .gstrip,body.darshan .count,body.darshan .guruAdd{display:none!important}
+.dexit{display:none;position:fixed;left:0;right:0;top:0;height:calc(72px + env(safe-area-inset-top));z-index:6;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);border:0;color:var(--gold);
+ font:500 12.5px Mukta,sans-serif;align-items:flex-start;justify-content:center;padding-top:calc(14px + env(safe-area-inset-top));cursor:pointer;transition:opacity 1.2s}
+body.darshan .dexit{display:flex}
+.dexit.dim{opacity:.28}
+#mCols{cursor:pointer}
+footer .dbtn{margin:0 auto}
+footer .hint:empty{display:none}
+footer:has(.hint:not(:empty)) .dbtn span{display:none}
+footer:has(.hint:not(:empty)) .dbtn{margin:0}
 .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.g3 .big{text-align:center;padding:10px 4px}
 .grid.g3 .big b{font-size:26px;font-variant-numeric:lining-nums}
@@ -620,8 +630,10 @@ body:not(.atZero) .guruAdd{display:none}
     <button class="icon exitfocus" id="bExit" data-ta="openEyes"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 
+  <button class="dexit" id="dExit" data-ta="dExitA"><span data-t="dExitT"></span></button>
   <footer>
     <button class="btn" id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-t="undo">Undo</span></button>
+    <button class="btn dbtn" id="bDarshan"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="8.5"/><path d="M3 5V3h2M21 5V3h-2M3 19v2h2M21 19v2h-2"/></svg><span data-t="dBtn"></span></button>
     <div class="hint" id="hint"></div>
     <button class="btn" id="bFocus"><svg viewBox="0 0 24 24"><path d="M3 10c2.6 3.2 5.6 4.8 9 4.8s6.4-1.6 9-4.8"/><path d="M6.2 13.4L4.6 16M12 14.8v3M17.8 13.4l1.6 2.6"/></svg><span data-t="eyes">Eyes closed</span></button>
   </footer>
@@ -1388,13 +1400,18 @@ function at(p){
   return[A[0]+tx*f,A[1]+ty*f,A[2]+tz*f,tx/tl,ty/tl,tz/tl];
 }
 function prj(x,y,z){const d=CAM.D-z;return[CAM.ox+CAM.F*x/d,CAM.oy-CAM.F*y/d,CAM.F/d];}
-function layGuru(){const g=$('#guru');if(!g||!CAM||!CAM.hole)return;try{guruAddVis();}catch(e){}const {hw,hh}=CAM.hole,cx=CAM.cx,cy=CAM.cy;
-  const fw=Math.round(Math.min(hw*1.86,260)),fh=Math.round(Math.min(fw*1.3,hh*1.32)),fn=Math.round(Math.max(34,Math.min(64,fw*.34)));
-  const top=cy-hh*.9+8,gy=top+fh/2;   // frame near the top of the hole, count right under it
-  g.style.width=fw+'px';g.style.height=fh+'px';g.style.left=cx+'px';g.style.top=gy+'px';
-  const a=$('#guruAdd');if(a){a.style.width=fw+'px';a.style.height=fh+'px';a.style.left=cx+'px';a.style.top=gy+'px';}
-  const r=document.documentElement.style;r.setProperty('--guN',fn+'px');r.setProperty('--guT',(top+fh+6)+'px');
-  guruRing();guruPlace();}
+const GAR=1.3;   // photo frame is always this shape, so the crop looks the same in every mode
+function layGuru(){const g=$('#guru');if(!g)return;try{guruAddVis();}catch(e){}
+  const dz=document.body.classList.contains('darshan'),r=document.documentElement.style,a=$('#guruAdd'),cnt=$('#count');let fw,fh,fx,top,fn;
+  if(S.view==='full'){if(!CAM||!CAM.hole)return;const {hl,hr,hh}=CAM.hole,cy=CAM.cy,L=hl*.94,Rr=hr*.94;
+    fw=Math.min(L+Rr,dz?330:280);fx=CAM.cx+(Rr-L)/2;const mh=hh*(dz?1.75:1.32);if(fw*GAR>mh)fw=mh/GAR;fw=Math.round(fw);fh=Math.round(fw*GAR);top=dz?cy-fh/2:cy-hh*.9+8;}
+  else{const br=beadR(),x0=W*.4+br*1.9,zone=Math.max(90,W-x0-14);fx=x0+zone/2;
+    fw=Math.min(zone*.94,dz?300:230);if(fw*GAR>H*.56)fw=H*.56/GAR;fw=Math.round(fw);fh=Math.round(fw*GAR);top=dz?(H-fh)/2:(H-fh-fw*.42)/2;if(document.body.classList.contains('hasGuru'))cnt.style.left=fx+'px';}
+  fn=Math.round(Math.max(34,Math.min(64,fw*.34)));
+  for(const el of [g,a]){if(!el)continue;el.style.width=fw+'px';el.style.height=fh+'px';el.style.left=fx+'px';el.style.top=(top+fh/2)+'px';}
+  r.setProperty('--guN',fn+'px');r.setProperty('--guT',(top+fh+6)+'px');
+  if(S.view==='full'&&(document.body.classList.contains('hasGuru')||document.body.classList.contains('guAddOn')))cnt.style.left=fx+'px';else if(S.view==='full')cnt.style.left=CAM.cx+'px';
+  if(!g.hidden){guruRing();guruPlace();}}
 function fitFull(){
   if(!LP)buildLoop();
   const D=LP.R0*1.12;CAM={D,F:1,ox:0,oy:0};
@@ -1414,9 +1431,9 @@ function fitFull(){
   let md=1e9;LP.pts.forEach((q,i)=>{if(i%6)return;const P=prj(...q);md=Math.min(md,Math.hypot(P[0]-cx,P[1]-cy)-P[2]*1.6);});
   CAM.cx=cx;CAM.cy=cy;CAM.ar=Math.max(46,Math.min(96,md*.86));
   const cnt=$('#count');cnt.style.left=cx+'px';cnt.style.top=cy+'px';
-  let hw=1e9,hh=1e9;LP.pts.forEach((q,i)=>{if(i%3)return;const P=prj(...q),dx=Math.abs(P[0]-cx),dy=Math.abs(P[1]-cy),b=P[2]*1.7;
-    if(dy<md*.55)hw=Math.min(hw,dx-b);if(dx<md*.55)hh=Math.min(hh,dy-b);});
-  CAM.hole={hw:Math.max(40,hw),hh:Math.max(60,hh)};layGuru();
+  let hl=1e9,hr=1e9,hh=1e9;LP.pts.forEach((q,i)=>{if(i%3)return;const P=prj(...q),ex=P[0]-cx,dx=Math.abs(ex),dy=Math.abs(P[1]-cy),b=P[2]*1.7;
+    if(dy<md*.55){if(ex<0)hl=Math.min(hl,dx-b);else hr=Math.min(hr,dx-b);}if(dx<md*.55)hh=Math.min(hh,dy-b);});
+  hl=Math.max(40,hl);hr=Math.max(40,hr);CAM.hole={hw:Math.min(hl,hr),hl,hr,hh:Math.max(60,hh)};layGuru();
 }
 const mix=(c,f)=>c.map((v,i)=>Math.round(v*(1-f)+FOG[i]*f)).join();
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
@@ -1566,7 +1583,7 @@ function undo(){
 }
 
 /* ================= UI ================= */
-function updateUI(){document.body.classList.toggle('atZero',S.n===0);
+function updateUI(){document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
   const td=today(),st=streak();
   $('#n').textContent=S.n;
   $('#of').textContent=S.n>=BEADS?t('malaDone'):t('of',{m:td.m+1});
@@ -2932,7 +2949,7 @@ function guruRing(){const g=$('#guru'),sv=$('#guruRing');if(!g||g.hidden||!sv)re
   sv.innerHTML=`<ellipse cx="0" cy="0" rx="${ry}" ry="${rx}" transform="${T0}" fill="none" stroke="rgba(242,184,75,.18)" stroke-width="2.4"/>`+
     (f>0?`<ellipse cx="0" cy="0" rx="${ry}" ry="${rx}" transform="${T0}" fill="none" stroke="rgba(242,184,75,.9)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${(P*f).toFixed(1)} ${P.toFixed(1)}"/>`:'');}
 function guruApply(){const u=guruGet(),g=$('#guru'),th=$('#guThumb');
-  if(u&&S.view==='full'){const i=$('#guruImg');i.onload=()=>{guruPlace();guruRing();};if(i.getAttribute('src')!==u)i.src=u;else guruPlace();g.hidden=false;document.body.classList.add('hasGuru');layGuru();}
+  if(u){const i=$('#guruImg');i.onload=()=>{guruPlace();guruRing();};if(i.getAttribute('src')!==u)i.src=u;else guruPlace();g.hidden=false;document.body.classList.add('hasGuru');layGuru();}
   else{g.hidden=true;$('#guruImg').removeAttribute('src');document.body.classList.remove('hasGuru');}
   if(th){th.style.backgroundImage=u?`url(${u})`:'';th.textContent=u?'':'🙏';th.classList.toggle('on',!!u);}
   const d=$('#guDel'),a=$('#guAdjB');if(d)d.hidden=!u;if(a)a.hidden=!u;}
@@ -2968,13 +2985,23 @@ guruApply();
 
 Object.assign(T.en,{guAddT:'Add Gurudev photo',guNewT:'New: Gurudev in your mala',guNewS:'Put a photo of your Gurudev or Ishta in the middle of the mala. It stays only on this phone.',guNewGo:'Add photo',guLater:'Later'});
 Object.assign(T.hi,{guAddT:'गुरुदेव की फ़ोटो लगाएँ',guNewT:'नया: माला में गुरुदेव',guNewS:'माला के बीच अपने गुरुदेव या इष्ट की फ़ोटो लगाएँ। फ़ोटो सिर्फ़ इसी फ़ोन में रहेगी।',guNewGo:'फ़ोटो लगाएँ',guLater:'बाद में'});
-function guruAddVis(){const a=$('#guruAdd');if(!a)return;a.hidden=!!guruGet()||S.view!=='full'||!!S.guNo;document.body.classList.toggle('guAddOn',!a.hidden);}
+function guruAddVis(){const a=$('#guruAdd');if(!a)return;a.hidden=!!guruGet()||!!S.guNo||S.view!=='full'||document.body.classList.contains('darshan');document.body.classList.toggle('guAddOn',!a.hidden);}
 $('#guruAdd').addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('#guruAddX')){S.guNo=1;save();guruAddVis();return;}$('#guIn').click();});
 $('#guNewGo').onclick=()=>{$('#guNew').hidden=true;S.guSeen=1;save();$('#guIn').click();};
 $('#guNewLater').onclick=()=>{$('#guNew').hidden=true;S.guSeen=1;save();};
 {let tries=0;const tryNew=()=>{if(S.guSeen||guruGet())return;if(document.querySelector('#welcome.on,#vachanBox.on,.sheet.open,.reader.on')){if(++tries<40)setTimeout(tryNew,3000);return;}$('#guNew').hidden=false;};setTimeout(tryNew,1800);}
 {const _ga=guruApply;guruApply=function(){_ga();guruAddVis();};}
 guruAddVis();updateUI();
+
+/* ---- darshan: tap the top card → only the mala and Gurudev; tap the top again → everything back ---- */
+Object.assign(T.en,{dBtn:'Darshan'});Object.assign(T.hi,{dBtn:'दर्शन'});
+Object.assign(T.en,{dExitT:'▲ tap here to show everything',dExitA:'Show everything',dOn:'Darshan mode',dOnS:'Tap the top of the screen to come back'});
+Object.assign(T.hi,{dExitT:'▲ सब दिखाने के लिए यहाँ टैप करें',dExitA:'सब दिखाएँ',dOn:'दर्शन मोड',dOnS:'वापस आने के लिए स्क्रीन के ऊपर टैप करें'});
+function setDarshan(on){document.body.classList.toggle('darshan',on);const x=$('#dExit');x.classList.remove('dim');if(on){setTimeout(()=>x.classList.add('dim'),3000);toast(t('dOn'),t('dOnS'),2200);}
+  try{guruAddVis();}catch(e){}requestAnimationFrame(()=>{resize();try{layGuru();}catch(e){}});}
+$('#mCols').addEventListener('click',()=>setDarshan(true));
+$('#dExit').onclick=()=>setDarshan(false);
+$('#bDarshan').onclick=()=>setDarshan(true);
 
 const PAATH=[
 {id:'hanuman',dev:'श्री हनुमान चालीसा',en:'Shri Hanuman Chalisa',by:'गोस्वामी तुलसीदास',byEn:'Goswami Tulsidas',days:[2,6],
