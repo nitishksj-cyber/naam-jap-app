@@ -208,7 +208,7 @@ body.focus .anuline,body.focus .dedic{display:none}
 .modecard::before{content:"";position:absolute;inset:-14px -10px auto;height:120px;pointer-events:none;
   background:radial-gradient(60% 100% at 50% 0,rgba(255,170,60,.13),transparent 75%)}
 body.focus .modecard{display:none}
-.mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(242,184,75,.38);border-bottom:1px solid rgba(242,184,75,.38);padding:7px 0 6px}
+.mcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(242,184,75,.38);border-bottom:1px solid rgba(242,184,75,.38);padding:7px 0 6px}
 .mcols div{text-align:center;min-width:0}
 .mcols div+div{border-left:1px solid rgba(242,184,75,.24)}
 .mcols small{display:block;font:500 10.5px Mukta,sans-serif;letter-spacing:.12em;color:var(--muted)}
@@ -232,6 +232,10 @@ html[lang=hi] .mcols small{letter-spacing:.04em;font-size:11.5px}
 .symgrid button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px 6px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 12.5px Mukta,sans-serif}
 .symgrid button.sel{border:2px solid var(--gold);background:rgba(242,184,75,.1)}
 .symgrid svg{width:52px;height:62px}
+.mlive div b{font:600 13px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold);margin-top:1px}
+.mlive div.off svg{filter:grayscale(.5) brightness(.6)}
+.mlive div.off .fl{display:none}
+.mlive{gap:8px}
 .mlive .more{font:600 12px Mukta,sans-serif;color:var(--gold);align-self:center}
 body.bigtxt .mtabs button{font-size:16px}
 body.bigtxt .mline{font-size:14.5px}
@@ -454,7 +458,7 @@ header .icon:active{background:rgba(242,184,75,.1)}
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .mcols div+div{border-left:1px solid;border-image:linear-gradient(180deg,transparent,rgba(242,184,75,.35),transparent) 1}
 .mcols small{font-size:10.5px;letter-spacing:.14em;color:rgba(242,184,75,.75)}
-.mcols b{font-size:25px;background:linear-gradient(180deg,#fff6e3,#f0cf8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcols b{font-size:22px;background:linear-gradient(180deg,#fff6e3,#f0cf8f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .count .n{background:linear-gradient(180deg,#fffaf0 0%,#f6dca6 60%,#d9a85a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
 .count .of{letter-spacing:.2em;font-size:11px;color:rgba(242,214,160,.7)}
@@ -514,6 +518,23 @@ body.t-ganga header .icon{color:var(--gold)}
 body.t-ganga .rdhead h2{background:none;color:var(--mantra);-webkit-text-fill-color:currentColor}
 body.sheeton .fl,body.sheeton .live,body.sheeton #decor *{animation-play-state:paused!important}
 .sheet .fl{animation:none!important}
+.jmeter{margin:16px 0 4px;padding:12px 14px 10px;border-radius:18px;border:1px solid rgba(242,184,75,.25);background:linear-gradient(160deg,rgba(255,236,200,.07),rgba(255,236,200,.015))}
+.jmeter h3{margin-top:0}
+.jgauge{position:relative;width:220px;margin:4px auto 0}
+.jgauge svg{width:220px;height:119px;display:block}
+.jgc{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.jgc b{display:block;font:600 34px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold)}
+.jgc small{font-size:11.5px;color:var(--muted)}
+.jnow{text-align:center;font-size:12.5px;color:var(--ink);margin:6px 0 10px}
+.jrow{margin:10px 0}
+.jr1{display:flex;justify-content:space-between;align-items:baseline}
+.jr1 b{font:500 15px Mukta,sans-serif;color:var(--ink)}
+.jr1 span{font:600 15px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold)}
+.jrow i{display:block;height:7px;border-radius:7px;background:rgba(242,184,75,.14);margin:4px 0 3px;overflow:hidden}
+.jrow i em{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--btn2),var(--btn1))}
+.jrow small{font-size:11.5px;color:var(--muted)}
+.jrow.done .jr1 span,.jrow.done small{color:var(--accent)}
+.jtip{margin:8px 0 0;text-align:center}
 .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.g3 .big{text-align:center;padding:10px 4px}
 .grid.g3 .big b{font-size:26px;font-variant-numeric:lining-nums}
@@ -893,7 +914,8 @@ hi:{brand:'नाम जप',help:'उपयोग कैसे करें',so
 
 Object.assign(T.en,{
  symT:'My jyoti',symNote:'This is how you appear on everyone\'s screen while you chant. The flame grows with today\'s malas; a lotus seat shows sanyam mode, a garland a 7-day streak, a halo today\'s first place.',sym_diya:'Clay diya',sym_kalash:'Kalash',sym_shankh:'Shankh',sym_kamal:'Kamal',sym_om:'Om',sym_mor:'Mor pankh',sym_pital:'Brass diya',sym_tulsi:'Tulsi',sym_rudraksh:'Rudraksh',
- cToday:'TODAY',cSank:'SANKALP',cStreak:'STREAK',moreLive:'+{n}',
+ mT:'Jap meter',m1L:'1 lakh naam',m1Cr:'1 crore naam',m14Cr:'14 crore naam',mOf:'of {m}',mRate:'your pace: about {n} a day (last 30 days)',mDone:'✓ done',mDoneS:'Complete 🙏',mLeft:'{n} to go',mNoRate:'chant daily to see the date',mYears:'about {n} years',mDays:'about {n} days',mTip:'One more mala a day brings {m} to {d}.',
+ cToday:'TODAY',cSank:'SANKALP',cStreak:'STREAK',cTime:'TIME',timeToday:"Today's jap time",timeLife:'Total jap time',timeAvg:'On days you chant: about {t} a day.',timeApprox:'(~ older days are estimated from your pace)',moreLive:'+{n}',
  ctxNiji:'🙏 Private jap today <b>{b}</b> naam',ctxAnu:'🪔 Day <b>{d}</b>/{n} · today <b>{b}</b> / {t}',ctxAnuDone:'🪔 Anushthan complete · {total} naam 🙏',ctxOffered:'🙏 {f}',
  snT:'Sanyam mode',snNote:'For calm jap with feeling. Each naam should take at least the time below; it is set from your mantra.',snOff:'Off',snSoft:'Gentle reminder',snLock:'Strict lock',snSec:'At least {s} s per naam',snAuto:'From mantra',snToast:'Slowly, with feeling 🙏',snToastS:'Take each naam fully · at least {s} s',snLockT:'Slowly…',snBadge:'Sanyam mode on',
  mNiji:'Private',mAnu:'Anushthan',mGroup:'Group',todayBy:'Today, by jap',paceT:'Pace',paceMala:'Average mala (7 days)',paceNaam:'Per naam',paceLast:'Last mala',paceToday:'Average mala today',paceNone:'Complete a mala to see your pace. Pauses over 20 seconds are not counted.',paceIn:'This mala took {d}',
@@ -925,7 +947,8 @@ Object.assign(T.en,{
 });
 Object.assign(T.hi,{
  symT:'मेरी ज्योति',symNote:'जप करते समय आप सबकी स्क्रीन पर ऐसे दिखेंगे। आज की मालाओं के साथ लौ बड़ी होती है; कमल का आसन = संयम मोड, गेंदे की माला = 7 दिन लगातार, सुनहरा घेरा = आज पहला स्थान।',sym_diya:'मिट्टी का दीया',sym_kalash:'कलश',sym_shankh:'शंख',sym_kamal:'कमल',sym_om:'ॐ',sym_mor:'मोर पंख',sym_pital:'पीतल दीया',sym_tulsi:'तुलसी',sym_rudraksh:'रुद्राक्ष',
- cToday:'आज',cSank:'संकल्प',cStreak:'लगातार',moreLive:'+{n}',
+ mT:'जप मीटर',m1L:'1 लाख नाम',m1Cr:'1 करोड़ नाम',m14Cr:'14 करोड़ नाम',mOf:'{m} में से',mRate:'आपकी रफ़्तार: रोज़ लगभग {n} (पिछले 30 दिन)',mDone:'✓ पूरा',mDoneS:'पूर्ण 🙏',mLeft:'बाकी {n}',mNoRate:'रोज़ जप करें तो तारीख़ दिखेगी',mYears:'लगभग {n} साल',mDays:'लगभग {n} दिन',mTip:'रोज़ 1 माला और करें तो {m}: {d}',
+ cToday:'आज',cSank:'संकल्प',cStreak:'लगातार',cTime:'समय',timeToday:'आज जप का समय',timeLife:'कुल जप समय',timeAvg:'जप वाले दिन औसतन {t} रोज़।',timeApprox:'(~ पुराने दिनों का समय आपकी गति से अनुमानित है)',moreLive:'+{n}',
  ctxNiji:'🙏 आज निजी जप <b>{b}</b> नाम',ctxAnu:'🪔 दिन <b>{d}</b>/{n} · आज <b>{b}</b> / {t}',ctxAnuDone:'🪔 अनुष्ठान पूर्ण · {total} नाम 🙏',ctxOffered:'🙏 {f}',
  snT:'संयम मोड',snNote:'शांत, भाव से जप के लिए। हर नाम में कम से कम नीचे लिखा समय लगना चाहिए; यह आपके मंत्र से अपने-आप तय होता है।',snOff:'बंद',snSoft:'प्यार से टोकना',snLock:'सख़्त ताला',snSec:'हर नाम कम से कम {s} से',snAuto:'मंत्र से',snToast:'धीरे, भाव से 🙏',snToastS:'हर नाम पूरा लें · कम से कम {s} सेकंड',snLockT:'धीरे…',snBadge:'संयम मोड चालू',
  mNiji:'निजी',mAnu:'अनुष्ठान',mGroup:'समूह',todayBy:'आज, जप के हिसाब से',paceT:'गति',paceMala:'औसत एक माला (7 दिन)',paceNaam:'एक नाम में',paceLast:'पिछली माला',paceToday:'आज की औसत माला',paceNone:'एक माला पूरी करें, फिर आपकी गति दिखेगी। 20 सेकंड से लंबा रुकना नहीं गिना जाता।',paceIn:'यह माला {d} में हुई',
@@ -1453,9 +1476,9 @@ function count(){
       if(S.sanyam==='lock'){target=POS();kick();buzz(4);if(now-fastToastAt>2500){fastToastAt=now;toast(t('snLockT'),t('snToastS',{s:sanSec()}),1600);}return false;}
       if(++fastRun>=5&&now-fastToastAt>15000){fastRun=0;fastToastAt=now;toast(t('snToast'),t('snToastS',{s:sanSec()}),2600);buzz([30,50,30]);}
     }else fastRun=Math.max(0,fastRun-1);}
-  if(S.mt&&S.mt.last){const gap=now-S.mt.last;if(gap<20000){S.mt.acc+=gap;S.mt.n++;}}   // pauses over 20 s are not counted as jap time
+  let jt=0;if(S.mt&&S.mt.last){const gap=now-S.mt.last;if(gap<20000){S.mt.acc+=gap;S.mt.n++;jt=gap;}}   // pauses over 20 s are not counted as jap time
   S.mt=S.mt||{acc:0,n:0,last:0};S.mt.last=now;
-  S.n++;target=POS();glow=1;S.total++;const td=today();td.b++;td[mk+'b']=(+td[mk+'b']||0)+1;if(mk==='g')gMark(1);
+  S.n++;target=POS();glow=1;S.total++;const td=today();td.b++;if(td.b===1)td.tf=1;if(jt)td.tt=Math.round(((+td.tt||0)+jt/1000)*10)/10;td[mk+'b']=(+td[mk+'b']||0)+1;if(mk==='g')gMark(1);
   click();playVoice();pulse();
   if(S.n%27===0&&S.n<BEADS&&S.marks){setTimeout(chime,60);buzz([18,70,18]);}else buzz(14);
   if(S.n>=BEADS){
@@ -1651,14 +1674,41 @@ $('#bkRestore').onclick=()=>{
 };
 $('#bkTxt').addEventListener('keydown',e=>e.stopPropagation());
 
+/* ---- jap meter: 1 lakh, 1 crore, 14 crore, with dates at the recent pace ---- */
+const MILES=[[1e5,'m1L'],[1e7,'m1Cr'],[14e7,'m14Cr']];
+function japRate(){let s=0;const d=new Date();for(let i=0;i<30;i++){const h=S.hist[dkey(d)];s+=h?(+h.b||0):0;d.setDate(d.getDate()-1);}return s/30;}
+function etaText(left,rate){if(!rate)return t('mNoRate');const days=Math.ceil(left/rate);if(days>36500)return t('mYears',{n:'100+'});
+  const d=new Date();d.setDate(d.getDate()+days);const when=d.toLocaleDateString(loc(),{month:'long',year:'numeric'});
+  const y=days/365;return when+' · '+(y>=1?t('mYears',{n:y<10?y.toFixed(1).replace('.0',''):Math.round(y)}):t('mDays',{n:days}));}
+function japMeter(){
+  const tot=+S.total||0,rate=japRate(),W=el('div','jmeter');W.append(el('h3',null,t('mT')));
+  const nx=MILES.find(m=>tot<m[0])||MILES[MILES.length-1],pct=Math.min(1,tot/nx[0]);
+  // gauge for the next milestone
+  const R0=80,cx=100,cy=96,a=Math.PI*(1-pct),ex=cx+R0*Math.cos(a),ey=cy-R0*Math.sin(a);
+  const g=el('div','jgauge');g.innerHTML=`<svg viewBox="0 0 200 108"><defs><linearGradient id="jmg" x1="0" x2="1"><stop offset="0" stop-color="#e8962a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs>
+    <path d="M20 96A80 80 0 0 1 180 96" fill="none" stroke="rgba(242,184,75,.16)" stroke-width="14" stroke-linecap="round"/>
+    ${pct>0.002?`<path d="M20 96A80 80 0 0 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="url(#jmg)" stroke-width="14" stroke-linecap="round"/>`:''}
+    ${[0,.25,.5,.75,1].map(f=>{const b=Math.PI*(1-f);return`<path d="M${(cx+66*Math.cos(b)).toFixed(1)} ${(cy-66*Math.sin(b)).toFixed(1)}L${(cx+60*Math.cos(b)).toFixed(1)} ${(cy-60*Math.sin(b)).toFixed(1)}" stroke="rgba(242,184,75,.5)" stroke-width="1.5"/>`;}).join('')}
+    <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" fill="#fff6dc"/></svg>`;
+  const c=el('div','jgc');c.append(el('b',null,(pct*100<1?(pct*100).toFixed(2):(pct*100).toFixed(1).replace('.0',''))+'%'),el('small',null,t('mOf',{m:t(nx[1])})));g.append(c);W.append(g);
+  W.append(el('p','jnow',fmt(tot)+' '+t('naam')+' · '+t('mRate',{n:fmt(Math.round(rate))})));
+  MILES.forEach(([n,k])=>{const done=tot>=n,r=el('div','jrow'+(done?' done':'')),p2=Math.min(1,tot/n);
+    const top=el('div','jr1');top.append(el('b',null,t(k)),el('span',null,done?t('mDone'):(p2*100<1?(p2*100).toFixed(2):(p2*100).toFixed(1))+'%'));
+    const bar=el('i'),f=el('em');f.style.width=Math.max(done?100:.6,p2*100)+'%';bar.append(f);
+    r.append(top,bar,el('small',null,done?t('mDoneS'):t('mLeft',{n:fmt(n-tot)})+' · '+etaText(n-tot,rate)));W.append(r);});
+  if(rate&&tot<14e7){const extra=rate+BEADS,left=nx[0]-tot;W.append(el('p','note jtip',t('mTip',{m:t(nx[1]),d:etaText(left,extra).split(' · ')[0]})));}
+  return W;
+}
 function renderStats(){
-  const td=today();let best=0;Object.values(S.hist).forEach(h=>{if(h&&h.b>best)best=h.b;});const st=streak();
+  const td=today(),LT=lifeTime();let best=0;Object.values(S.hist).forEach(h=>{if(h&&h.b>best)best=h.b;});const st=streak();
   const items=[[fmt(td.b),'todayJap'],[td.m,'malasToday'],[fmt(S.total),'lifeJap'],[fmt(S.malas),'lifeMalas'],
-    [st+' '+t(st===1?'dayOne':'dayMany'),'streakL'],[fmt(best),'best']];
+    [st+' '+t(st===1?'dayOne':'dayMany'),'streakL'],[fmt(best),'best'],[(dayTime(td).ap&&dayTime(td).s?'~':'')+fmtHM(dayTime(td).s,true),'timeToday'],[(LT.ap?'~':'')+fmtHM(LT.s,true),'timeLife']];
   const B=$('#bigs');B.innerHTML='';
   items.forEach(([a,k])=>{const d=document.createElement('div');d.className='big';const x=document.createElement('b');x.textContent=a;
     const y=document.createElement('small');y.textContent=t(k);d.append(x,y);B.append(d);});
   $('#statsX').innerHTML='';const X=$('#statsX');
+  X.append(japMeter());
+  if(LT.days){X.append(el('p','note',t('timeAvg',{t:fmtHM(LT.s/LT.days,true)})+(LT.ap?' '+t('timeApprox'):'')));}
   X.append(el('h3',null,t('todayBy')));const sp=el('div','split');
   [['n','mNiji'],['a','mAnu'],['g','mGroup']].forEach(([k,l])=>{const p=part(td,k),d=el('div');d.append(el('b',null,fmt(p.b)),el('small',null,t(l)+' · '+p.m+' '+t('malasW')));sp.append(d);});X.append(sp);
   X.append(el('h3',null,t('paceT')));
@@ -1814,6 +1864,12 @@ function gMark(d){if(!S.gCode)return;gLocalMs=Date.now();S.gTotal=Math.max(0,(S.
 function weekKey(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d);}   // Monday
 const monthKey=()=>dkey().slice(0,7)+'-01';
 function sumFrom(from,k){let b=0,m=0;const to=dkey();for(const d in S.hist)if(d>=from&&d<=to){const x=k?part(S.hist[d],k):S.hist[d];b+=+x.b||0;m+=+x.m||0;}return{b,m};}
+/* jap time: measured from today on (gaps over 20 s left out); older days estimated from pace */
+function dayTime(h){if(!h||!(+h.b))return{s:0,ap:false};const tt=+h.tt||0;if(h.tf)return{s:tt,ap:false};
+  const pace=h.tc?h.ts/h.tc:paceFrom('0000');return{s:Math.max(tt,pace*(+h.b)/BEADS),ap:true};}
+function lifeTime(){let s=0,ap=false,days=0;for(const d in S.hist){const x=dayTime(S.hist[d]);if(x.s>0){s+=x.s;days++;if(x.ap)ap=true;}}return{s,ap,days};}
+function fmtHM(sec,long){const hi=S.lang==='hi',m=Math.round(sec/60);if(m<60)return m+(hi?' मि':' min');const h=Math.floor(m/60),mm=m%60;
+  if(long)return h+(hi?' घंटे':' h')+(mm?' '+mm+(hi?' मि':' min'):'');return h+':'+String(mm).padStart(2,'0')+(hi?' घं':' h');}
 function paceFrom(from){let s=0,c=0;for(const d in S.hist)if(d>=from){s+=+S.hist[d].ts||0;c+=+S.hist[d].tc||0;}return c?s/c:0;}
 const weekAgo=()=>{const d=new Date();d.setDate(d.getDate()-6);return dkey(d);};
 function periodRow(){const w=sumFrom(weekKey(),'g'),mo=sumFrom(monthKey(),'g');return{wkKey:weekKey(),wkB:w.b,wkM:w.m,moKey:monthKey(),moB:mo.b,moM:mo.m,pace:Math.round(paceFrom(weekAgo())),sanyam:S.sanyam!=='off',sym:S.sym||'diya'};}
@@ -2437,7 +2493,7 @@ function jyoti(m,rank1){const sym=SYMS.includes(m.sym)?m.sym:'diya',c=sym==='pit
 function renderModeBar(){
   const C=$('#modeBar'),Tb=$('#mTabs'),L=$('#mLine'),Cl=$('#mCols'),Lv=$('#mLive');if(!C)return;
   const td=today(),st=streak();
-  Cl.innerHTML='';[[fmt(td.b),'cToday'],[td.m+'/'+effT(),'cSank'],[String(st),'cStreak']].forEach(([v,k])=>{const d=el('div');d.append(el('small',null,t(k)),el('b',null,v));Cl.append(d);});
+  const tm=dayTime(td);Cl.innerHTML='';[[fmt(td.b),'cToday'],[td.m+'/'+effT(),'cSank'],[String(st),'cStreak'],[(tm.ap&&tm.s?'~':'')+fmtHM(tm.s),'cTime']].forEach(([v,k])=>{const d=el('div');d.append(el('small',null,t(k)),el('b',null,v));Cl.append(d);});
   const av=[['niji','mNiji','n']];if(S.anu)av.push(['anu','mAnu','a']);if(S.gCode)av.push(['group','mGroup','g']);
   const cur=curMode();Tb.hidden=av.length<2;Tb.innerHTML='';
   av.forEach(([id,lb,k])=>{const b=el('button',id===cur?'on':'',t(lb));b.append(el('b',null,fmt(part(td,k).b)));
@@ -2454,10 +2510,12 @@ function renderModeBar(){
     L.onclick=()=>{if(unread())gTab='chat';openGroup();};}
   // a lit diya for everyone in the group who is chanting right now
   Lv.innerHTML='';Lv.onclick=null;
-  if(S.gCode&&gGroup){const me=GB&&GB.uid,live=members().filter(isLive).sort((a,b)=>(a.id===me)-(b.id===me));
+  if(S.gCode&&gGroup){const me=GB&&GB.uid,tdm=m=>m.day===dkey()?(+m.malas||0):0;
+    const all=members().slice().sort((a,b)=>(isLive(b)-isLive(a))||(tdm(b)-tdm(a))||((a.id===me)-(b.id===me)));
     const top=ranked('today')[0];
-    live.slice(0,6).forEach(m=>{const d=el('div');d.innerHTML=jyoti(m,top&&top.id===m.id&&top.v.b>0);d.append(el('span',null,m.id===me?t('you'):((m.name||'—').trim().split(/\s+/)[0])));Lv.append(d);});
-    if(live.length>6)Lv.append(el('span','more',t('moreLive',{n:live.length-6})));
+    all.slice(0,7).forEach(m=>{const on=isLive(m),d=el('div',on?'':'off');d.innerHTML=jyoti(m,top&&top.id===m.id&&top.v.b>0);
+      d.append(el('span',null,m.id===me?t('you'):((m.name||'—').trim().split(/\s+/)[0])),el('b',null,String(tdm(m))));Lv.append(d);});
+    if(all.length>7)Lv.append(el('span','more',t('moreLive',{n:all.length-7})));
     Lv.onclick=()=>{gTab='members';openGroup();};}
 }
 /* ================= v2: look (night, big letters, festivals) ================= */
