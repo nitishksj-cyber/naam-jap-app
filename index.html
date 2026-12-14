@@ -1421,10 +1421,14 @@ function omLay(fx,top,fh,fw){const sv=$('#omRose');if(!sv)return;const B=documen
   if(!B.classList.contains('hasGuru')||(!dz&&S.view!=='full')){sv.hidden=true;return;}
   let y0,room,ow;
   if(dz){y0=top+fh+16;room=H-y0-70;ow=Math.min(Math.max(fw*.84,100),190);}
-  else{const fn=parseFloat(document.documentElement.style.getPropertyValue('--guN'))||50;y0=top+fh+fn+34;
+  else{const fn=parseFloat(document.documentElement.style.getPropertyValue('--guN'))||50;y0=top+fh+fn+34;try{const o=$('#of'),pr=(document.getElementById('guru').offsetParent||document.body).getBoundingClientRect(),r=o&&o.getBoundingClientRect();if(r&&r.height>0)y0=r.bottom-pr.top+4;}catch(e){}
     let yb=-1e9;try{LP.pts.forEach(q=>{const P=prj(q[0],q[1],q[2]);yb=Math.max(yb,P[1]-P[2]*1.7);});}catch(e){yb=H*.8;}
     room=yb-28-y0;ow=Math.min(Math.max(fw*.78,90),124);}
-  ow=Math.round(ow);let oh=Math.round(ow/OM_AR);if(room<oh){oh=Math.max(56,Math.round(room));ow=Math.round(oh*OM_AR);}
+  ow=Math.round(ow);let oh=Math.round(ow/OM_AR);if(room<oh){oh=Math.round(room);ow=Math.round(oh*OM_AR);}
+  if(!dz){try{for(let k=0;k<4;k++){const h2=ow/OM_AR;let xl=-1e9,xr=1e9;LP.pts.forEach(q=>{const P=prj(q[0],q[1],q[2]),rr=P[2]*1.7;if(P[1]>y0-rr&&P[1]<y0+h2+rr){if(P[0]<fx)xl=Math.max(xl,P[0]+rr);else xr=Math.min(xr,P[0]-rr);}});
+      const w=Math.max(0,Math.min(fx-xl,xr-fx)*1.88);if(w>=ow)break;ow=w;}}catch(e){}
+    ow=Math.round(ow);oh=Math.round(ow/OM_AR);if(ow<64){sv.hidden=true;return;}}
+  else if(oh<56){oh=56;ow=Math.round(oh*OM_AR);}
   sv.hidden=false;sv.style.left=fx+'px';sv.style.top=(y0+oh/2)+'px';if(ow!==omW||oh!==omH)omBuild(ow,oh);omShown=-1;omUpdate();}
 const GAR=1.3;   // photo frame is always this shape, so the crop looks the same in every mode
 function layGuru(){const g=$('#guru');if(!g)return;try{guruAddVis();}catch(e){}
