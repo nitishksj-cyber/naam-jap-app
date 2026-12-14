@@ -266,6 +266,26 @@ body.bigtxt .mantra{font-size:clamp(30px,9vw,40px)}
 body.bigtxt .btn{font-size:16.5px;padding:11px 16px}
 body.bigtxt .sheet,body.bigtxt .wcard{zoom:1.15}
 body.bigtxt .gstrip,body.bigtxt .anuline{font-size:15px}
+
+/* ऐप का आकार: छोटा (sz0) · सामान्य · बड़ा (bigtxt) · बहुत बड़ा (bigtxt sz3) */
+body.sz0 .mtabs button{font-size:11.5px}body.sz0 .mtabs button b{font-size:13px}
+body.sz0 .mline{font-size:10.8px}body.sz0 .mline b{font-size:12px}
+body.sz0 .mcols b{font-size:19px}body.sz0 .mcols small{font-size:9px}
+body.sz0 .count .n{font-size:clamp(56px,17vw,96px)}body.sz0 .count .of{font-size:10px}body.sz0 .count .dir,body.sz0 .hint{font-size:11px}
+body.sz0 .statline{font-size:11px}body.sz0 .statline b{font-size:14px}
+body.sz0 .mantra{font-size:clamp(20px,6vw,28px)}body.sz0 .mantra.long{font-size:clamp(14px,3.8vw,19px)}
+body.sz0 .btn{font-size:12.5px;padding:7px 11px}
+body.sz0 .gstrip,body.sz0 .anuline{font-size:11px}
+body.sz0 .sheet,body.sz0 .wcard{zoom:.9}
+body.sz3 .mtabs button{font-size:16.5px}body.sz3 .mtabs button b{font-size:18px}
+body.sz3 .mline{font-size:15.5px}body.sz3 .mline b{font-size:17px}
+body.sz3 .mcols b{font-size:27px}body.sz3 .mcols small{font-size:12.5px}
+body.sz3 .count .n{font-size:clamp(96px,29vw,160px)}body.sz3 .count .of{font-size:16px}body.sz3 .count .dir,body.sz3 .hint{font-size:13.5px}
+body.sz3 .statline{font-size:16px}body.sz3 .statline b{font-size:21px}
+body.sz3 .mantra{font-size:clamp(32px,9.4vw,42px)}body.sz3 .mantra.long{font-size:clamp(23px,6.2vw,30px)}
+body.sz3 .btn{font-size:16px;padding:11px 15px}
+body.sz3 .gstrip,body.sz3 .anuline{font-size:16px}
+body.sz3 .sheet,body.sz3 .wcard{zoom:1.2}
 .aarti{position:fixed;inset:0;z-index:28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   background:radial-gradient(70% 50% at 50% 48%,#8a3a0c,#280c04 55%,#080301);opacity:0;pointer-events:none;transition:opacity .45s}
 .aarti.on{opacity:1;pointer-events:auto}
@@ -663,7 +683,8 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <div class="seg" id="sView"></div>
   <h3 data-t="nightT"></h3>
   <div class="seg" id="sNight"></div>
-  <label class="row"><span><span data-t="bigL"></span><small data-t="bigS"></small></span><input type="checkbox" data-k="big"><i class="sw"></i></label>
+  <h3 data-t="sizeT"></h3>
+  <div class="seg" id="sSize"></div>
   <label class="row"><span><span data-t="aartiL"></span><small data-t="aartiS"></small></span><input type="checkbox" data-k="aarti"><i class="sw"></i></label>
   <label class="row"><span><span data-t="festL"></span><small data-t="festS"></small></span><input type="checkbox" data-k="fest"><i class="sw"></i></label>
   <h3 data-t="ekT"></h3>
@@ -981,7 +1002,7 @@ Object.assign(T.en,{
  ctxNiji:'🙏 Private jap today <b>{b}</b> naam',ctxAnu:'🪔 Day <b>{d}</b>/{n} · today <b>{b}</b> / {t}',ctxAnuDone:'🪔 Anushthan complete · {total} naam 🙏',ctxOffered:'🙏 {f}',
  snT:'Sanyam mode',snNote:'For calm jap with feeling. Each naam should take at least the time below; it is set from your mantra.',snOff:'Off',snSoft:'Gentle reminder',snLock:'Strict lock',snSec:'At least {s} s per naam',snAuto:'From mantra',snToast:'Slowly, with feeling 🙏',snToastS:'Take each naam fully · at least {s} s',snLockT:'Slowly…',snBadge:'Sanyam mode on',
  mNiji:'Private',mAnu:'Anushthan',mGroup:'Group',todayBy:'Today, by jap',paceT:'Pace',paceMala:'Average mala (7 days)',paceNaam:'Per naam',paceLast:'Last mala',paceToday:'Average mala today',paceNone:'Complete a mala to see your pace. Pauses over 20 seconds are not counted.',paceIn:'This mala took {d}',
- nightT:'Night mode',nOff:'Off',nOn:'On',nAuto:'Auto (9 pm–5 am)',bigL:'Big letters',bigS:'Larger count and text, easier for elders',
+ nightT:'Night mode',nOff:'Off',nOn:'On',nAuto:'Auto (9 pm–5 am)',sizeT:'App size',szS:'Small',szN:'Normal',szB:'Big',szX:'Extra big',
  aartiL:'Aarti at each mala',aartiS:'Diya, bell and petals when a mala completes',festL:'Festival decoration',festS:'The look changes by itself on Diwali, Holi, Janmashtami and more',
  ekT:'Ekadashi sankalp (malas)',ekOff:'Off',tithiOpen:'🌙 Vrat & tithi',tithiT:'Vrat & tithi',
  ekS:'Shukla Ekadashi',ekK:'Krishna Ekadashi',purnima:'Purnima',amavasya:'Amavasya',
@@ -1014,7 +1035,7 @@ Object.assign(T.hi,{
  ctxNiji:'🙏 आज निजी जप <b>{b}</b> नाम',ctxAnu:'🪔 दिन <b>{d}</b>/{n} · आज <b>{b}</b> / {t}',ctxAnuDone:'🪔 अनुष्ठान पूर्ण · {total} नाम 🙏',ctxOffered:'🙏 {f}',
  snT:'संयम मोड',snNote:'शांत, भाव से जप के लिए। हर नाम में कम से कम नीचे लिखा समय लगना चाहिए; यह आपके मंत्र से अपने-आप तय होता है।',snOff:'बंद',snSoft:'प्यार से टोकना',snLock:'सख़्त ताला',snSec:'हर नाम कम से कम {s} से',snAuto:'मंत्र से',snToast:'धीरे, भाव से 🙏',snToastS:'हर नाम पूरा लें · कम से कम {s} सेकंड',snLockT:'धीरे…',snBadge:'संयम मोड चालू',
  mNiji:'निजी',mAnu:'अनुष्ठान',mGroup:'समूह',todayBy:'आज, जप के हिसाब से',paceT:'गति',paceMala:'औसत एक माला (7 दिन)',paceNaam:'एक नाम में',paceLast:'पिछली माला',paceToday:'आज की औसत माला',paceNone:'एक माला पूरी करें, फिर आपकी गति दिखेगी। 20 सेकंड से लंबा रुकना नहीं गिना जाता।',paceIn:'यह माला {d} में हुई',
- nightT:'रात का मोड',nOff:'बंद',nOn:'चालू',nAuto:'अपने-आप (रात 9 – सुबह 5)',bigL:'बड़े अक्षर',bigS:'बड़ी गिनती और अक्षर, बुज़ुर्गों के लिए आसान',
+ nightT:'रात का मोड',nOff:'बंद',nOn:'चालू',nAuto:'अपने-आप (रात 9 – सुबह 5)',sizeT:'ऐप का आकार',szS:'छोटा',szN:'सामान्य',szB:'बड़ा',szX:'बहुत बड़ा',
  aartiL:'हर माला पर आरती',aartiS:'माला पूर्ण होने पर दीया, घंटी और फूल',festL:'त्योहार की सजावट',festS:'दीपावली, होली, जन्माष्टमी आदि पर रूप अपने-आप बदलेगा',
  ekT:'एकादशी का संकल्प (माला)',ekOff:'बंद',tithiOpen:'🌙 व्रत और तिथि',tithiT:'व्रत और तिथि',
  ekS:'शुक्ल एकादशी',ekK:'कृष्ण एकादशी',purnima:'पूर्णिमा',amavasya:'अमावस्या',
@@ -2685,7 +2706,7 @@ function applyNight(){
   const h=new Date().getHours(),on=S.night==='on'||(S.night==='auto'&&(h>=21||h<5));
   document.body.classList.toggle('night',on);
 }
-function applyLook(){applyNight();document.body.classList.toggle('bigtxt',!!S.big);renderFest();requestAnimationFrame(resize);}
+function applyLook(){applyNight();{const z=(S.size==null)?(S.big?2:1):S.size,b=document.body.classList;b.toggle('sz0',z===0);b.toggle('bigtxt',z>=2);b.toggle('sz3',z===3);}renderFest();requestAnimationFrame(resize);}
 function festToday(){
   const k=dkey(),f=PJ.festivals(k).slice();
   const y=PJ.addDays(k,-1);if(PJ.festivals(y).includes('holika'))f.push('holi');
@@ -2891,6 +2912,7 @@ $('#sSanSec').addEventListener('input',e=>{S.sanyamSec=+e.target.value;save();re
 $('#sanAuto').onclick=()=>{S.sanyamSec=0;save();renderSan();};
 function renderSettings2(){
   seg($('#sSan'),[['off',t('snOff')],['soft',t('snSoft')],['lock',t('snLock')]],S.sanyam,v=>{S.sanyam=v;save();renderSettings2();if(S.gCode){gDirty=true;gPush();}});renderSan();
+  seg($('#sSize'),[['0',t('szS')],['1',t('szN')],['2',t('szB')],['3',t('szX')]],String((S.size==null)?(S.big?2:1):S.size),v=>{S.size=+v;S.big=S.size>=2;save();applyLook();renderSettings2();});
   seg($('#sNight'),[['off',t('nOff')],['on',t('nOn')],['auto',t('nAuto')]],S.night,v=>{S.night=v;save();applyLook();renderSettings2();});
   seg($('#sEk'),[[0,t('ekOff')],[11,11],[21,21],[51,51],[108,108]],S.ekTarget||0,v=>{S.ekTarget=+v;save();updateUI();renderSettings2();});
 }
