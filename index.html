@@ -584,6 +584,25 @@ body.hasGuru .count .dir,body.atZero.guAddOn .count .dir{display:none}
 .guruAdd .ga2{opacity:.85}
 .guruAdd .gax{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted);background:rgba(0,0,0,.25)}
 body:not(.atZero) .guruAdd{display:none}
+/* ---- naam list (kiske liye) ---- */
+.nmTile{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;width:172px;height:22px;z-index:3;padding:0;border:1.5px solid #f2b84b;border-radius:8px;overflow:hidden;background:rgba(26,14,6,.55);font:600 12px/1 Mukta,sans-serif}
+.nmTile[hidden],.nmPanel[hidden],.nmScrim[hidden]{display:none}
+.nmTile .l{position:absolute;left:0;top:0;bottom:0;width:172px;display:flex;align-items:center;justify-content:center;padding:0 8px;box-sizing:border-box;color:#f2b84b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nmTile .f{position:absolute;left:0;top:0;bottom:0;width:0;overflow:hidden;background:linear-gradient(#f2b84b,#c98a22);transition:width .25s}
+.nmTile .f .l{color:#2a1408}
+.nmScrim{position:absolute;inset:0;z-index:3}
+.nmPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;width:224px;max-height:62%;z-index:4;display:flex;flex-direction:column;gap:4px;padding:7px;background:#21120a;border:1px solid #c98a22;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6);box-sizing:border-box}
+.nmList{overflow:auto;display:flex;flex-direction:column;gap:4px}
+.nmRow{display:block;width:100%;text-align:left;padding:4px 9px 5px;background:#2a1810;border:1px solid #4a2e1a;border-radius:8px;color:#f5e3c8;font:inherit;font-size:13px;position:relative}
+.nmRow .t{display:flex;justify-content:space-between;gap:6px;padding-right:18px}.nmRow i{font-style:normal;font-size:11px;color:#b89a7a;white-space:nowrap}
+.nmRow .b{display:block;height:2px;border-radius:2px;background:#3d2616;margin-top:4px;overflow:hidden}.nmRow .b u{display:block;height:100%;background:#9a6a2a;text-decoration:none}
+.nmRow.sel{border-color:#f2b84b}
+.nmRow.dn{background:linear-gradient(#4a3210,#33210c);border-color:#f2b84b;color:#f2b84b}.nmRow.dn .b u{background:#f2b84b}
+.nmRow .x{position:absolute;right:5px;top:3px;width:18px;height:18px;line-height:16px;text-align:center;color:#8a7258;font-size:14px}
+.nmAdd{display:flex;gap:5px}.nmAdd input{flex:1;min-width:0;background:#150a05;border:1px solid #4a2e1a;border-radius:8px;padding:5px 8px;color:#f5e3c8;font:inherit;font-size:13px}
+.nmAdd #nmTg{font-size:11.5px;white-space:nowrap;padding:0 7px}.nmAdd button{background:#2d1a10;border:1px solid #6a4a22;border-radius:8px;padding:0 11px;color:#f2b84b;font-size:16px}
+body.focus .nmTile,body.focus .nmPanel,body.focus .nmScrim,body.darshan .nmTile,body.darshan .nmPanel,body.darshan .nmScrim{display:none!important}
+
 .guNew{position:fixed;inset:0;z-index:75;background:rgba(10,4,2,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 .guNew[hidden]{display:none}
 .gnc{width:100%;max-width:420px;border-radius:22px;padding:20px 18px 16px;text-align:center;background:var(--sheet);box-shadow:0 -1px 0 rgba(242,184,75,.4),0 -12px 30px rgba(0,0,0,.45)}
@@ -644,6 +663,9 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <div class="stage" id="stage" tabindex="0" data-ta="stageLabel">
     <canvas id="cv"></canvas>
     <button class="guruAdd" id="guruAdd" hidden><span class="ga1">📷</span><span class="ga2" data-t="guAddT"></span><span class="gax" id="guruAddX" aria-label="×">×</span></button>
+    <div class="nmScrim" id="nmScrim" hidden></div>
+    <div class="nmPanel" id="nmPanel" hidden><div class="nmList" id="nmList"></div><div class="nmAdd"><input id="nmIn" maxlength="20" autocomplete="off" data-tp="nmNew"><button id="nmTg" aria-label="target">1 माला</button><button id="nmAddB" aria-label="+">+</button></div></div>
+    <button class="nmTile" id="nmTile" hidden><span class="l"></span><span class="f"><span class="l"></span></span></button>
     <div class="guru" id="guru" hidden><div class="gf"><img id="guruImg" alt=""></div><svg id="guruRing"></svg></div>
     <div class="count" id="count" aria-live="polite"><div class="n" id="n">0</div><div class="of" id="of"></div><div class="dir" id="dir"></div></div>
     <div class="veil"></div>
@@ -708,6 +730,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <label class="row"><span><span data-t="bellL"></span><small data-t="bellS"></small></span><input type="checkbox" data-k="bell"><i class="sw"></i></label>
   <label class="row"><span><span data-t="marks"></span><small data-t="marksS"></small></span><input type="checkbox" data-k="marks"><i class="sw"></i></label>
   <label class="row"><span><span data-t="haptic"></span><small data-t="hapticS"></small></span><input type="checkbox" data-k="haptic"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="nmAutoL"></span><small data-t="nmAutoS"></small></span><input type="checkbox" data-k="nmAuto"><i class="sw"></i></label>
   <label class="row"><span><span data-t="voice"></span><small data-t="voiceS"></small></span><input type="checkbox" data-k="voice"><i class="sw"></i></label>
   <label class="row"><span><span data-t="wakeL"></span><small data-t="wakeS"></small></span><input type="checkbox" data-k="wake"><i class="sw"></i></label>
   <h3 data-t="backup"></h3>
@@ -1078,7 +1101,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1441,8 +1464,9 @@ function fitFull(){
   LP.pts.forEach(([x,y,z])=>{const d=D-z,X=x/d,Y=y/d;mnx=Math.min(mnx,X);mxx=Math.max(mxx,X);mny=Math.min(mny,Y);mxy=Math.max(mxy,Y);
     zmax=Math.max(zmax,z);zmin=Math.min(zmin,z);});
   const nearK=1/(D-zmax);
-  const F=Math.min((W-20)/(mxx-mnx+3.4*nearK),(H-16)/(mxy-mny+5.5*nearK));
-  CAM.F=F;CAM.ox=W/2-F*(mnx+mxx)/2;CAM.oy=H/2+F*(mxy+mny)/2-F*nearK*1.1;CAM.zmax=zmax;CAM.zmin=zmin;
+  const RB=(!$('#nmTile').hidden)?32:0,Hh=H-RB;
+  const F=Math.min((W-20)/(mxx-mnx+3.4*nearK),(Hh-16)/(mxy-mny+5.5*nearK));
+  CAM.F=F;CAM.ox=W/2-F*(mnx+mxx)/2;CAM.oy=Hh/2+F*(mxy+mny)/2-F*nearK*1.1;CAM.zmax=zmax;CAM.zmin=zmin;
   buildSprites(F*nearK*FV.r);
   const T0=at(0),tp=prj(T0[0],T0[1],T0[2]),t2=prj(T0[0]+T0[3],T0[1]+T0[4],T0[2]+T0[5]);
   let ux=t2[0]-tp[0],uy=t2[1]-tp[1];const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;
@@ -1579,7 +1603,7 @@ function count(){
     }else fastRun=Math.max(0,fastRun-1);}
   let jt=0;if(S.mt&&S.mt.last){const gap=now-S.mt.last;if(gap<20000){S.mt.acc+=gap;S.mt.n++;jt=gap;}}   // pauses over 20 s are not counted as jap time
   S.mt=S.mt||{acc:0,n:0,last:0};S.mt.last=now;
-  S.n++;target=POS();glow=1;S.total++;const td=today();td.b++;if(td.b===1)td.tf=1;if(jt)td.tt=Math.round(((+td.tt||0)+jt/1000)*10)/10;td[mk+'b']=(+td[mk+'b']||0)+1;if(mk==='g')gMark(1);
+  S.n++;target=POS();glow=1;S.total++;try{nmBump(1);}catch(e){}const td=today();td.b++;if(td.b===1)td.tf=1;if(jt)td.tt=Math.round(((+td.tt||0)+jt/1000)*10)/10;td[mk+'b']=(+td[mk+'b']||0)+1;if(mk==='g')gMark(1);
   click();playVoice();pulse();
   if(S.n%27===0&&S.n<BEADS&&S.marks){setTimeout(chime,60);buzz([18,70,18]);}else buzz(14);
   if(S.n>=BEADS){
@@ -1600,14 +1624,45 @@ function turnAtMeru(){S.n=0;S.turned=!S.turned;target=POS();busy=false;save();up
   const p=pending;pending=0;for(let i=0;i<p;i++)count();}
 function undo(){
   if(busy||S.n<=0)return;
-  const mk=MK[curMode()];S.n--;target=POS();S.total=Math.max(0,S.total-1);const td=today();td.b=Math.max(0,td.b-1);td[mk+'b']=Math.max(0,(+td[mk+'b']||0)-1);if(mk==='g')gMark(-1);
+  const mk=MK[curMode()];S.n--;target=POS();S.total=Math.max(0,S.total-1);try{nmBump(-1);}catch(e){}const td=today();td.b=Math.max(0,td.b-1);td[mk+'b']=Math.max(0,(+td[mk+'b']||0)-1);if(mk==='g')gMark(-1);
   buzz(8);save();updateUI();kick();
 }
 
 /* ================= UI ================= */
+/* ================= naam list: kiske liye jap (private modes only) ================= */
+function nmDay(){if(!S.nd||S.nd.d!==dkey())S.nd={d:dkey(),c:{}};return S.nd.c;}
+function nmSel(){return (S.nm||[]).find(p=>p.i===S.ns)||null;}
+function nmTg(p){return BEADS*Math.max(1,p.t||1);}
+function nmBump(k){const p=nmSel();if(!p)return;const c=nmDay(),was=c[p.i]||0,tg=nmTg(p);c[p.i]=Math.max(0,was+k);
+  if(k>0&&was<tg&&c[p.i]>=tg){const dl=S.n>=BEADS?3300:400;let nx=null;
+    if(S.nmAuto!==false){const L=S.nm,at=L.findIndex(q=>q.i===p.i);for(let o=1;o<L.length;o++){const q=L[(at+o)%L.length];if((c[q.i]||0)<nmTg(q)){nx=q;break;}}
+      if(nx)S.ns=nx.i;else if(L.every(q=>(c[q.i]||0)>=nmTg(q)))S.ns=null;}
+    setTimeout(()=>{toast(nx?t('nmShift',{a:p.n,b:nx.n}):(S.ns===null?t('nmAllDone',{a:p.n}):t('nmDone',{n:p.n})),'',2800);try{nmRender();}catch(e){}},dl);}}
+function nmOpen(){const p=$('#nmPanel');return p&&!p.hidden;}
+function nmShow(o){const p=$('#nmPanel'),sc=$('#nmScrim');p.hidden=!o;sc.hidden=!o;if(o){nmList();}}
+function nmList(){const L=$('#nmList');if(!L)return;const c=nmDay();L.innerHTML='';
+  (S.nm||[]).forEach(p=>{const n=c[p.i]||0,tg=nmTg(p),b=document.createElement('button');b.className='nmRow'+(p.i===S.ns?' sel':'')+(n>=tg?' dn':'');
+    b.innerHTML='<span class="t"><span></span><i>'+Math.min(n,tg)+'/'+tg+'</i></span><span class="b"><u style="width:'+Math.min(100,n/tg*100)+'%"></u></span><span class="x" role="button">×</span>';
+    b.querySelector('.t span').textContent=(n>=tg?'✓ ':'')+p.n;
+    b.onclick=e=>{if(e.target.closest('.x')){if(confirm(t('nmDel',{n:p.n}))){S.nm=S.nm.filter(q=>q.i!==p.i);if(S.ns===p.i)S.ns=S.nm.length?S.nm[0].i:null;save();nmList();nmRender();}return;}
+      S.ns=p.i;save();nmShow(false);nmRender();buzz(10);};
+    L.append(b);});}
+function nmRender(){const tl=$('#nmTile');if(!tl)return;if(tl.hidden){tl.hidden=false;requestAnimationFrame(resize);}
+  const p=nmSel(),n=p?(nmDay()[p.i]||0):0,all=!p&&(S.nm||[]).length&&S.nm.every(q=>(nmDay()[q.i]||0)>=nmTg(q)),lab=(p?p.n:all?t('nmAll'):t('nmT'))+(nmOpen()?' ▴':' ▾');
+  tl.querySelectorAll('.l').forEach(e=>e.textContent=lab);tl.querySelector('.f').style.width=(all?100:p?Math.min(100,n/nmTg(p)*100):0)+'%';
+  try{$('#nmTg').textContent=t('nmM',{n:nmNewT});}catch(e){}
+  if(nmOpen())nmList();}
+let nmNewT=1;
+function nmAdd(){const i=$('#nmIn'),v=i.value.trim();if(!v)return;S.nm=S.nm||[];if(S.nm.length>=12){toast(t('nmMax'),'',1800);return;}
+  const id='n'+Date.now().toString(36);S.nm.push({i:id,n:v.slice(0,20),t:nmNewT});S.ns=id;i.value='';save();nmRender();nmList();}
+$('#nmTile').addEventListener('click',e=>{e.stopPropagation();nmShow(!nmOpen());nmRender();});
+$('#nmScrim').addEventListener('click',e=>{e.stopPropagation();nmShow(false);nmRender();});
+$('#nmTg').addEventListener('click',e=>{e.stopPropagation();nmNewT=nmNewT>=3?1:nmNewT+1;$('#nmTg').textContent=t('nmM',{n:nmNewT});});
+$('#nmAddB').addEventListener('click',e=>{e.stopPropagation();nmAdd();});
+$('#nmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nmAdd();}});
 function symCheck(){const op=SYMS.filter(symOpen);if(!Array.isArray(S.symSeen)){S.symSeen=op;save();return;}
   const nw=op.filter(k=>!S.symSeen.includes(k));if(nw.length){S.symSeen=op;save();toast(t('symNew',{s:nw.map(k=>t('sym_'+k)).join(' · ')}),'',3200);}}
-function updateUI(){try{symCheck();}catch(e){}document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
+function updateUI(){try{symCheck();}catch(e){}try{nmRender();}catch(e){}document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
   const td=today(),st=streak();
   $('#n').textContent=S.n;
   $('#of').textContent=S.n>=BEADS?t('malaDone'):t('of',{m:td.m+1});
@@ -1834,7 +1889,7 @@ function renderStats(){
 const travel=()=>S.view==='full'&&CAM?CAM.travel:(2*spriteR+2.5)*1.45;
 let tapHints=0,lastTap=0;
 stage.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#bExit,#guruAdd'))return;e.preventDefault();
+  if(e.target.closest('#bExit,#guruAdd,#nmTile,#nmPanel,#nmScrim'))return;e.preventDefault();
   ensureAudio();if(firstTouch){firstTouch=false;wake();}
   if(busy||drag)return;
   const now=performance.now();
@@ -2536,9 +2591,9 @@ const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraks
 const SYM_LOCK={};SYM_ORDER.forEach((k,i)=>SYM_LOCK[k]=100000+20000*i);
 const symOpen=k=>!SYM_LOCK[k]||(+S.total||0)>=SYM_LOCK[k];
 const lakhTxt=n=>String(+(n/100000).toFixed(2))+(S.lang==='hi'?' लाख':' lakh');
-Object.assign(T.en,{sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
+Object.assign(T.en,{nmT:'For whom',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
   symLock:'Opens at {n} naam jap. You are at {c}.',symNew:'New jyoti unlocked: {s} 🙏'});
-Object.assign(T.hi,{sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
+Object.assign(T.hi,{nmT:'किसके लिए',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
   symLock:'{n} नाम जप पर खुलेगा। अभी {c} हुए हैं।',symNew:'नई ज्योति खुली: {s} 🙏'});
 // finishes: [light, mid, dark] for the metal or clay
 const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
