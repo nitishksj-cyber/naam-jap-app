@@ -599,9 +599,10 @@ body:not(.atZero) .guruAdd{display:none}
 .nmRow.sel{border-color:#f2b84b}
 .nmRow.dn{background:linear-gradient(#4a3210,#33210c);border-color:#f2b84b;color:#f2b84b}.nmRow.dn .b u{background:#f2b84b}
 .nmRow .x{position:absolute;right:5px;top:3px;width:18px;height:18px;line-height:16px;text-align:center;color:#8a7258;font-size:14px}
-.nmAdd{display:flex;gap:5px}.nmAdd input{flex:1;min-width:0;background:#150a05;border:1px solid #4a2e1a;border-radius:8px;padding:5px 8px;color:#f5e3c8;font:inherit;font-size:13px}
-.nmAdd #nmTg{font-size:11.5px;white-space:nowrap;padding:0 7px}.nmAdd button{background:#2d1a10;border:1px solid #6a4a22;border-radius:8px;padding:0 11px;color:#f2b84b;font-size:16px}
-body.focus .nmTile,body.focus .nmPanel,body.focus .nmScrim,body.darshan .nmTile,body.darshan .nmPanel,body.darshan .nmScrim{display:none!important}
+.nmAdd{display:flex;flex-direction:column;gap:5px}.nmAdd2{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#b89a7a}.nmAdd2 input{width:52px;text-align:center;flex:none}.nmAdd2 button{margin-left:auto;padding:5px 14px!important;font-size:13px!important;background:linear-gradient(#f2b84b,#c98a22)!important;color:#2a1408!important;border:0!important;font-weight:600}.nmAdd input{flex:1;min-width:0;background:#150a05;border:1px solid #4a2e1a;border-radius:8px;padding:5px 8px;color:#f5e3c8;font:inherit;font-size:13px}
+.nmAdd button{background:#2d1a10;border:1px solid #6a4a22;border-radius:8px;padding:0 11px;color:#f2b84b;font-size:16px}
+body.focus .nmTile,body.focus .nmPanel,body.focus .nmScrim{display:none!important}
+body.nmClose .nmTile,body.nmClose .nmPanel{left:auto;right:10px;transform:none}
 
 .guNew{position:fixed;inset:0;z-index:75;background:rgba(10,4,2,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 .guNew[hidden]{display:none}
@@ -664,7 +665,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
     <canvas id="cv"></canvas>
     <button class="guruAdd" id="guruAdd" hidden><span class="ga1">📷</span><span class="ga2" data-t="guAddT"></span><span class="gax" id="guruAddX" aria-label="×">×</span></button>
     <div class="nmScrim" id="nmScrim" hidden></div>
-    <div class="nmPanel" id="nmPanel" hidden><div class="nmList" id="nmList"></div><div class="nmAdd"><input id="nmIn" maxlength="20" autocomplete="off" data-tp="nmNew"><button id="nmTg" aria-label="target">1 माला</button><button id="nmAddB" aria-label="+">+</button></div></div>
+    <div class="nmPanel" id="nmPanel" hidden><div class="nmList" id="nmList"></div><div class="nmAdd"><input id="nmIn" maxlength="20" autocomplete="off" data-tp="nmNew"><div class="nmAdd2"><span data-t="nmMlL"></span><input id="nmMl" type="number" inputmode="numeric" min="1" max="999" value="1"><button id="nmAddB" data-t="nmAddT"></button></div></div></div>
     <button class="nmTile" id="nmTile" hidden><span class="l"></span><span class="f"><span class="l"></span></span></button>
     <div class="guru" id="guru" hidden><div class="gf"><img id="guruImg" alt=""></div><svg id="guruRing"></svg></div>
     <div class="count" id="count" aria-live="polite"><div class="n" id="n">0</div><div class="of" id="of"></div><div class="dir" id="dir"></div></div>
@@ -1412,6 +1413,7 @@ const tas={a:0,va:0,px:null,vx:0};
 const beadR=()=>Math.max(14,Math.min(30,Math.min(W*.062,H*.05)));
 function resize(){
   dpr=Math.min(3,window.devicePixelRatio||1);
+  document.body.classList.toggle('nmClose',S.view!=='full');
   const b=stage.getBoundingClientRect();W=Math.max(100,b.width);H=Math.max(100,b.height);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   const cnt=$('#count');tas.px=null;
@@ -1650,14 +1652,11 @@ function nmList(){const L=$('#nmList');if(!L)return;const c=nmDay();L.innerHTML=
 function nmRender(){const tl=$('#nmTile');if(!tl)return;if(tl.hidden){tl.hidden=false;requestAnimationFrame(resize);}
   const p=nmSel(),n=p?(nmDay()[p.i]||0):0,all=!p&&(S.nm||[]).length&&S.nm.every(q=>(nmDay()[q.i]||0)>=nmTg(q)),lab=(p?p.n:all?t('nmAll'):t('nmT'))+(nmOpen()?' ▴':' ▾');
   tl.querySelectorAll('.l').forEach(e=>e.textContent=lab);tl.querySelector('.f').style.width=(all?100:p?Math.min(100,n/nmTg(p)*100):0)+'%';
-  try{$('#nmTg').textContent=t('nmM',{n:nmNewT});}catch(e){}
   if(nmOpen())nmList();}
-let nmNewT=1;
 function nmAdd(){const i=$('#nmIn'),v=i.value.trim();if(!v)return;S.nm=S.nm||[];if(S.nm.length>=12){toast(t('nmMax'),'',1800);return;}
-  const id='n'+Date.now().toString(36);S.nm.push({i:id,n:v.slice(0,20),t:nmNewT});S.ns=id;i.value='';save();nmRender();nmList();}
+  const ml=Math.max(1,Math.min(999,Math.floor(+$('#nmMl').value)||1));$('#nmMl').value=1;const id='n'+Date.now().toString(36);S.nm.push({i:id,n:v.slice(0,20),t:ml});S.ns=id;i.value='';save();nmRender();nmList();}
 $('#nmTile').addEventListener('click',e=>{e.stopPropagation();nmShow(!nmOpen());nmRender();});
 $('#nmScrim').addEventListener('click',e=>{e.stopPropagation();nmShow(false);nmRender();});
-$('#nmTg').addEventListener('click',e=>{e.stopPropagation();nmNewT=nmNewT>=3?1:nmNewT+1;$('#nmTg').textContent=t('nmM',{n:nmNewT});});
 $('#nmAddB').addEventListener('click',e=>{e.stopPropagation();nmAdd();});
 $('#nmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nmAdd();}});
 function symCheck(){const op=SYMS.filter(symOpen);if(!Array.isArray(S.symSeen)){S.symSeen=op;save();return;}
@@ -2591,9 +2590,9 @@ const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraks
 const SYM_LOCK={};SYM_ORDER.forEach((k,i)=>SYM_LOCK[k]=100000+20000*i);
 const symOpen=k=>!SYM_LOCK[k]||(+S.total||0)>=SYM_LOCK[k];
 const lakhTxt=n=>String(+(n/100000).toFixed(2))+(S.lang==='hi'?' लाख':' lakh');
-Object.assign(T.en,{nmT:'For whom',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
+Object.assign(T.en,{nmT:'For whom',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
   symLock:'Opens at {n} naam jap. You are at {c}.',symNew:'New jyoti unlocked: {s} 🙏'});
-Object.assign(T.hi,{nmT:'किसके लिए',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
+Object.assign(T.hi,{nmT:'किसके लिए',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
   symLock:'{n} नाम जप पर खुलेगा। अभी {c} हुए हैं।',symNew:'नई ज्योति खुली: {s} 🙏'});
 // finishes: [light, mid, dark] for the metal or clay
 const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
