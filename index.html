@@ -230,6 +230,7 @@ html[lang=hi] .mcols small{letter-spacing:.04em;font-size:11.5px}
 .mlive .fl,.symgrid .fl{transform-origin:0 0;animation:flick 1.3s ease-in-out infinite alternate}
 .symgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .symgrid button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px 6px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 12.5px Mukta,sans-serif}
+.symgrid button.lk{opacity:.5}.symgrid button.lk svg{filter:grayscale(.85)}
 .symgrid button.sel{border:2px solid var(--gold);background:rgba(242,184,75,.1)}
 .symgrid svg{width:52px;height:62px}
 .mlive div b{font:600 13px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold);margin-top:1px}
@@ -1583,7 +1584,9 @@ function undo(){
 }
 
 /* ================= UI ================= */
-function updateUI(){document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
+function symCheck(){const op=SYMS.filter(symOpen);if(!Array.isArray(S.symSeen)){S.symSeen=op;save();return;}
+  const nw=op.filter(k=>!S.symSeen.includes(k));if(nw.length){S.symSeen=op;save();toast(t('symNew',{s:nw.map(k=>t('sym_'+k)).join(' · ')}),'',3200);}}
+function updateUI(){try{symCheck();}catch(e){}document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
   const td=today(),st=streak();
   $('#n').textContent=S.n;
   $('#of').textContent=S.n>=BEADS?t('malaDone'):t('of',{m:td.m+1});
@@ -2042,8 +2045,8 @@ function renderGroup(){
     const live=el('div');live.id='gLiveArea';B.append(live);gLive();updateBadge();
     B.append(el('h3',null,t('symT')));const sg=el('div','symgrid');
     const drawSym=()=>{sg.innerHTML='';const me={id:GB&&GB.uid,day:dkey(),malas:today().m,sanyam:S.sanyam!=='off',streak:streak()};
-      SYMS.forEach(k=>{const b=el('button',(S.sym||'diya')===k?'sel':'');b.innerHTML=jyoti({...me,sym:k},false);b.append(el('span',null,t('sym_'+k)));
-        b.onclick=()=>{S.sym=k;save();drawSym();gDirty=true;gPush();renderModeBar();};sg.append(b);});};
+      SYMS.forEach(k=>{const ok=symOpen(k),b=el('button',(S.sym||'diya')===k?'sel':(ok?'':'lk'));b.innerHTML=jyoti({...me,sym:k},false);b.append(el('span',null,ok?t('sym_'+k):'🔒 '+lakhTxt(SYM_LOCK[k])));
+        b.onclick=()=>{if(!ok){toast(t('symLock',{n:lakhTxt(SYM_LOCK[k]),c:fmt(S.total||0)}),'',2600);return;}S.sym=k;save();drawSym();gDirty=true;gPush();renderModeBar();};sg.append(b);});};
     drawSym();B.append(sg,el('p','note',t('symNote')));
     const ft=el('div','gfoot');
     const en=el('button','btn',t('editName'));en.onclick=()=>{const f=$('#gEdit');f.hidden=!f.hidden;$('#gEditIn').value=S.gName;$('#gEditIn').dataset.mode='name';};ft.append(en);
@@ -2506,7 +2509,15 @@ let gPendingCode=null;
 /* each member's own jyoti: a symbol they choose, drawn like the real thing, in a finish of their own;
    the flame grows with today's malas, a lotus seat shows sanyam mode, a marigold garland a 7-day streak,
    a golden halo today's first place */
-const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraksh'];
+const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraksh','swastik','bansuri','trishul','damru','dhwaj','dhanush','chakra','gada'];
+/* naye jyoti icon: jeevan bhar ke naam jap (S.total) se khulte hain */
+const SYM_LOCK={bansuri:100000,swastik:200000,trishul:300000,damru:400000,dhwaj:500000,dhanush:600000,chakra:700000,gada:800000};
+const symOpen=k=>!SYM_LOCK[k]||(+S.total||0)>=SYM_LOCK[k];
+const lakhTxt=n=>(n/100000)+(S.lang==='hi'?' लाख':' lakh');
+Object.assign(T.en,{sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',
+  symLock:'Opens at {n} naam jap. You are at {c}.',symNew:'New jyoti unlocked: {s} 🙏'});
+Object.assign(T.hi,{sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',
+  symLock:'{n} नाम जप पर खुलेगा। अभी {c} हुए हैं।',symNew:'नई ज्योति खुली: {s} 🙏'});
 // finishes: [light, mid, dark] for the metal or clay
 const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
   ['#ffd0b0','#e07a4a','#7a3418'],['#fbe7a9','#c99a3a','#6b4a12'],['#f7d7c4','#c9826a','#704030'],['#e8d9b8','#a88d55','#54441f']];
@@ -2560,6 +2571,32 @@ function symSvg(sym,c,u){const D=defs(u,c);
     ${[0,1,2,3,4].map(k=>`<path d="M20 8q${-7+k*3.5} 12 0 24" stroke="#2a0c04" stroke-width="1.1" fill="none" opacity=".75"/>`).join('')}
     <circle cx="20" cy="20" r="12" fill="none" stroke="#e0a060" stroke-width=".6" stroke-dasharray="1 1.4" opacity=".6"/><ellipse cx="16" cy="14" rx="3" ry="2" fill="#fff" opacity=".2"/>
     <path d="M20 8V3M20 32v5" stroke="#d81e2c" stroke-width="1.4"/>`;
+  if(sym==='swastik')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".4"/><circle cx="20" cy="20" r="15.5" fill="#fff3d6" opacity=".12"/>
+    <path d="M20 7v26M7 20h26M20 7h8M33 20v8M20 33h-8M7 20v-8" stroke="#d81e2c" stroke-width="3.2" stroke-linecap="square" fill="none"/>
+    <g fill="#ffcc33">${[[12.5,12.5],[27.5,12.5],[27.5,27.5],[12.5,27.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5"/>`).join('')}</g>`;
+  if(sym==='bansuri')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".3"/><g transform="rotate(-35 20 20)"><rect x="2" y="17.2" width="36" height="5.6" rx="2.8" fill="#d79a46"/><rect x="2" y="17.2" width="36" height="2" rx="1" fill="#f1c47a" opacity=".8"/>
+    ${[12,16.5,21,25.5,30].map(x=>`<circle cx="${x}" cy="20.4" r="1.1" fill="#3a1a08"/>`).join('')}<rect x="6" y="16.8" width="2.2" height="6.4" fill="#d81e2c"/><rect x="33" y="16.8" width="2.2" height="6.4" fill="#d81e2c"/></g>`;
+  if(sym==='trishul')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".3"/>
+    <path d="M20 14V40" stroke="url(#v${u})" stroke-width="2.4" stroke-linecap="round"/><path d="M11 8q0 13 9 13q9 0 9-13" stroke="url(#m${u})" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M20 2l3.6 9-3.6 3.6-3.6-3.6z M11 3l3 6.4H8z M29 3l3 6.4h-6z" fill="url(#m${u})"/><path d="M16 26h8l-1.4 3 1.4 3h-8l1.4-3z" fill="#d81e2c"/>`;
+  if(sym==='damru')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".3"/>
+    <path d="M20 21q-12 1-14 11M20 21q12 1 14 11" stroke="#d81e2c" stroke-width="1.2" fill="none"/><circle cx="6" cy="32" r="2.2" fill="#ffcc33"/><circle cx="34" cy="32" r="2.2" fill="#ffcc33"/>
+    <path d="M10 9Q20 19 10 29h20Q20 19 30 9z" fill="url(#m${u})"/><ellipse cx="20" cy="9" rx="10.4" ry="2.4" fill="#f5deb0"/><ellipse cx="20" cy="29" rx="10.4" ry="2.4" fill="#e8c88a"/>
+    <path d="M13 13q7 6 14 0M13 25q7-6 14 0" stroke="#d81e2c" stroke-width="1" fill="none"/>`;
+  if(sym==='dhwaj')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".3"/>
+    <path d="M12 3V40" stroke="url(#v${u})" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="3" r="2" fill="#ffcc33"/>
+    <path d="M13 6l23 7.5-9 4 9 4L13 28z" fill="#ff8a1f"/><path d="M13 6l23 7.5-9 4" stroke="#ffb866" stroke-width=".8" fill="none"/>
+    <text x="24" y="21" text-anchor="middle" font-size="9" font-family="'Tiro Devanagari Hindi',serif" fill="#fff3d6">ॐ</text>`;
+  if(sym==='dhanush')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".3"/>
+    <path d="M14 3Q1 21 14 39" stroke="#8a5a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 3V39" stroke="#f2ead8" stroke-width=".8"/>
+    <path d="M14 21H37" stroke="#c9a86a" stroke-width="1.5"/><path d="M38 21l-5-3v6z" fill="url(#m${u})"/><path d="M14 21l-3-2.4M14 21l-3 2.4M17 21l-3-2.4M17 21l-3 2.4" stroke="#d81e2c" stroke-width="1"/>`;
+  if(sym==='chakra')return D+`<circle cx="20" cy="20" r="18" fill="url(#g${u})" opacity=".5"/>
+    ${Array.from({length:12},(_,k)=>`<path d="M20 3.2l2.4 3.8h-4.8z" fill="url(#m${u})" transform="rotate(${k*30} 20 20)"/>`).join('')}
+    <circle cx="20" cy="20" r="13" fill="none" stroke="url(#m${u})" stroke-width="2.2"/>
+    ${Array.from({length:8},(_,k)=>`<path d="M20 20V8" stroke="url(#v${u})" stroke-width="1.3" transform="rotate(${k*45} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="4" fill="url(#m${u})"/><circle cx="20" cy="20" r="1.6" fill="#ffe3a0"/>`;
+  if(sym==='gada')return D+`<circle cx="20" cy="18" r="17" fill="url(#g${u})" opacity=".3"/>
+    <rect x="18.3" y="19" width="3.4" height="18" rx="1.6" fill="url(#v${u})"/><ellipse cx="20" cy="22.5" rx="5" ry="1.7" fill="url(#m${u})"/><circle cx="20" cy="39" r="2.4" fill="url(#m${u})"/>
+    <circle cx="20" cy="12" r="9" fill="url(#m${u})"/><path d="M11.5 12h17M20 3v18M13.6 5.6l12.8 12.8M26.4 5.6L13.6 18.4" stroke="${c[2]}" stroke-width=".8" fill="none" opacity=".7"/><path d="M16.8 3.4L20 .2l3.2 3.2z" fill="url(#m${u})"/><ellipse cx="16.5" cy="8.5" rx="2.2" ry="3" fill="#fff" opacity=".3"/>`;
   // clay diya
   return D+`<path d="M5 27q15 12 30 0q-3-4-15-4t-15 4z" fill="url(#m${u})"/><path d="M5 27q15 4 30 0" stroke="${c[0]}" stroke-width="1" fill="none" opacity=".9"/>
     <path d="M33 26q4-1 5-3q-3 0-6 2z" fill="url(#m${u})"/>
