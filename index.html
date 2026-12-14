@@ -540,12 +540,6 @@ body.sheeton .fl,body.sheeton .live,body.sheeton #decor *{animation-play-state:p
 .jtip{margin:8px 0 0;text-align:center}
 .guru{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
 .guru .gf{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(242,184,75,.55),0 0 30px rgba(255,180,80,.3);background:#2a1408}
-.omRose-x{}
-#guruRing{overflow:visible}
-#omRose{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:1;overflow:visible}
-#omRose g{display:none}#omRose g.on{display:block}
-#omRose g.pop{animation:omPop .45s ease-out}
-@keyframes omPop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.5);opacity:1}100%{transform:scale(1)}}
 .guru img,.guEd .gfr img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;user-select:none;-webkit-user-drag:none}
 .guru svg{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);overflow:visible}
 .guEd{position:fixed;inset:0;z-index:80;background:rgba(10,4,2,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
@@ -630,7 +624,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <div class="stage" id="stage" tabindex="0" data-ta="stageLabel">
     <canvas id="cv"></canvas>
     <button class="guruAdd" id="guruAdd" hidden><span class="ga1">📷</span><span class="ga2" data-t="guAddT"></span><span class="gax" id="guruAddX" aria-label="×">×</span></button>
-    <svg id="omRose" hidden aria-hidden="true"></svg><div class="guru" id="guru" hidden><div class="gf"><img id="guruImg" alt=""></div><svg id="guruRing"></svg></div>
+    <div class="guru" id="guru" hidden><div class="gf"><img id="guruImg" alt=""></div><svg id="guruRing"></svg></div>
     <div class="count" id="count" aria-live="polite"><div class="n" id="n">0</div><div class="of" id="of"></div><div class="dir" id="dir"></div></div>
     <div class="veil"></div>
     <div class="toast" id="toast"><div class="t1" id="t1"></div><div class="t2" id="t2"></div></div>
@@ -1407,22 +1401,6 @@ function at(p){
   return[A[0]+tx*f,A[1]+ty*f,A[2]+tz*f,tx/tl,ty/tl,tz/tl];
 }
 function prj(x,y,z){const d=CAM.D-z;return[CAM.ox+CAM.F*x/d,CAM.oy-CAM.F*y/d,CAM.F/d];}
-/* darshan: har manke par ek gulab, gurudev ki photo ke neeche ॐ banta hai; 108 manke = poora ॐ */
-const OM_AR=1.2325,OM_P=[[0.174,0.317],[0.229,0.293],[0.252,0.36],[0.312,0.353],[0.368,0.366],[0.425,0.389],[0.464,0.344],[0.413,0.301],[0.353,0.283],[0.29,0.282],[0.194,0.386],[0.268,0.579],[0.276,0.647],[0.333,0.634],[0.33,0.561],[0.384,0.521],[0.435,0.477],[0.483,0.498],[0.447,0.56],[0.393,0.597],[0.392,0.67],[0.447,0.652],[0.476,0.724],[0.417,0.737],[0.45,0.802],[0.399,0.818],[0.418,0.878],[0.449,0.929],[0.392,0.954],[0.334,0.963],[0.278,0.963],[0.226,0.943],[0.178,0.907],[0.137,0.864],[0.108,0.811],[0.081,0.754],[0.057,0.696],[0.037,0.64],[0.097,0.613],[0.122,0.685],[0.152,0.753],[0.187,0.817],[0.236,0.866],[0.294,0.89],[0.356,0.883],[0.484,0.868],[0.503,0.797],[0.539,0.729],[0.596,0.711],[0.571,0.654],[0.563,0.589],[0.616,0.589],[0.636,0.654],[0.674,0.586],[0.652,0.524],[0.6,0.516],[0.647,0.453],[0.698,0.415],[0.758,0.393],[0.819,0.392],[0.807,0.466],[0.749,0.468],[0.705,0.509],[0.86,0.525],[0.867,0.463],[0.88,0.402],[0.928,0.452],[0.964,0.515],[0.915,0.531],[0.887,0.594],[0.875,0.666],[0.927,0.651],[0.977,0.658],[0.965,0.587],[0.96,0.729],[0.905,0.728],[0.849,0.733],[0.863,0.791],[0.884,0.844],[0.929,0.794],[0.824,0.855],[0.766,0.856],[0.709,0.843],[0.658,0.813],[0.694,0.754],[0.746,0.781],[0.802,0.783],[0.512,0.659],[0.482,0.42],[0.391,0.44],[0.467,0.075],[0.519,0.062],[0.544,0.137],[0.487,0.147],[0.528,0.207],[0.582,0.246],[0.599,0.19],[0.646,0.256],[0.671,0.205],[0.72,0.251],[0.737,0.186],[0.789,0.216],[0.783,0.133],[0.834,0.154],[0.855,0.078],[0.804,0.06],[0.633,0.056],[0.69,0.056]];
-const OM_C=[['#c4122f','#e2344f','#7d0a1e'],['#e8527a','#f68fa9','#a82a4f'],['#a3102a','#cc2a43','#5e0716']];
-let omW=0,omH=0,omShown=0;
-function omBuild(ow,oh){const sv=$('#omRose'),r=ow*.037;omW=ow;omH=oh;omShown=0;sv.setAttribute('viewBox','0 0 '+ow+' '+oh);sv.style.width=ow+'px';sv.style.height=oh+'px';
-  sv.innerHTML=OM_P.map((q,i)=>{const x=r+q[0]*(ow-2*r),y=r+q[1]*(oh-2*r),c=OM_C[i%3];
-    return`<g transform-origin="${x.toFixed(1)} ${y.toFixed(1)}" style="transform-box:fill-box;transform-origin:center"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c[0]}" stroke="${c[2]}" stroke-width=".5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.66).toFixed(1)}" fill="${c[1]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.3).toFixed(1)}" fill="${c[0]}"/></g>`;}).join('');}
-function omUpdate(){const sv=$('#omRose');if(!sv||sv.hidden||!omW)return;const n=Math.max(0,Math.min(S.n|0,BEADS)),gs=sv.children;
-  if(n===omShown)return;const up=n>omShown;
-  for(let i=0;i<gs.length;i++){const on=i<n;if(on!==gs[i].classList.contains('on'))gs[i].classList.toggle('on',on);gs[i].classList.remove('pop');}
-  if(up&&n>0&&n-omShown<=2)gs[n-1].classList.add('pop');omShown=n;}
-function omLay(fx,top,fh,fw){const sv=$('#omRose');if(!sv)return;const B=document.body;
-  if(!B.classList.contains('hasGuru')||!B.classList.contains('darshan')){sv.hidden=true;return;}
-  let ow=Math.round(Math.min(Math.max(fw*.84,100),190)),oh=Math.round(ow/OM_AR);const y0=top+fh+16,room=H-y0-70;
-  if(room<oh){oh=Math.max(56,Math.round(room));ow=Math.round(oh*OM_AR);}
-  sv.hidden=false;sv.style.left=fx+'px';sv.style.top=(y0+oh/2)+'px';if(ow!==omW||oh!==omH)omBuild(ow,oh);omShown=-1;omUpdate();}
 const GAR=1.3;   // photo frame is always this shape, so the crop looks the same in every mode
 function layGuru(){const g=$('#guru');if(!g)return;try{guruAddVis();}catch(e){}
   const dz=document.body.classList.contains('darshan'),r=document.documentElement.style,a=$('#guruAdd'),cnt=$('#count');let fw,fh,fx,top,fn;
@@ -1434,7 +1412,6 @@ function layGuru(){const g=$('#guru');if(!g)return;try{guruAddVis();}catch(e){}
   for(const el of [g,a]){if(!el)continue;el.style.width=fw+'px';el.style.height=fh+'px';el.style.left=fx+'px';el.style.top=(top+fh/2)+'px';}
   r.setProperty('--guN',fn+'px');r.setProperty('--guT',(top+fh+6)+'px');
   if(S.view==='full'&&(document.body.classList.contains('hasGuru')||document.body.classList.contains('guAddOn')))cnt.style.left=fx+'px';else if(S.view==='full')cnt.style.left=CAM.cx+'px';
-  try{omLay(fx,top,fh,fw);}catch(e){}
   if(!g.hidden){guruRing();guruPlace();}}
 function fitFull(){
   if(!LP)buildLoop();
@@ -1609,7 +1586,7 @@ function undo(){
 /* ================= UI ================= */
 function symCheck(){const op=SYMS.filter(symOpen);if(!Array.isArray(S.symSeen)){S.symSeen=op;save();return;}
   const nw=op.filter(k=>!S.symSeen.includes(k));if(nw.length){S.symSeen=op;save();toast(t('symNew',{s:nw.map(k=>t('sym_'+k)).join(' · ')}),'',3200);}}
-function updateUI(){try{symCheck();}catch(e){}try{omUpdate();}catch(e){}document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
+function updateUI(){try{symCheck();}catch(e){}document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
   const td=today(),st=streak();
   $('#n').textContent=S.n;
   $('#of').textContent=S.n>=BEADS?t('malaDone'):t('of',{m:td.m+1});
