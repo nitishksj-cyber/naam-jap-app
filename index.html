@@ -338,6 +338,7 @@ body.sz3 .sheet,body.sz3 .wcard{zoom:1.2}
 .dupbox{background:rgba(255,138,31,.12);border:1px solid rgba(255,160,70,.45);border-radius:14px;padding:10px 12px;margin-top:12px}
 .dupbox p{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:var(--ink)}
 .mrow.dup{background:rgba(255,138,31,.1);border-radius:10px}
+.mrow .ng{border:1px solid rgba(242,184,75,.7);background:none;color:var(--gold);border-radius:999px;padding:5px 10px;font:500 12.5px Mukta,sans-serif;cursor:pointer;flex:none}.mrow .ng.sent{border-color:var(--line);color:var(--muted)}
 .mrow .rm{border:1px solid rgba(226,96,76,.6);background:none;color:#e2604c;border-radius:999px;padding:5px 10px;font:500 12.5px Mukta,sans-serif;cursor:pointer;flex:none}
 .wa{background:#25a35a!important;color:#fff!important;border-color:transparent!important}
 .offpill{font-size:12.5px;color:var(--ink);background:rgba(120,200,150,.12);border:1px solid rgba(140,210,160,.35);border-radius:12px;padding:6px 10px;margin-top:8px}
@@ -732,6 +733,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <label class="row"><span><span data-t="marks"></span><small data-t="marksS"></small></span><input type="checkbox" data-k="marks"><i class="sw"></i></label>
   <label class="row"><span><span data-t="haptic"></span><small data-t="hapticS"></small></span><input type="checkbox" data-k="haptic"><i class="sw"></i></label>
   <label class="row"><span><span data-t="nmAutoL"></span><small data-t="nmAutoS"></small></span><input type="checkbox" data-k="nmAuto"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="pushL"></span><small data-t="pushS"></small></span><input type="checkbox" id="pushSw"><i class="sw"></i></label>
   <label class="row"><span><span data-t="voice"></span><small data-t="voiceS"></small></span><input type="checkbox" data-k="voice"><i class="sw"></i></label>
   <label class="row"><span><span data-t="wakeL"></span><small data-t="wakeS"></small></span><input type="checkbox" data-k="wake"><i class="sw"></i></label>
   <h3 data-t="backup"></h3>
@@ -1102,7 +1104,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={push:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1655,6 +1657,8 @@ function nmRender(){const tl=$('#nmTile');if(!tl)return;if(tl.hidden){tl.hidden=
   if(nmOpen())nmList();}
 function nmAdd(){const i=$('#nmIn'),v=i.value.trim();if(!v)return;S.nm=S.nm||[];if(S.nm.length>=12){toast(t('nmMax'),'',1800);return;}
   const ml=Math.max(1,Math.min(999,Math.floor(+$('#nmMl').value)||1));$('#nmMl').value=1;const id='n'+Date.now().toString(36);S.nm.push({i:id,n:v.slice(0,20),t:ml});S.ns=id;i.value='';save();nmRender();nmList();}
+{const sw=$('#pushSw');if(sw){sw.checked=!!S.push&&(typeof Notification==='undefined'||Notification.permission==='granted');
+  sw.addEventListener('change',async()=>{if(sw.checked){const ok=await pushOn();if(!ok)sw.checked=false;}else await pushOff();});}}
 $('#nmTile').addEventListener('click',e=>{e.stopPropagation();nmShow(!nmOpen());nmRender();});
 $('#nmScrim').addEventListener('click',e=>{e.stopPropagation();nmShow(false);nmRender();});
 $('#nmAddB').addEventListener('click',e=>{e.stopPropagation();nmAdd();});
@@ -2031,10 +2035,32 @@ function fmtHM(sec,long){const hi=S.lang==='hi',m=Math.round(sec/60);if(m<60)ret
 function paceFrom(from){let s=0,c=0;for(const d in S.hist)if(d>=from){s+=+S.hist[d].ts||0;c+=+S.hist[d].tc||0;}return c?s/c:0;}
 const weekAgo=()=>{const d=new Date();d.setDate(d.getDate()-6);return dkey(d);};
 function periodRow(){const w=sumFrom(weekKey(),'g'),mo=sumFrom(monthKey(),'g');return{wkKey:weekKey(),wkB:w.b,wkM:w.m,moKey:monthKey(),moB:mo.b,moM:mo.m,pace:Math.round(paceFrom(weekAgo())),sanyam:S.sanyam!=='off',sym:S.sym||'diya'};}
+/* ---------- reminder notifications (nudge) ---------- */
+const VAPID_PUB='BBdNVXpiijVqQm7tVGZwM3GjaxT_gCCro4chfK-10gQrNwOIzoihmzsh0MIoAk3Rc_bPNqt-73bQR4_TJOrvXmE';
+function b64u(s){const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),o=new Uint8Array(r.length);for(let i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o;}
+async function pushOn(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){toast(t('pushNo'),'',3600);return false;}
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast(t('pushDeny'),'',2600);return false;}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)});
+    S.push=JSON.stringify(sub);save();if(S.gCode&&GB)GB.setMember(S.gCode,{name:S.gName||'—',push:S.push}).catch(()=>{});
+    toast(t('pushOn'),'',1800);return true;
+  }catch(e){toast(t('pushFail'),'',2600);return false;}}
+async function pushOff(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();}catch(e){}
+  S.push='';save();if(S.gCode&&GB)GB.setMember(S.gCode,{name:S.gName||'—',push:''}).catch(()=>{});toast(t('pushOff'),'',1500);}
+function ngDone(id){return S.ng&&S.ng.d===dkey()&&S.ng.ids.includes(id);}
+async function ngSend(m,btn){
+  let sub;try{sub=JSON.parse(m.push);}catch(e){return;}
+  btn.disabled=true;
+  try{const r=await fetch('/api/nudge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub,from:S.gName||'',lang:S.lang})});
+    if(!r.ok)throw 0;
+    if(!S.ng||S.ng.d!==dkey())S.ng={d:dkey(),ids:[]};S.ng.ids.push(m.id);save();
+    btn.textContent=t('ngSent');btn.className='ng sent';toast(t('ngOk',{n:m.name||''}),'',2000);
+  }catch(e){btn.disabled=false;toast(t('ngFail'),'',2200);}}
 async function gPush(){
   clearTimeout(gTimer);gTimer=null;
   if(!S.gCode||!gDirty||!GB)return;gDirty=false;const td=today();
-  const gp=part(td,'g'),j=gJap;gJap=false;try{await GB.setMember(S.gCode,{name:S.gName||'—',today:gp.b,malas:gp.m,day:dkey(),total:S.gTotal||0,streak:streak(),...periodRow(),...(j?{jl:'now'}:{})});}
+  const gp=part(td,'g'),j=gJap;gJap=false;try{await GB.setMember(S.gCode,{name:S.gName||'—',today:gp.b,malas:gp.m,day:dkey(),total:S.gTotal||0,streak:streak(),...periodRow(),...(S.push?{push:S.push}:{}),...(j?{jl:'now'}:{})});}
   catch(e){gDirty=true;if(j)gJap=true;}
 }
 function gUnwatch(){if(gUnsub){gUnsub();gUnsub=null;}if(gMsgUnsub){gMsgUnsub();gMsgUnsub=null;}if(gPrUnsub){gPrUnsub();gPrUnsub=null;}}
@@ -2223,6 +2249,7 @@ function gLive(){
     if(creator&&m.id!==me){const rb=el('button','rm',t('rm'));let armed=false;
       rb.onclick=async()=>{if(!armed){armed=true;rb.textContent=t('rmConfirm');setTimeout(()=>{armed=false;rb.textContent=t('rm');},3000);return;}
         rb.disabled=true;await removeMember(m,isDup);};r.append(rb);}
+    if(gPeriod==='today'&&m.id!==me&&m.push&&!(m.v.b>0)){const gb=el('button',ngDone(m.id)?'ng sent':'ng',t(ngDone(m.id)?'ngSent':'ngBtn'));if(ngDone(m.id))gb.disabled=true;else gb.onclick=()=>ngSend(m,gb);r.append(gb);}
     const td=el('div','tdy',fmt(m.v.m));td.append(el('small',null,t('malasW')));r.append(td);
     A.append(r);});
   const sh=el('button','btn wa',t('shareWA'));sh.style.cssText='width:100%;margin-top:14px';sh.onclick=()=>shareGroupCard(gPeriod);A.append(sh);
@@ -2590,9 +2617,9 @@ const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraks
 const SYM_LOCK={};SYM_ORDER.forEach((k,i)=>SYM_LOCK[k]=100000+20000*i);
 const symOpen=k=>!SYM_LOCK[k]||(+S.total||0)>=SYM_LOCK[k];
 const lakhTxt=n=>String(+(n/100000).toFixed(2))+(S.lang==='hi'?' लाख':' lakh');
-Object.assign(T.en,{nmT:'For whom',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
+Object.assign(T.en,{nmT:'For whom',pushL:'Reminder notifications',pushS:'Let group members nudge you if today\'s jap is pending',pushOn:'Notifications on 🔔',pushOff:'Notifications off',pushNo:'This phone cannot receive notifications. On iPhone, add the app to Home Screen first.',pushDeny:'Notification permission was not given',pushFail:'Could not turn on notifications',ngBtn:'🔔 Remind',ngSent:'Sent ✓',ngOk:'Reminder sent to {n}',ngFail:'Could not send the reminder',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
   symLock:'Opens at {n} naam jap. You are at {c}.',symNew:'New jyoti unlocked: {s} 🙏'});
-Object.assign(T.hi,{nmT:'किसके लिए',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
+Object.assign(T.hi,{nmT:'किसके लिए',pushL:'याद दिलाने वाली नोटिफ़िकेशन',pushS:'आज का जप बाकी हो तो समूह के लोग आपको याद दिला सकें',pushOn:'नोटिफ़िकेशन चालू 🔔',pushOff:'नोटिफ़िकेशन बंद',pushNo:'इस फ़ोन में नोटिफ़िकेशन नहीं आ सकती। iPhone में पहले ऐप को Home Screen पर जोड़ें।',pushDeny:'नोटिफ़िकेशन की अनुमति नहीं मिली',pushFail:'नोटिफ़िकेशन चालू नहीं हो सकी',ngBtn:'🔔 याद दिलाओ',ngSent:'भेजा ✓',ngOk:'{n} को याद दिला दिया',ngFail:'याद दिलाना नहीं हो सका',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
   symLock:'{n} नाम जप पर खुलेगा। अभी {c} हुए हैं।',symNew:'नई ज्योति खुली: {s} 🙏'});
 // finishes: [light, mid, dark] for the metal or clay
 const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
@@ -3516,6 +3543,7 @@ window.addEventListener('online',onNet);window.addEventListener('offline',onNet)
 
 /* ================= wiring ================= */
 document.addEventListener('keydown',e=>{
+  {const g=e.target;if(g&&(g.tagName==='INPUT'||g.tagName==='TEXTAREA'||g.tagName==='SELECT'||g.isContentEditable))return;}   // typing in a box must never count or undo jap
   if($('#welcome').classList.contains('on')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();$('#wGo').click();}return;}
   if($('#vachanBox').classList.contains('on')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();$('#vOk').click();}return;}
   if(anyOpen()){if(e.key==='Escape')closeSheets();return;}
