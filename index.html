@@ -695,7 +695,7 @@ body.focus #fxSmoke{display:none}
     <button class="icon" id="bGroup" data-ta="group"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2c2.3.2 3.9 1.8 4.4 4.3"/></svg></button>
     <button class="icon" id="bVachan" data-ta="pathT"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.3 5.6-1.3 8 .8 2.4-2.1 5.2-2.1 8-.8V19c-2.8-1.3-5.6-1.3-8 .8-2.4-2.1-5.2-2.1-8-.8z"/><path d="M12 6.3v13.5"/></svg></button>
     <button class="icon" id="bHelp" hidden data-ta="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17.2v.1"/></svg></button>
-    <button class="icon" id="bSound" data-ta="sound" hidden></button>
+    <button class="icon" id="bSound" data-ta="sound"></button>
     <button class="icon" id="bStats" data-ta="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>
     <button class="icon" id="bSet" data-ta="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h4M13 17h7"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="10.5" cy="17" r="2.3"/></svg></button>
   </header>
@@ -1002,7 +1002,7 @@ en:{brand:'Naam Jap',help:'How to use',sound:'Sound',stats:'Your sadhana',settin
  settingsT:'Mala settings',language:'Language',theme:'Design',th_mandir:'Mandir',th_vrindavan:'Vrindavan',th_kailash:'Kailash',th_ganga:'Ganga Prabhat',view:'View',full:'Full mala · 3D',close:'Close-up',
  beads:'Beads',rudraksha:'Rudraksha',tulsi:'Tulsi',chandan:'Chandan',sphatik:'Sphatik',
  thread:'Thread',red:'Red',saffron:'Saffron',yellow:'Yellow',white:'White',black:'Black',
- sankalpMalas:'Daily sankalp (malas)',ambient:'Background sound',off:'Off',tanpura:'Tanpura',nadi:'River & crickets',om:'Om drone',volume:'Volume',
+ sankalpMalas:'Daily sankalp (malas)',ambient:'Background sound',off:'Off',aTheme:'With the design',aBowl:'Singing bowl',aBansuri:'Krishna\'s bansuri',aRain:'Gentle rain',aSea:'Sea waves',aWind:'Wind and chimes',tanpura:'Tanpura',nadi:'River & crickets',om:'Om drone',volume:'Volume',
  feel:'Feel',beadSound:'Bead sound',beadSoundS:'Click of beads touching',bellL:'Temple bell',bellS:'Rings when a mala completes',
  marks:'Marker chime',marksS:'Soft chime at beads 27, 54 and 81',haptic:'Vibration',hapticS:'Each bead, stronger at the Meru (Android and iPhone)',
  voice:'Voice in eyes-closed mode',voiceS:'Announces each completed mala',wakeL:'Keep screen awake',wakeS:'Where your browser allows it',
@@ -1064,7 +1064,7 @@ hi:{brand:'नाम जप',help:'उपयोग कैसे करें',so
  settingsT:'माला सेटिंग्स',language:'भाषा',theme:'डिज़ाइन',th_mandir:'मंदिर',th_vrindavan:'वृंदावन',th_kailash:'कैलाश',th_ganga:'गंगा प्रभात',view:'दृश्य',full:'पूरी माला · 3D',close:'नज़दीक से',
  beads:'मनके',rudraksha:'रुद्राक्ष',tulsi:'तुलसी',chandan:'चंदन',sphatik:'स्फटिक',
  thread:'धागा',red:'लाल',saffron:'केसरिया',yellow:'पीला',white:'सफ़ेद',black:'काला',
- sankalpMalas:'दैनिक संकल्प (माला)',ambient:'पृष्ठभूमि ध्वनि',off:'बंद',tanpura:'तानपूरा',nadi:'नदी और झींगुर',om:'ॐ नाद',volume:'आवाज़',
+ sankalpMalas:'दैनिक संकल्प (माला)',ambient:'पृष्ठभूमि ध्वनि',off:'बंद',aTheme:'डिज़ाइन के साथ',aBowl:'ध्यान का कटोरा',aBansuri:'कृष्ण की बाँसुरी',aRain:'रिमझिम बारिश',aSea:'समुद्र की लहरें',aWind:'हवा और घंटियाँ',tanpura:'तानपूरा',nadi:'नदी और झींगुर',om:'ॐ नाद',volume:'आवाज़',
  feel:'अनुभव',beadSound:'मनकों की आवाज़',beadSoundS:'मनकों के टकराने की ध्वनि',bellL:'मंदिर का घंटा',bellS:'माला पूर्ण होने पर बजता है',
  marks:'संकेत घंटी',marksS:'27, 54 और 81वें मनके पर हल्की घंटी',haptic:'कंपन',hapticS:'हर मनके पर, मेरु पर तेज़ (Android और iPhone)',
  voice:'आँखें बंद होने पर आवाज़',voiceS:'हर पूर्ण माला की घोषणा',wakeL:'स्क्रीन चालू रखें',wakeS:'जहाँ ब्राउज़र अनुमति दे',
@@ -1373,7 +1373,9 @@ function ksPluck(f,sec){
 function startAmb(){
   stopAmb();if(!AC||S.amb==='off')return;
   ambBus.gain.setTargetAtTime(S.vol*.5,AC.currentTime,.4);
-  if(S.amb==='nadi'){   // flowing water, small laps and bubbles, far-off crickets
+  let k=S.amb==='theme'?({mandir:'bowl',vrindavan:'bansuri',kailash:'wind',ganga:'nadi'}[S.theme]||'bowl'):S.amb;
+  if(k==='bansuri'&&bansFail)k='bansuriSynth';
+  if(k==='nadi'){   // flowing water, small laps and bubbles, far-off crickets
     const sr=AC.sampleRate,len=sr*6,buf=AC.createBuffer(2,len,sr);
     for(let c=0;c<2;c++){const d=buf.getChannelData(c);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5;}
       const a=d[0],z=d[len-1];for(let i=0;i<len;i++)d[i]-=a+(z-a)*i/(len-1);}           // seamless loop
@@ -1390,7 +1392,7 @@ function startAmb(){
       const t0=at+k*.07;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.012,t0+.008);g.gain.linearRampToValueAtTime(0,t0+.035);o.connect(g).connect(ambBus);o.start(t0);o.stop(t0+.05);}};
     const tm=setInterval(()=>{const r=Math.random();if(r<.45)bub();if(r<.12)setTimeout(bub,120);if(Math.random()<.22)cri();},500);
     amb={stop(){clearInterval(tm);L.forEach(x=>{x.g.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(()=>{try{x.s.stop();x.lfo.stop();}catch(e){}x.g.disconnect();},1500);});}};
-  }else if(S.amb==='tanpura'){
+  }else if(k==='tanpura'){
     if(!tanBufs)tanBufs=[103.83,138.59,138.59,69.3].map(f=>ksPluck(f,5));   // Pa, Sa, Sa, low Sa
     const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;lp.connect(ambBus);
     let next=AC.currentTime+.15,i=0;
@@ -1398,6 +1400,80 @@ function startAmb(){
       const g=AC.createGain();g.gain.value=i%4===3?.95:.7;s.connect(g).connect(lp);s.start(next);
       next+=(i%4===3?1.55:1.05)+Math.random()*.04;i++;}};
     tick();const tm=setInterval(tick,300);amb={stop(){clearInterval(tm);lp.disconnect();}};
+  }else if(k==='bowl'){   // singing bowl: a soft strike every few seconds, long shimmering goonj
+    const bus=AC.createGain();bus.gain.value=0;bus.gain.setTargetAtTime(.9,AC.currentTime,.8);bus.connect(ambBus);
+    const strike=()=>{const at=AC.currentTime+.05,f0=[196,220,246.9,293.7][(Math.random()*4)|0],v=.18+Math.random()*.08;
+      [[1,1,16],[2.71,.45,10],[5.15,.2,6],[8.2,.08,3.5]].forEach(([m,a,dcy])=>[1,1.0035].forEach((dt,j)=>{const o=AC.createOscillator(),gg=AC.createGain();o.frequency.value=f0*m*dt;
+        gg.gain.setValueAtTime(.0001,at);gg.gain.exponentialRampToValueAtTime(a*v*(j?.7:1),at+.015);gg.gain.exponentialRampToValueAtTime(.0001,at+dcy);o.connect(gg).connect(bus);o.start(at);o.stop(at+dcy+.1);}));
+      const n=AC.createBufferSource();n.buffer=noise;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f0*3;bp.Q.value=2;const ng=AC.createGain();ng.gain.value=.05;n.connect(bp).connect(ng).connect(bus);n.start(at);};
+    strike();let nx=AC.currentTime+6+Math.random()*4;const tm=setInterval(()=>{if(AC.currentTime>=nx){strike();nx=AC.currentTime+7+Math.random()*5;}},250);
+    amb={stop(){clearInterval(tm);bus.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>bus.disconnect(),2500);}};
+  }else if(k==='bansuri'){   // Krishna ki bansuri: the real recording (bansuri.mp3), looped with a soft cross-fade so it never jerks
+    const out=AC.createGain();out.gain.value=0;out.gain.setTargetAtTime(1.3,AC.currentTime,1);out.connect(ambBus);
+    let stopped=false,tm=null;const srcs=[],XF=2.5;
+    const me={stop(){stopped=true;clearInterval(tm);out.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(()=>{srcs.forEach(x=>{try{x.stop()}catch(e){}});out.disconnect();},1500);}};amb=me;
+    const one=(buf,t0)=>{const x=AC.createBufferSource(),gg=AC.createGain(),end=t0+buf.duration-.06;x.buffer=buf;x.connect(gg).connect(out);
+      gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(1,t0+XF);gg.gain.setValueAtTime(1,end-XF);gg.gain.linearRampToValueAtTime(0,end);x.start(t0);x.stop(end+.05);srcs.push(x);if(srcs.length>3)srcs.shift();return end-XF;};
+    loadBansuri().then(buf=>{if(stopped)return;let nx=one(buf,AC.currentTime+.05);tm=setInterval(()=>{if(AC.currentTime>nx-1.5)nx=one(buf,nx);},400);})
+      .catch(()=>{if(!stopped&&amb===me){bansFail=true;startAmb();}});   // no file or no internet yet: the phone-made bansuri plays instead
+    return;
+  }else if(k==='bansuriSynth'){   // phone-made bansuri (fallback): phrases in raag Pahadi with meend (glide), kan (grace note), late vibrato, breath, over a soft Sa-Pa drone
+    const SA=329.63,fq=n=>SA*Math.pow(2,n/12),now=()=>AC.currentTime;
+    const NT={'P.':-5,'D.':-3,'N.':-1,S:0,R:2,G:4,m:5,P:7,D:9,N:11,"S'":12,"R'":14,"G'":16};
+    const PH=["P.:1 D.:.5 S:2.2 R:.5 G:1.6 R:.6 S:2.4","G:.6 P:.6 D:2 P:.5 G:.5 R:.7 G:2.6","S:.5 R:.5 G:.5 m:1.2 G:.6 R:.6 S:.8 D.:.8 P.:1.2 D.:.6 S:2.8",
+      "P:.8 D:.6 S':2.4 D:.5 P:1 G:.6 P:.6 G:.6 R:.8 S:2.6","D.:.6 S:.6 R:1.4 G:.5 R:.5 S:.6 D.:2.4","G:1.2 R:.4 G:.4 P:2 D:.5 P:.5 G:2.2","S':1.6 D:.5 P:.5 G:.6 P:1.4 G:.5 R:.5 S:3"]
+      .map(p=>p.split(' ').map(x=>{const [n,d]=x.split(':');return[NT[n],+d];}));
+    const o=AC.createOscillator(),o2=AC.createOscillator(),o3=AC.createOscillator(),g2=AC.createGain(),g3=AC.createGain(),env=AC.createGain(),lp=AC.createBiquadFilter(),out=AC.createGain();
+    lp.type='lowpass';lp.frequency.value=3200;env.gain.value=0;g2.gain.value=.1;g3.gain.value=.035;out.gain.value=0;out.gain.setTargetAtTime(1,now(),.8);
+    o.connect(env);o2.connect(g2).connect(env);o3.connect(g3).connect(env);env.connect(lp).connect(out);out.connect(ambBus);
+    const rs=AC.createGain();rs.gain.value=.55;out.connect(rs).connect(revIn);
+    const vib=AC.createOscillator(),vg=AC.createGain();vib.frequency.value=5.4;vg.gain.value=0;vib.connect(vg);[o,o2,o3].forEach((x,i)=>{const m=AC.createGain();m.gain.value=i+1;vg.connect(m).connect(x.frequency);});
+    const bb=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),bd=bb.getChannelData(0);for(let i=0;i<bd.length;i++)bd[i]=Math.random()*2-1;
+    const br=AC.createBufferSource();br.buffer=bb;br.loop=true;const bf=AC.createBiquadFilter();bf.type='bandpass';bf.Q.value=1.4;const bg=AC.createGain();bg.gain.value=0;br.connect(bf).connect(bg).connect(lp);
+    const dr=[[fq(-12),.05],[fq(-5),.03],[fq(0),.02]].map(([f,a])=>{const d=AC.createOscillator(),dg=AC.createGain();d.frequency.value=f;dg.gain.value=0;dg.gain.setTargetAtTime(a,now(),2);d.connect(dg).connect(out);return d;});
+    [o,o2,o3,vib,br,...dr].forEach(n=>n.start());
+    const setF=(f,at,tc)=>{[[o,1],[o2,2],[o3,3]].forEach(([x,m])=>x.frequency.setTargetAtTime(f*m,at,tc));bf.frequency.setTargetAtTime(f*2.2,at,tc);};
+    let busyTo=0,pi=(Math.random()*PH.length)|0;
+    const phrase=()=>{const P=PH[pi%PH.length];pi+=1+((Math.random()*2)|0);let at=now()+.1,prev=null;
+      [env.gain,bg.gain,vg.gain].forEach(p=>p.cancelScheduledValues(at));
+      P.forEach(([n,d],i)=>{const f=fq(n),long=d>=1.2;
+        if(prev!==null&&long&&Math.abs(n-prev)<=4&&Math.random()<.6){setF(f,at,.16);}        // meend: a slow glide into a long note
+        else{if(long){const kf=fq(n+2);[[o,1],[o2,2],[o3,3]].forEach(([x,m])=>x.frequency.setValueAtTime(kf*m,at));setF(f,at+.05,.02);}else setF(f,at,.025);   // kan from the note above
+          env.gain.setTargetAtTime(.1,at,.01);}                                               // a soft tongue between notes
+        env.gain.setTargetAtTime(.22+(long?.04:0),at+.03,.06);bg.gain.setTargetAtTime(.045,at,.02);bg.gain.setTargetAtTime(.016,at+.25,.2);
+        vg.gain.setTargetAtTime(0,at,.05);if(long)vg.gain.setTargetAtTime(f*.007,at+Math.min(.8,d*.4),.35);
+        prev=n;at+=d;});
+      env.gain.setTargetAtTime(.0001,at,.45);bg.gain.setTargetAtTime(0,at,.3);vg.gain.setTargetAtTime(0,at,.3);busyTo=at+2.2+Math.random()*2.5;};
+    phrase();const tm=setInterval(()=>{if(now()>=busyTo)phrase();},150);
+    amb={stop(){clearInterval(tm);out.gain.setTargetAtTime(0,now(),.3);setTimeout(()=>{[o,o2,o3,vib,br,...dr].forEach(n=>{try{n.stop()}catch(e){}});out.disconnect();},1600);}};
+  }else if(k==='rain'||k==='sea'||k==='wind'){   // rimjhim baarish · samudra ki lehrein · hawa aur ghantiyan
+    const sr=AC.sampleRate,len=sr*5,buf=AC.createBuffer(2,len,sr);
+    for(let c=0;c<2;c++){const dd=buf.getChannelData(c);let b0=0,b1=0,b2=0;for(let i=0;i<len;i++){const wv=Math.random()*2-1;b0=.99765*b0+wv*.099;b1=.963*b1+wv*.2965;b2=.57*b2+wv*1.0526;dd[i]=(b0+b1+b2+wv*.1848)*.16;}
+      const a=dd[0],z=dd[len-1];for(let i=0;i<len;i++)dd[i]-=a+(z-a)*i/(len-1);}
+    const layer=(type,freq,q,gain)=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const gg=AC.createGain();gg.gain.value=0;gg.gain.setTargetAtTime(gain,AC.currentTime,1.5);
+      s.connect(f).connect(gg).connect(ambBus);s.start(AC.currentTime,Math.random()*4);return{s,f,g:gg};};
+    const L=[],tms=[];
+    if(k==='rain'){L.push(layer('highpass',500,.5,.35),layer('lowpass',900,.6,.25));
+      tms.push(setInterval(()=>{for(let i=0;i<3;i++)if(Math.random()<.55){const at=AC.currentTime+Math.random()*.08,n=AC.createBufferSource();n.buffer=noise;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2200+Math.random()*4500;bp.Q.value=6;
+        const gg=AC.createGain();gg.gain.setValueAtTime(.02+Math.random()*.05,at);gg.gain.exponentialRampToValueAtTime(.0005,at+.03);n.connect(bp).connect(gg).connect(ambBus);n.start(at);n.stop(at+.05);}
+        if(Math.random()<.02){const at=AC.currentTime,o=AC.createOscillator(),gg=AC.createGain(),f0=900+Math.random()*900;o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f0*.55,at+.12);
+          gg.gain.setValueAtTime(0,at);gg.gain.linearRampToValueAtTime(.04,at+.005);gg.gain.exponentialRampToValueAtTime(.0005,at+.15);o.connect(gg).connect(ambBus);o.start(at);o.stop(at+.2);}},80));
+      let th=AC.currentTime+18+Math.random()*20;tms.push(setInterval(()=>{if(AC.currentTime<th)return;th=AC.currentTime+28+Math.random()*30;const r=layer('lowpass',110,.7,0),at=AC.currentTime;
+        r.g.gain.cancelScheduledValues(at);r.g.gain.setValueAtTime(0,at);r.g.gain.linearRampToValueAtTime(.9,at+.6);r.g.gain.linearRampToValueAtTime(.5,at+1.4);r.g.gain.exponentialRampToValueAtTime(.001,at+6);setTimeout(()=>{try{r.s.stop()}catch(e){}},6500);},500));}
+    else if(k==='sea'){const a=layer('lowpass',500,.7,.05),b=layer('highpass',1800,.4,.02);L.push(a,b);
+      let nx=AC.currentTime+.2;tms.push(setInterval(()=>{if(AC.currentTime<nx)return;const at=AC.currentTime,up=2.6+Math.random()*1.2,dn=4+Math.random()*2.5,pk=.7+Math.random()*.35;
+        a.g.gain.cancelScheduledValues(at);a.g.gain.setValueAtTime(a.g.gain.value,at);a.g.gain.linearRampToValueAtTime(pk,at+up);a.g.gain.linearRampToValueAtTime(.06,at+up+dn);
+        a.f.frequency.cancelScheduledValues(at);a.f.frequency.setValueAtTime(a.f.frequency.value,at);a.f.frequency.linearRampToValueAtTime(1600,at+up);a.f.frequency.linearRampToValueAtTime(420,at+up+dn);
+        b.g.gain.cancelScheduledValues(at);b.g.gain.setValueAtTime(b.g.gain.value,at);b.g.gain.linearRampToValueAtTime(.02,at+up*.8);b.g.gain.linearRampToValueAtTime(pk*.3,at+up+.4);b.g.gain.linearRampToValueAtTime(.02,at+up+dn);
+        nx=at+up+dn-.6;},200));}
+    else{const a=layer('bandpass',520,1.4,.55),b=layer('bandpass',1100,2.5,.12);L.push(a,b);
+      const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.06;lg.gain.value=260;lfo.connect(lg).connect(a.f.frequency);lfo.start();
+      const lfo2=AC.createOscillator(),lg2=AC.createGain();lfo2.frequency.value=.09;lg2.gain.value=.3;lfo2.connect(lg2).connect(a.g.gain);lfo2.start();L.push({s:lfo,g:lg},{s:lfo2,g:lg2});
+      const CH=[1568,1760,2093,2349,2637,3136];let nx=AC.currentTime+2;
+      tms.push(setInterval(()=>{if(AC.currentTime<nx)return;const n=1+((Math.random()*3)|0);for(let i=0;i<n;i++){const at=AC.currentTime+i*(.08+Math.random()*.15),f=CH[(Math.random()*CH.length)|0];
+        [[1,1,2.6],[2.76,.25,1.1],[5.4,.08,.5]].forEach(([m,av,dcy])=>{const o=AC.createOscillator(),gg=AC.createGain();o.frequency.value=f*m;gg.gain.setValueAtTime(.0001,at);gg.gain.exponentialRampToValueAtTime(av*.045,at+.004);gg.gain.exponentialRampToValueAtTime(.0001,at+dcy);o.connect(gg).connect(ambBus);o.start(at);o.stop(at+dcy+.1);});}
+        nx=AC.currentTime+2+Math.random()*5;},200));}
+    amb={stop(){tms.forEach(clearInterval);L.forEach(x=>{if(x.g&&x.g.gain)x.g.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(()=>{try{x.s.stop()}catch(e){}try{x.g.disconnect()}catch(e){}},1500);});}};
   }else{
     const g=AC.createGain();g.gain.value=0;g.gain.setTargetAtTime(.55,AC.currentTime,1.2);
     const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=950;lp.connect(g).connect(ambBus);
@@ -1407,6 +1483,8 @@ function startAmb(){
     amb={stop(){g.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(()=>{oscs.forEach(o=>o.stop());lfo.stop();g.disconnect();},1500);}};
   }
 }
+let bansBuf=null,bansFail=false;
+function loadBansuri(){if(!bansBuf)bansBuf=fetch('bansuri.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>AC.decodeAudioData(b)).catch(e=>{bansBuf=null;throw e;});return bansBuf;}
 function stopAmb(){if(amb){amb.stop();amb=null;}}
 // iPhone has no vibrate(); since iOS 17.4/18 a hidden switch toggled from a touch gives a real Taptic tick
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1903,6 +1981,7 @@ function applyTheme(){
   document.querySelector('meta[name=theme-color]').content=T0.meta;
   $('#decor').innerHTML=T0.art;
   try{if(SC.set())$('#decor').innerHTML='';}catch(e){}
+  if(S.amb==='theme'&&AC)startAmb();
 }
 function applyLang(){
   document.documentElement.lang=S.lang==='hi'?'hi':'en';
@@ -1983,7 +2062,7 @@ function renderSettings(){
     const l=document.createElement('span');l.textContent=t(k);b.append(i,l);
     b.onclick=()=>{S.thread=k;save();draw();renderSettings();};TH.append(b);});
   seg($('#sTarget'),[1,3,5,11,16,21,108].map(n=>[n,n]),S.target,v=>{S.target=+v;save();updateUI();renderSettings();});
-  seg($('#sAmb'),[['off',t('off')],['tanpura',t('tanpura')],['om',t('om')],['nadi',t('nadi')]],S.amb,v=>{S.amb=v;save();ensureAudio();if(v==='off')stopAmb();else startAmb();renderSettings();});
+  seg($('#sAmb'),[['off',t('off')],['theme',t('aTheme')],['bowl',t('aBowl')],['bansuri',t('aBansuri')],['rain',t('aRain')],['sea',t('aSea')],['wind',t('aWind')],['nadi',t('nadi')],['tanpura',t('tanpura')],['om',t('om')]],S.amb,v=>{S.amb=v;save();ensureAudio();if(v==='off')stopAmb();else startAmb();renderSettings();});
   $('#sVol').value=S.vol;
   document.querySelectorAll('[data-k]').forEach(i=>{i.checked=!!S[i.dataset.k];});
   renderVoiceUI();$('#remTime').value=S.remind||'04:30';renderSettings2();
@@ -3766,10 +3845,10 @@ window.addEventListener('online',onNet);window.addEventListener('offline',onNet)
 /* ================= v50: agarbatti ka dhuaan ================= */
 Object.assign(T.en,{mLadL:'Lakh',mLadLs:'{n}',mLadT:'Every 10 lakh',mLadTs:'{n}',mLadC:'Crore',mLadCs:'{n}',mNextS:'Next: {m}',moti:'Pearl',kamal:'Kamal gatta',vaijayanti:'Vaijayanti',sona:'Gold',fxKnotL:'Knots between beads',fxKnotS:'A small thread knot between every two beads, like a real mala',fxTwistL:'Twisted thread',fxTwistS:'The thread looks twisted from two colours, like real silk',fxBelL:'Golden vine under the naam',fxBelS:'A thin golden design under the mantra',mfT:'Lettering of the naam',fxTasL:'Golden Meru tassel',fxTasS:'A gold cap and a pearl on the tassel, with gold threads',gAdd:'+ New group',gAllNote:'Your group jap is added to all your groups. Each group has its own chat, members and prayers.',sgLook:'Look',sgLookS:'Language, design, night, size, lettering, photo',sgMala:'Mala',sgMalaS:'Beads, thread, knots, tassel, view',sgMalaH:'On the mala',sgScrH:'On the screen',sgDoneH:'When a mala completes',bkCodeT:'Backup code (old way)',nAutoS:'Auto: night mode from 9 pm to 5 am',sgFx:'Beauty',sgFxS:'Ram in the background, smoke, vine, aarti, festivals',sgJap:'Jap and sankalp',sgJapS:'Daily sankalp, Ekadashi, sanyam mode',sgSnd:'Sound and feel',sgSndS:'Background sound, bell, vibration, your voice',sgRem:'Reminders',sgRemS:'Calendar reminder, vachan, notifications',sgBk:'Backup and reset',sgBkS:'Keep your count safe, start again',gsSessS:'Chant together every day at one time',gsSymS:'How you appear while you chant',gsMore:'Name, goal, leave',gsMoreS:'Change your name or the group goal, or leave the group',regOpenI:'📒 Jap register',yearTI:'📈 Year report',stCal:'Calendar',stCalS:'Jap on every day of the month, with vrat days',stPace:'Time and pace',stPaceS:'How long you chant, how long a mala takes',stMore:'More numbers',stMoreS:'Lifetime malas, best day, today by jap',timeDay:'A day (avg)',w6b:'Chant together',w6:'Tap <em>👥</em> to make a group with family or friends; your group jap counts in every group you are in. <em>📊</em> shows your sadhana and the jap meter.',fxSceneL:'Living scene',fxSceneS:'The design comes alive: flickering diyas, fireflies, snowfall, floating diyas on the Ganga',fxT:'Beauty',fxWaveL:'Wave of light',fxWaveS:'A golden light runs along the mala when it completes',fxPolL:'Shining beads',fxPolS:'Beads counted in this mala look polished',
   fxSmkL:'Incense smoke',fxSmkS:'A thin line of smoke rises in the corner',fxRipL:'Ripple under the thumb',fxRipS:'A small golden ring with every bead',fxAkL:'Mantra lights letter by letter',fxAkS:'Light moves across the naam with every bead',
-  wn1:'🎨 All four designs come alive: flickering diyas and swaying bells in Mandir, fireflies in Vrindavan, snowfall on Kailash, floating diyas on the Ganga',wn2:'🔢 The scene fades softly behind the naam and the numbers, so they always read clearly',wn3:'📱 If the phone feels slow or the screen flickers, switch off Settings › Look › "Living scene"'});
+  wn1:'🪈 Krishna\'s bansuri: a real flute recording plays softly behind your jap',wn2:'🎶 New background sounds: singing bowl, gentle rain, sea waves, wind and chimes, or "With the design" (sound changes with your design)',wn3:'Find them in Settings › Sound and feel › Background sound. The 🔊 button is back on the main screen'});
 Object.assign(T.hi,{mLadL:'लाख',mLadLs:'{n}',mLadT:'हर 10 लाख',mLadTs:'{n}',mLadC:'करोड़',mLadCs:'{n}',mNextS:'अगली सीढ़ी: {m}',moti:'मोती',kamal:'कमल गट्टा',vaijayanti:'वैजयंती',sona:'सोना',fxKnotL:'मनकों के बीच गाँठ',fxKnotS:'असली माला की तरह हर दो मनकों के बीच धागे की छोटी गाँठ',fxTwistL:'बटा हुआ धागा',fxTwistS:'असली रेशम की तरह धागा दो रंगों से बटा हुआ दिखे',fxBelL:'नाम के नीचे सुनहरी बेल',fxBelS:'मंत्र के नीचे पतली सुनहरी नक्काशी',mfT:'नाम की लिखाई',fxTasL:'मेरु का सुनहरा झब्बा',fxTasS:'झब्बे पर सुनहरी टोपी और मोती, बीच में सुनहरे धागे',gAdd:'+ नया समूह',gAllNote:'आपका समूह जप आपके सभी समूहों में जुड़ता है। हर समूह की चैट, सदस्य और प्रार्थना अलग रहती है।',sgLook:'रूप',sgLookS:'भाषा, डिज़ाइन, रात, आकार, लिखाई, फ़ोटो',sgMala:'माला',sgMalaS:'मनके, धागा, गाँठ, झब्बा, दृश्य',sgMalaH:'माला पर',sgScrH:'स्क्रीन पर',sgDoneH:'माला पूरी होने पर',bkCodeT:'बैकअप कोड (पुराना तरीका)',nAutoS:'अपने-आप: रात 9 से सुबह 5 तक रात का मोड',sgFx:'सुंदरता',sgFxS:'पीछे राम, धुआँ, बेल, आरती, त्योहार',sgJap:'जप और संकल्प',sgJapS:'रोज़ का संकल्प, एकादशी, संयम मोड',sgSnd:'ध्वनि और अनुभव',sgSndS:'पृष्ठभूमि ध्वनि, घंटा, कंपन, अपनी आवाज़',sgRem:'याद दिलाना',sgRemS:'कैलेंडर रिमाइंडर, वचन, नोटिफ़िकेशन',sgBk:'बैकअप और रीसेट',sgBkS:'गिनती सुरक्षित रखें, फिर से शुरू करें',gsSessS:'रोज़ एक समय सब साथ जप करें',gsSymS:'जप करते समय आप कैसे दिखते हैं',gsMore:'नाम, लक्ष्य, समूह छोड़ें',gsMoreS:'अपना नाम या समूह का लक्ष्य बदलें, या समूह छोड़ें',regOpenI:'📒 जप रजिस्टर',yearTI:'📈 साल की रिपोर्ट',stCal:'कैलेंडर',stCalS:'महीने के हर दिन का जप, व्रत के दिनों के साथ',stPace:'समय और गति',stPaceS:'कितनी देर जप किया, एक माला में कितना समय',stMore:'और आँकड़े',stMoreS:'कुल माला, सबसे अच्छा दिन, आज जप के हिसाब से',timeDay:'रोज़ औसत',w6b:'साथ मिलकर जप',w6:'<em>👥</em> दबाकर परिवार या दोस्तों के साथ समूह बनाएँ; आपका समूह जप आपके सभी समूहों में जुड़ता है। <em>📊</em> में आपकी साधना और जप मीटर है।',fxSceneL:'जीवंत दृश्य',fxSceneS:'डिज़ाइन में जान: जलते दीये, जुगनू, बर्फ़, गंगा में तैरते दीये',fxT:'सुंदरता',fxWaveL:'रोशनी की लहर',fxWaveS:'माला पूरी होने पर पूरी माला पर सुनहरी रोशनी घूमे',fxPolL:'चमकते मनके',fxPolS:'इस माला में गिने गए मनके चमकदार दिखें',
   fxSmkL:'अगरबत्ती का धुआँ',fxSmkS:'कोने में धुएँ की पतली लकीर धीरे-धीरे उठे',fxRipL:'अँगूठे के नीचे लहर',fxRipS:'हर मनके पर एक छोटा सुनहरा घेरा',fxAkL:'मंत्र अक्षर-अक्षर चमके',fxAkS:'हर मनके पर नाम पर रोशनी अक्षर-दर-अक्षर चले',
-  wn1:'🎨 चारों डिज़ाइन अब जीवंत: मंदिर में जलते दीये और झूलती घंटियाँ, वृंदावन में जुगनू, कैलाश पर बर्फ़, गंगा पर तैरते दीये',wn2:'🔢 नाम और नंबरों के पीछे दृश्य अपने-आप हल्का रहता है, ताकि सब साफ़ पढ़ा जाए',wn3:'📱 फ़ोन धीमा लगे या स्क्रीन झिलमिलाए तो Settings › रूप › "जीवंत दृश्य" बंद कर दें'});
+  wn1:'🪈 कृष्ण की बाँसुरी: असली बाँसुरी की रिकॉर्डिंग, जप के पीछे धीमे-धीमे',wn2:'🎶 नई आवाज़ें: ध्यान का कटोरा, रिमझिम बारिश, समुद्र की लहरें, हवा और घंटियाँ, या "डिज़ाइन के साथ" (डिज़ाइन के हिसाब से आवाज़)',wn3:'Settings › ध्वनि और अनुभव › पृष्ठभूमि ध्वनि में मिलेंगी। मुख्य स्क्रीन पर 🔊 बटन वापस आ गया है'});
 (()=>{const c=$('#fxSmoke');if(!c)return;const x=c.getContext('2d');let pts=[],last=0,cw=0,ch=0;
   function fr(now){requestAnimationFrame(fr);if(now-last<33)return;const dt=Math.min(.1,(now-last)/1000);last=now;
     const off=S.fxSmk===false||document.body.classList.contains('focus')||document.body.classList.contains('sheeton');
@@ -3961,7 +4040,7 @@ if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else win
 setInterval(updateUI,60000);   // roll over to a new day at midnight
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='52';
+const WN='53';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=!!S.push||!('PushManager' in window);$('#wnBox').hidden=false;};
