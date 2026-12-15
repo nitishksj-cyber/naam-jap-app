@@ -16,7 +16,7 @@
 <script src="firebase-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&family=Tiro+Gurmukhi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&family=Tiro+Gurmukhi&family=Kalam&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#f7e9d3; --muted:#b59d84; --gold:#f2b84b; --accent:#ff8a1f; --mantra:#ffd994;
@@ -649,6 +649,8 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
 .regTbl tr.vr td{background:rgba(242,140,40,.08)}
 .regTbl tr.z td{opacity:.55}
 #shReg .calhead button:disabled{opacity:.3}
+
+.bel{display:block;width:150px;height:14px;margin:2px auto 0}.bel[hidden]{display:none}body.focus .bel{display:none}
 #fxSmoke{position:absolute;left:2px;bottom:0;width:70px;height:240px;pointer-events:none;z-index:0}
 body.focus #fxSmoke{display:none}
 .mantra .ak{--akG:#fff3d6}body.t-ganga .mantra .ak{--akG:#d4570a}
@@ -675,6 +677,7 @@ body.focus #fxSmoke{display:none}
 
   <button class="banner" id="mBtn" data-ta="chooseNaam">
     <div class="mantra" id="mantra">राधे राधे</div><br>
+    <svg class="bel" id="bel" viewBox="0 0 150 14" aria-hidden="true"><g fill="none" stroke="var(--gold)" stroke-width="1" stroke-linecap="round" opacity=".75"><path d="M8 7H52M98 7H142"/><path d="M52 7q5-5 10 0t10 0M78 7q5 5 10 0t10 0"/></g><g fill="var(--gold)" opacity=".85"><path d="M75 1.5l3 5.5-3 5.5-3-5.5z"/><circle cx="66" cy="7" r="1.2"/><circle cx="84" cy="7" r="1.2"/><circle cx="5" cy="7" r="1.3"/><circle cx="145" cy="7" r="1.3"/></g></svg>
     <span class="translit"><span id="translit">Radhe Radhe</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
   </button>
   <div class="statline" id="statline"></div>
@@ -736,10 +739,15 @@ body.focus #fxSmoke{display:none}
   <label class="row"><span><span data-t="ramL"></span><small data-t="ramS"></small></span><input type="checkbox" data-k="ram"><i class="sw"></i></label>
   <label class="row"><span><span data-t="aNmL"></span><small data-t="aNmS"></small></span><input type="checkbox" data-k="aartiNm"><i class="sw"></i></label>
   <h3 data-t="fxT"></h3>
+  <p class="note" data-t="mfT" style="margin:0 0 6px"></p><div class="seg" id="sMf"></div>
   <label class="row"><span><span data-t="fxWaveL"></span><small data-t="fxWaveS"></small></span><input type="checkbox" data-k="fxWave"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxPolL"></span><small data-t="fxPolS"></small></span><input type="checkbox" data-k="fxPol"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxSmkL"></span><small data-t="fxSmkS"></small></span><input type="checkbox" data-k="fxSmk"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxRipL"></span><small data-t="fxRipS"></small></span><input type="checkbox" data-k="fxRip"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxKnotL"></span><small data-t="fxKnotS"></small></span><input type="checkbox" data-k="fxKnot"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxTwistL"></span><small data-t="fxTwistS"></small></span><input type="checkbox" data-k="fxTwist"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxBelL"></span><small data-t="fxBelS"></small></span><input type="checkbox" data-k="fxBel"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxTasL"></span><small data-t="fxTasS"></small></span><input type="checkbox" data-k="fxTassel"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxAkL"></span><small data-t="fxAkS"></small></span><input type="checkbox" data-k="fxAk"><i class="sw"></i></label>
   <label class="row"><span><span data-t="aartiL"></span><small data-t="aartiS"></small></span><input type="checkbox" data-k="aarti"><i class="sw"></i></label>
   <label class="row"><span><span data-t="festL"></span><small data-t="festS"></small></span><input type="checkbox" data-k="fest"><i class="sw"></i></label>
@@ -1143,7 +1151,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={mfont:'',fxTassel:true,fxTwist:true,fxBel:true,fxKnot:true,fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1267,6 +1275,10 @@ const MAT={
   tulsi:{m:[[1330,1,.036],[3020,.5,.022],[5100,.25,.012]],n:[3300,4,.4],g:.45,rv:.05},
   chandan:{m:[[1020,1,.055],[2400,.5,.034],[4150,.25,.018]],n:[2600,4,.4],g:.5,rv:.06},
   sphatik:{m:[[2480,1,.3],[4030,.6,.22],[6870,.35,.13]],n:[6200,6,.25],g:.28,rv:.25},
+  moti:{m:[[1850,1,.12],[3900,.5,.07],[6100,.25,.04]],n:[5200,5,.3],g:.32,rv:.15},
+  kamal:{m:[[520,1,.045],[1210,.5,.03],[2300,.25,.015]],n:[1500,3,.6],g:.6,rv:.04},
+  vaijayanti:{m:[[1600,1,.09],[3500,.5,.05],[5600,.25,.03]],n:[4000,5,.35],g:.38,rv:.1},
+  sona:{m:[[2950,1,.45],[4700,.6,.3],[7600,.35,.18]],n:[7000,6,.2],g:.22,rv:.3},
 };
 function knock(at,gain,j){
   const M=MAT[S.bead]||MAT.rudraksha,bus=AC.createGain();bus.gain.value=gain*M.g;out(bus,M.rv);
@@ -1384,6 +1396,7 @@ const PAL={
   tulsi:['#f2e0b0','#ae8c52','#4b3617'],
   chandan:['#f8ca88','#c27c3a','#522a0e'],
   sphatik:['rgba(255,255,255,.96)','rgba(214,231,250,.5)','rgba(140,170,210,.62)'],
+  moti:['#ffffff','#efe7dc','#a89a88'],kamal:['#7a6654','#2e241c','#0d0907'],vaijayanti:['#e6e9ef','#8e98a8','#3b4250'],sona:['#fff4c2','#e0ad3a','#6e4a0c'],
 };
 const THREADS={red:['#b3261e','#e8503e'],saffron:['#e06a12','#ffa040'],yellow:['#d4a20f','#ffd84a'],white:['#e8e1d0','#ffffff'],black:['#2a2320','#5c4e46']};
 const thr=()=>THREADS[S.thread]||THREADS.red;
@@ -1416,10 +1429,14 @@ function makeSprite(style,r,variant,guru,scale){
     const n=style==='tulsi'?7:11;
     for(let i=1;i<n;i++){const yy=-r+2*r*i/n+(R()-.5)*r*.08,w=Math.sqrt(Math.max(0,1-(yy/r)**2))*r;
       x.beginPath();x.ellipse(0,yy,w,r*.09+R()*r*.05,0,0,Math.PI);x.stroke();}
-  }else{
+  }else if(style==='sphatik'){
     const cg=x.createRadialGradient(r*.3,r*.38,0,r*.3,r*.38,r*.6);cg.addColorStop(0,'rgba(255,255,255,.75)');cg.addColorStop(1,'rgba(255,255,255,0)');
     x.fillStyle=cg;x.fillRect(-r,-r,2*r,2*r);
     x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=r*.06;x.beginPath();x.arc(0,0,r*.72,Math.PI*.15,Math.PI*.7);x.stroke();
+  }else if(style==='moti'){const ir=x.createRadialGradient(r*.25,r*.3,0,r*.25,r*.3,r*.9);ir.addColorStop(0,'rgba(255,205,225,.28)');ir.addColorStop(.6,'rgba(200,225,255,.14)');ir.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=ir;x.fillRect(-r,-r,2*r,2*r);
+  }else if(style==='kamal'){for(let i=0;i<40;i++){const a=R()*6.283,d=Math.sqrt(R())*r;x.fillStyle='rgba(255,230,200,.05)';x.beginPath();x.arc(Math.cos(a)*d,Math.sin(a)*d,r*.05,0,7);x.fill();}
+    x.fillStyle='rgba(170,140,100,.55)';x.beginPath();x.ellipse(0,-r*.72,r*.3,r*.15,0,0,7);x.fill();
+  }else if(style==='sona'){x.strokeStyle='rgba(110,70,10,.35)';x.lineWidth=r*.04;[-.45,0,.45].forEach(yy=>{const w=Math.sqrt(1-yy*yy)*r;x.beginPath();x.ellipse(0,yy*r,w,r*.1,0,0,Math.PI);x.stroke();});
   }
   if(style!=='sphatik'){
     const rim=x.createRadialGradient(0,0,r*.6,0,0,r);rim.addColorStop(0,'rgba(0,0,0,0)');rim.addColorStop(1,'rgba(0,0,0,.42)');
@@ -1469,6 +1486,7 @@ function draw(){if(S.view==='full')drawFull();else drawClose();}
 /* ---------- full mala in 3D (perspective, depth-sorted) ---------- */
 const FV={r:1,sp:2.08,G:3.3,gr:1.42};FV.L=FV.G+109*FV.sp+2*(FV.gr-FV.r);
 let LP=null,CAM=null;
+function fvSet(){FV.sp=S.fxKnot!==false?2.42:2.08;FV.L=FV.G+109*FV.sp+2*(FV.gr-FV.r);LP=null;CAM=null;}fvSet();
 function buildLoop(){
   const M=1800,a=1,b=1.32,raw=[];
   for(let i=0;i<M;i++){const th=-i/M*Math.PI*2;raw.push([a*Math.cos(th)*(1-.08*Math.sin(th)),b*Math.sin(th)]);}
@@ -1555,10 +1573,11 @@ function drawFull(){
   if(frac>0){ctx.strokeStyle='rgba(242,184,75,.85)';ctx.beginPath();ctx.arc(CAM.cx,CAM.cy,CAM.ar,-Math.PI/2,-Math.PI/2+dir*frac*Math.PI*2,dir<0);ctx.stroke();
     const ea=-Math.PI/2+dir*frac*Math.PI*2;ctx.fillStyle='#ffd994';ctx.beginPath();ctx.arc(CAM.cx+CAM.ar*Math.cos(ea),CAM.cy+CAM.ar*Math.sin(ea),3.2,0,7);ctx.fill();}
   }else guruRing();
-  const items=[],tc=hexRgb(thr()[0]),NS=220;
+  const items=[],tc=hexRgb(thr()[0]),tw2=hexRgb(thr()[1]),NS=220;
   for(let i=0;i<NS;i++){const a=LP.pts[Math.floor(i*LP.M/NS)],b=LP.pts[Math.floor((i+1)*LP.M/NS)%LP.M];
     items.push({z:(a[2]+b[2])/2-r*1.2,t:0,a,b});}
   for(let k=0;k<BEADS;k++){const q=at(f(s-k));items.push({z:q[2],t:1,q,spr:sprites.v[k%6],R:r*SIZE[k],k});}
+  if(S.fxKnot!==false)for(let k=0;k<BEADS-1;k++){const q=at((f(s-k)+f(s-k-1))/2);items.push({z:q[2]+.01,t:3,q});}
   const gq=at(G/2+sp/2+s*sp+(gr-r));items.push({z:gq[2],t:2,q:gq,spr:sprites.g,R:gr});
   items.sort((A,B)=>A.z-B.z);
   const th=CAM.thumb,ga=.18+.45*glow,gl=ctx.createRadialGradient(th.x,th.y,0,th.x,th.y,th.k*5.5);
@@ -1567,7 +1586,14 @@ function drawFull(){
   for(const it of items){
     if(it.t===0){const A=prj(...it.a),B=prj(...it.b);
       ctx.strokeStyle=`rgb(${mix(tc,fogOf(it.z))})`;ctx.lineWidth=Math.max(.6,(A[2]+B[2])*.12);
-      ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();continue;}
+      ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();
+      if(S.fxTwist!==false){const lw=ctx.lineWidth,dx=B[0]-A[0],dy=B[1]-A[1],dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl,n=Math.max(1,Math.round(dl/(lw*1.6)));
+        ctx.strokeStyle=`rgba(${mix(tw2,fogOf(it.z))},.85)`;ctx.lineWidth=Math.max(.4,lw*.42);ctx.beginPath();
+        for(let j=0;j<n;j++){const m=(j+.5)/n,cx0=A[0]+dx*m,cy0=A[1]+dy*m,h=lw*.5;ctx.moveTo(cx0-(ux+uy)*h,cy0-(uy-ux)*h);ctx.lineTo(cx0+(ux+uy)*h,cy0+(uy-ux)*h);}ctx.stroke();}
+      continue;}
+    if(it.t===3){const q=it.q,P=prj(q[0],q[1],q[2]),P2=prj(q[0]+q[3],q[1]+q[4],q[2]+q[5]),a=Math.atan2(P2[1]-P[1],P2[0]-P[0]),kr=P[2]*r*.3,fg=fogOf(q[2]);
+      ctx.fillStyle=`rgb(${mix(tc.map(v=>v*.72),fg)})`;ctx.beginPath();ctx.ellipse(P[0],P[1],kr*1.15,kr*.85,a,0,7);ctx.fill();
+      ctx.fillStyle=`rgba(255,235,210,${(.35*(1-fg)).toFixed(2)})`;ctx.beginPath();ctx.ellipse(P[0]-kr*.3,P[1]-kr*.3,kr*.35,kr*.22,a,0,7);ctx.fill();continue;}
     const q=it.q,P=prj(q[0],q[1],q[2]),P2=prj(q[0]+q[3],q[1]+q[4],q[2]+q[5]);
     const ang=Math.atan2(P2[1]-P[1],P2[0]-P[0])-Math.PI/2,rad=P[2]*it.R,spr=it.spr,sc=rad/spr.R,fg=fogOf(q[2]);
     if(it.t===2){CAM.gx=P[0];drawTassel(P[0],P[1],rad,fg,tas.a);}
@@ -1588,19 +1614,25 @@ function drawFull(){
 function drawTassel(x,y,rad,fg,swing){   // soft silk tassel that swings as the Meru moves
   const [c0,c1]=thr(),a=hexRgb(c0),b=hexRgb(c1);
   ctx.save();ctx.translate(x,y+rad*.95);ctx.rotate(swing||0);
-  ctx.fillStyle=`rgb(${mix(a,fg)})`;ctx.beginPath();ctx.ellipse(0,rad*.12,rad*.26,rad*.32,0,0,7);ctx.fill();
-  ctx.fillStyle=`rgb(${mix(b,fg)})`;ctx.fillRect(-rad*.3,rad*.36,rad*.6,rad*.12);
+  const gt=S.fxTassel!==false,gd=[232,180,74],y0=gt?rad*.78:rad*.45;
+  if(gt){ctx.fillStyle=`rgb(${mix(gd,fg)})`;ctx.beginPath();ctx.ellipse(0,rad*.1,rad*.2,rad*.24,0,0,7);ctx.fill();
+    ctx.fillStyle=`rgb(${mix([250,244,232],fg)})`;ctx.beginPath();ctx.arc(0,rad*.43,rad*.13,0,7);ctx.fill();
+    ctx.fillStyle=`rgba(255,255,255,${(.7*(1-fg)).toFixed(2)})`;ctx.beginPath();ctx.arc(-rad*.04,rad*.39,rad*.04,0,7);ctx.fill();
+    ctx.fillStyle=`rgb(${mix(gd,fg)})`;ctx.beginPath();ctx.moveTo(-rad*.12,rad*.56);ctx.lineTo(rad*.12,rad*.56);ctx.lineTo(rad*.32,rad*.8);ctx.lineTo(-rad*.32,rad*.8);ctx.closePath();ctx.fill();
+    ctx.fillStyle=`rgba(255,235,170,${(.6*(1-fg)).toFixed(2)})`;ctx.fillRect(-rad*.28,rad*.74,rad*.56,rad*.04);}
+  else{ctx.fillStyle=`rgb(${mix(a,fg)})`;ctx.beginPath();ctx.ellipse(0,rad*.12,rad*.26,rad*.32,0,0,7);ctx.fill();
+    ctx.fillStyle=`rgb(${mix(b,fg)})`;ctx.fillRect(-rad*.3,rad*.36,rad*.6,rad*.12);}
   const n=38,len0=rad*3;
   for(let i=0;i<n;i++){const u=i/(n-1)-.5,len=len0*(.88+((i*37)%9)/30),bend=(swing||0)*-.6;
-    ctx.strokeStyle=`rgba(${mix(i%4?a:b,fg)},${.55+((i*13)%5)/12})`;ctx.lineWidth=Math.max(.5,rad*.045);
-    ctx.beginPath();ctx.moveTo(u*rad*.5,rad*.45);
-    ctx.quadraticCurveTo(u*rad*.9+bend*len*.3,rad*.45+len*.55,u*rad*1.45+bend*len*.5,rad*.45+len);ctx.stroke();}
+    ctx.strokeStyle=`rgba(${mix(gt&&i%6===0?gd:i%4?a:b,fg)},${.55+((i*13)%5)/12})`;ctx.lineWidth=Math.max(.5,rad*.045);
+    ctx.beginPath();ctx.moveTo(u*rad*.55,y0);
+    ctx.quadraticCurveTo(u*rad*.9+bend*len*.3,y0+len*.55,u*rad*1.45+bend*len*.5,y0+len);ctx.stroke();}
   ctx.restore();
 }
 
 /* ---------- close-up strand ---------- */
 function drawClose(){
-  const r=spriteR,sp=2*r+2.5,G=2*r*1.55,gr=r*1.42;
+  const r=spriteR,sp=2*r+(S.fxKnot!==false?r*.75:2.5),G=2*r*1.55,gr=r*1.42;
   const gx=W*.4,cy=H*.5,RA=Math.max(H*1.15,520),ox=gx-RA;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   const ease=d=>.45*d+.55*d*d*(3-2*d);
@@ -1617,6 +1649,9 @@ function drawClose(){
   const pTop=f(s-BEADS)-(gr-r),pBot=f(s+1)+(gr-r);
   ctx.strokeStyle=thr()[0];ctx.lineWidth=2.4;ctx.beginPath();
   ctx.arc(ox,cy,RA,Math.max(pTop,-half*1.3)/RA,Math.min(pBot,half*1.3)/RA);ctx.stroke();
+  if(S.fxTwist!==false){ctx.strokeStyle=thr()[1];ctx.lineWidth=1.1;ctx.globalAlpha=.85;ctx.beginPath();
+    for(let p=Math.max(pTop,-half*1.3);p<Math.min(pBot,half*1.3);p+=3.6){const th=p/RA,x0=ox+RA*Math.cos(th),y0=cy+RA*Math.sin(th),ux=-Math.sin(th),uy=Math.cos(th),h=1.3;
+      ctx.moveTo(x0-(ux+uy)*h,y0-(uy-ux)*h);ctx.lineTo(x0+(ux+uy)*h,y0+(uy-ux)*h);}ctx.stroke();ctx.globalAlpha=1;}
   const put=(spr,p,R,k)=>{const [x,y,th]=P(p),dy=y-cy;if(Math.abs(dy)>half+spr.C)return;
     const q=Math.min(1,Math.abs(dy)/half),sc=(1-.22*q*q)*(R/spr.R);
     ctx.save();ctx.globalAlpha=fade(dy);ctx.translate(x,y);ctx.rotate(th+(((k||0)*1.7)%0.6-.3)*.4);
@@ -1626,6 +1661,8 @@ function drawClose(){
     if(dir<0){ctx.translate(x,y);ctx.scale(1,-1);ctx.translate(-x,-y);}drawTassel(x,y,gr,0,0);ctx.restore();};
   tasAt(pBot,1);tasAt(pTop,-1);
   const vis=Math.ceil(half/sp)+3,fs=Math.floor(s);
+  if(S.fxKnot!==false){const kc=thr()[0];for(let k=Math.max(0,fs-vis);k<Math.min(BEADS-1,fs+vis);k++){const [x0,y0]=P((f(s-k)+f(s-k-1))/2),dy=y0-cy;if(Math.abs(dy)>half)continue;
+    ctx.globalAlpha=fade(dy);ctx.fillStyle=kc;ctx.beginPath();ctx.ellipse(x0,y0,r*.3,r*.38,0,0,7);ctx.fill();ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x0+r*.08,y0+r*.06,r*.22,r*.3,0,0,7);ctx.fill();}ctx.globalAlpha=1;}
   for(let k=Math.max(0,fs-vis);k<=Math.min(BEADS-1,fs+vis);k++)put(sprites.v[k%6],f(s-k),r*SIZE[k],k);
   put(sprites.g,pBot,gr);put(sprites.g,pTop,gr);
   fxRipDraw(gx,cy,r);
@@ -1651,6 +1688,7 @@ function loop(now){
 
 /* ================= counting ================= */
 const mantraEl=$('#mantra');
+const MFONT={kalam:"Kalam,'Tiro Devanagari Hindi',serif",rozha:"'Rozha One','Tiro Devanagari Hindi',serif",yatra:"'Yatra One','Tiro Devanagari Hindi',serif"};
 function pulse(){const ak=mantraEl.querySelectorAll('.ak');
   if(S.fxAk!==false&&ak.length){const st=Math.min(70,520/ak.length);ak.forEach((e,i)=>e.style.animationDelay=Math.round(i*st)+'ms');
     mantraEl.classList.remove('sweep');void mantraEl.offsetWidth;mantraEl.classList.add('sweep');return;}
@@ -1756,7 +1794,7 @@ const SPK_ON='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5
 const SPK_OFF='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 function renderSound(){const b=$('#bSound');b.innerHTML=S.sound?SPK_ON:SPK_OFF;b.classList.toggle('off',!S.sound);}
 function renderMantra(){
-  const m=curMantra();mantraEl.textContent=m.dev;mantraEl.classList.toggle('long',m.dev.length>22);
+  const m=curMantra();mantraEl.style.fontFamily=MFONT[S.mfont]||'';mantraEl.textContent=m.dev;mantraEl.classList.toggle('long',m.dev.length>22);
   try{if(window.Intl&&Intl.Segmenter){mantraEl.textContent='';const sg=new Intl.Segmenter('hi',{granularity:'grapheme'});
     for(const {segment:g} of sg.segment(m.dev)){if(/\s/.test(g)){mantraEl.append(g);continue;}const e=document.createElement('span');e.className='ak';e.textContent=g;mantraEl.append(e);}}}catch(e){mantraEl.textContent=m.dev;}
   $('#translit').textContent=m.tr;
@@ -1864,7 +1902,7 @@ function renderSettings(){
     b.onclick=()=>{S.theme=k;save();applyTheme();resize();renderSettings();};TM.append(b);});
   seg($('#sView'),[['full',t('full')],['close',t('close')]],S.view,v=>{S.view=v;save();resize();renderSettings();});
   const B=$('#sBeads');B.innerHTML='';
-  ['rudraksha','tulsi','chandan','sphatik'].forEach(k=>{const b=document.createElement('button');b.className='bead'+(S.bead===k?' sel':'');
+  ['rudraksha','tulsi','chandan','sphatik','moti','kamal','vaijayanti','sona'].forEach(k=>{const b=document.createElement('button');b.className='bead'+(S.bead===k?' sel':'');
     const c=document.createElement('canvas');c.width=c.height=44*dpr;const x=c.getContext('2d');
     const sp=makeSprite(k,15,1,false);x.drawImage(sp.c,22*dpr-sp.C*dpr,22*dpr-sp.C*dpr,sp.C*2*dpr,sp.C*2*dpr);
     const l=document.createElement('span');l.textContent=t(k);b.append(c,l);
@@ -3084,11 +3122,15 @@ function renderSan(){$('#sanLbl').textContent=t('snSec',{s:sanSec()});$('#sSanSe
 $('#sSanSec').addEventListener('input',e=>{S.sanyamSec=+e.target.value;save();renderSan();});
 $('#sanAuto').onclick=()=>{S.sanyamSec=0;save();renderSan();};
 function renderSettings2(){
+  {const el2=$('#sMf');seg(el2,[['',''],['kalam',''],['rozha',''],['yatra','']],S.mfont||'',v=>{S.mfont=v;save();renderMantra();renderSettings2();});
+    [...el2.children].forEach((b,i)=>{b.textContent=i?'राधे':'राधे';b.style.fontFamily=MFONT[['','kalam','rozha','yatra'][i]]||"'Tiro Devanagari Hindi',serif";b.style.fontSize='18px';});}
   seg($('#sSan'),[['off',t('snOff')],['soft',t('snSoft')],['lock',t('snLock')]],S.sanyam,v=>{S.sanyam=v;save();renderSettings2();if(S.gCode){gDirty=true;gPush();}});renderSan();
   seg($('#sSize'),[['0',t('szS')],['1',t('szN')],['2',t('szB')],['3',t('szX')]],String((S.size==null)?(S.big?2:1):S.size),v=>{S.size=+v;S.big=S.size>=2;save();applyLook();renderSettings2();});
   seg($('#sNight'),[['off',t('nOff')],['on',t('nOn')],['auto',t('nAuto')]],S.night,v=>{S.night=v;save();applyLook();renderSettings2();});
   seg($('#sEk'),[[0,t('ekOff')],[11,11],[21,21],[51,51],[108,108]],S.ekTarget||0,v=>{S.ekTarget=+v;save();updateUI();renderSettings2();});
 }
+{const b=document.querySelector('[data-k="fxBel"]'),v=()=>{$('#bel').hidden=S.fxBel===false;};v();if(b)b.addEventListener('change',v);}
+['fxKnot','fxTwist','fxTassel'].forEach(k=>{const i=document.querySelector(`[data-k="${k}"]`);if(i)i.addEventListener('change',()=>{if(k==='fxKnot')fvSet();resize();});});
 ['big','fest'].forEach(k=>{const i=document.querySelector(`[data-k="${k}"]`);if(i)i.addEventListener('change',applyLook);});
 ['#bTithi2','#bTithi3'].forEach(id=>$(id).onclick=openTithi);
 $('#tithiLine').onclick=openTithi;
@@ -3634,12 +3676,12 @@ const onNet=()=>{const o=$('#gOff');if(o)o.hidden=navigator.onLine;renderStrip()
 window.addEventListener('online',onNet);window.addEventListener('offline',onNet);
 
 /* ================= v50: agarbatti ka dhuaan ================= */
-Object.assign(T.en,{mLadL:'Lakh',mLadLs:'{n}',mLadT:'Every 10 lakh',mLadTs:'{n}',mLadC:'Crore',mLadCs:'{n}',mNextS:'Next: {m}',fxT:'Beauty',fxWaveL:'Wave of light',fxWaveS:'A golden light runs along the mala when it completes',fxPolL:'Shining beads',fxPolS:'Beads counted in this mala look polished',
+Object.assign(T.en,{mLadL:'Lakh',mLadLs:'{n}',mLadT:'Every 10 lakh',mLadTs:'{n}',mLadC:'Crore',mLadCs:'{n}',mNextS:'Next: {m}',moti:'Pearl',kamal:'Kamal gatta',vaijayanti:'Vaijayanti',sona:'Gold',fxKnotL:'Knots between beads',fxKnotS:'A small thread knot between every two beads, like a real mala',fxTwistL:'Twisted thread',fxTwistS:'The thread looks twisted from two colours, like real silk',fxBelL:'Golden vine under the naam',fxBelS:'A thin golden design under the mantra',mfT:'Lettering of the naam',fxTasL:'Golden Meru tassel',fxTasS:'A gold cap and a pearl on the tassel, with gold threads',fxT:'Beauty',fxWaveL:'Wave of light',fxWaveS:'A golden light runs along the mala when it completes',fxPolL:'Shining beads',fxPolS:'Beads counted in this mala look polished',
   fxSmkL:'Incense smoke',fxSmkS:'A thin line of smoke rises in the corner',fxRipL:'Ripple under the thumb',fxRipS:'A small golden ring with every bead',fxAkL:'Mantra lights letter by letter',fxAkS:'Light moves across the naam with every bead',
-  wn1:'🪔 When a mala completes, a wave of light runs along the mala',wn2:'✨ Counted beads shine, a ripple under the thumb, incense smoke in the corner, and the naam lights letter by letter',wn3:'📊 New jap meter in Your sadhana: steps from 1 lakh to 14 crore. Effects can be switched off in Settings › Beauty'});
-Object.assign(T.hi,{mLadL:'लाख',mLadLs:'{n}',mLadT:'हर 10 लाख',mLadTs:'{n}',mLadC:'करोड़',mLadCs:'{n}',mNextS:'अगली सीढ़ी: {m}',fxT:'सुंदरता',fxWaveL:'रोशनी की लहर',fxWaveS:'माला पूरी होने पर पूरी माला पर सुनहरी रोशनी घूमे',fxPolL:'चमकते मनके',fxPolS:'इस माला में गिने गए मनके चमकदार दिखें',
+  wn1:'📿 4 new beads: Pearl, Kamal gatta, Vaijayanti and Gold (Settings › Beads)',wn2:'🪢 A knot between every two beads, a twisted silk thread and a golden Meru tassel',wn3:'✍️ Choose the lettering of your naam, with a thin golden vine under it (Settings › Beauty)'});
+Object.assign(T.hi,{mLadL:'लाख',mLadLs:'{n}',mLadT:'हर 10 लाख',mLadTs:'{n}',mLadC:'करोड़',mLadCs:'{n}',mNextS:'अगली सीढ़ी: {m}',moti:'मोती',kamal:'कमल गट्टा',vaijayanti:'वैजयंती',sona:'सोना',fxKnotL:'मनकों के बीच गाँठ',fxKnotS:'असली माला की तरह हर दो मनकों के बीच धागे की छोटी गाँठ',fxTwistL:'बटा हुआ धागा',fxTwistS:'असली रेशम की तरह धागा दो रंगों से बटा हुआ दिखे',fxBelL:'नाम के नीचे सुनहरी बेल',fxBelS:'मंत्र के नीचे पतली सुनहरी नक्काशी',mfT:'नाम की लिखाई',fxTasL:'मेरु का सुनहरा झब्बा',fxTasS:'झब्बे पर सुनहरी टोपी और मोती, बीच में सुनहरे धागे',fxT:'सुंदरता',fxWaveL:'रोशनी की लहर',fxWaveS:'माला पूरी होने पर पूरी माला पर सुनहरी रोशनी घूमे',fxPolL:'चमकते मनके',fxPolS:'इस माला में गिने गए मनके चमकदार दिखें',
   fxSmkL:'अगरबत्ती का धुआँ',fxSmkS:'कोने में धुएँ की पतली लकीर धीरे-धीरे उठे',fxRipL:'अँगूठे के नीचे लहर',fxRipS:'हर मनके पर एक छोटा सुनहरा घेरा',fxAkL:'मंत्र अक्षर-अक्षर चमके',fxAkS:'हर मनके पर नाम पर रोशनी अक्षर-दर-अक्षर चले',
-  wn1:'🪔 माला पूरी होने पर पूरी माला पर रोशनी की लहर घूमती है',wn2:'✨ गिने मनके चमकते हैं, अँगूठे के नीचे लहर, कोने में अगरबत्ती का धुआँ, और नाम अक्षर-अक्षर चमकता है',wn3:'📊 आपकी साधना में नया जप मीटर: 1 लाख से 14 करोड़ तक की सीढ़ियाँ। सुंदरता वाली चीज़ें Settings › सुंदरता से बंद कर सकते हैं'});
+  wn1:'📿 4 नए मनके: मोती, कमल गट्टा, वैजयंती और सोना (Settings › मनके)',wn2:'🪢 हर दो मनकों के बीच गाँठ, बटा हुआ रेशमी धागा और मेरु का सुनहरा झब्बा',wn3:'✍️ अपने नाम की लिखाई चुनें, नीचे पतली सुनहरी बेल के साथ (Settings › सुंदरता)'});
 (()=>{const c=$('#fxSmoke');if(!c)return;const x=c.getContext('2d');let pts=[],last=0,cw=0,ch=0;
   function fr(now){requestAnimationFrame(fr);if(now-last<33)return;const dt=Math.min(.1,(now-last)/1000);last=now;
     const off=S.fxSmk===false||document.body.classList.contains('focus')||document.body.classList.contains('sheeton');
@@ -3694,7 +3736,7 @@ if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else win
 setInterval(updateUI,60000);   // roll over to a new day at midnight
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='50';
+const WN='51';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=!!S.push||!('PushManager' in window);$('#wnBox').hidden=false;};
