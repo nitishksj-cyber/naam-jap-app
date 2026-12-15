@@ -203,6 +203,27 @@ body.focus .anuline,body.focus .dedic{display:none}
 .gsw{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;scrollbar-width:none}.gsw::-webkit-scrollbar{display:none}
 .gsw button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:500 13.5px Mukta,sans-serif;cursor:pointer;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gsw button.on{background:linear-gradient(180deg,var(--btn1),var(--btn2));color:var(--btnInk);border-color:transparent;font-weight:600}
+details.sg{margin-top:10px;border:1px solid rgba(242,184,75,.22);border-radius:16px;background:linear-gradient(160deg,rgba(255,236,200,.06),rgba(255,236,200,.01))}
+details.sg summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+details.sg summary::-webkit-details-marker{display:none}
+details.sg summary i{font-style:normal;font-size:20px;width:28px;text-align:center;flex:none}
+details.sg summary>span{flex:1;min-width:0;font:600 16px Mukta,sans-serif;color:var(--ink)}
+details.sg summary small{display:block;font:400 12px Mukta,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.sg summary b{color:var(--gold);font-size:22px;line-height:1;transition:transform .2s}
+details.sg[open] summary b{transform:rotate(90deg)}
+details.sg[open]{border-color:rgba(242,184,75,.45)}
+.sgb{padding:0 14px 14px}.sgb>h3:first-child{margin-top:4px}
+.sgb .row{padding:9px 2px}.sgb .row span small{font-size:11.5px;line-height:1.35}
+details.sub{margin-top:14px;border-top:1px solid var(--line)}details.sub summary{list-style:none;cursor:pointer;padding:12px 2px 4px;font:500 14px Mukta,sans-serif;color:var(--gold)}
+details.sub summary::-webkit-details-marker{display:none}details.sub summary::after{content:' ›';display:inline-block;transition:transform .2s}details.sub[open] summary::after{transform:rotate(90deg)}
+.ghead{display:flex;align-items:center;gap:10px;margin:4px 0 2px}.ghead>div{flex:1;min-width:0}.ghead .gname{font-size:24px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghead code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--muted);user-select:text;-webkit-user-select:text}
+.gtog{text-align:center;font-size:14px;color:var(--muted);margin:12px 0 2px}.gtog b{font:600 24px 'Cormorant Garamond',serif;color:var(--gold);font-variant-numeric:lining-nums}
+#gLiveArea .gsum{margin-top:10px}#gLiveArea .gsum div{padding:6px}#gLiveArea .gsum b{font-size:21px}
+details.gs{margin-top:12px}details.gs .sess{margin-top:0;border:0;background:none;padding:0}
+.stbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.stbtn .btn{width:100%;white-space:normal;line-height:1.25}
+#shStats .grid .big{padding:10px 12px}#shStats .grid .big b{font-size:26px}
+#shStats .split div{padding:8px 4px}#shStats .split b{font-size:19px}
 .gfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
@@ -448,7 +469,7 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
 .note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
 
 /* welcome */
-.welcome{position:fixed;inset:0;z-index:70;background:rgba(8,3,1,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+.welcome{position:fixed;inset:0;z-index:70;background:rgba(8,3,1,.9);
   display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
   opacity:0;pointer-events:none;transition:opacity .35s}
 .welcome.on{opacity:1;pointer-events:auto}
@@ -673,7 +694,7 @@ body.focus #fxSmoke{display:none}
     <button class="icon" id="bGroup" data-ta="group"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2c2.3.2 3.9 1.8 4.4 4.3"/></svg></button>
     <button class="icon" id="bVachan" data-ta="pathT"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.3 5.6-1.3 8 .8 2.4-2.1 5.2-2.1 8-.8V19c-2.8-1.3-5.6-1.3-8 .8-2.4-2.1-5.2-2.1-8-.8z"/><path d="M12 6.3v13.5"/></svg></button>
     <button class="icon" id="bHelp" hidden data-ta="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17.2v.1"/></svg></button>
-    <button class="icon" id="bSound" data-ta="sound"></button>
+    <button class="icon" id="bSound" data-ta="sound" hidden></button>
     <button class="icon" id="bStats" data-ta="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>
     <button class="icon" id="bSet" data-ta="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h4M13 17h7"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="10.5" cy="17" r="2.3"/></svg></button>
   </header>
@@ -729,31 +750,52 @@ body.focus #fxSmoke{display:none}
   <div class="grab"></div>
   <h2><span data-t="settingsT"></span> <button class="x" data-close>×</button></h2>
   <div class="row2" style="margin-top:0"><button class="btn" id="bHelp2" data-t="help"></button><button class="btn" id="bAnu2" data-t="anuT"></button></div>
+  <details class="sg"><summary><i>🎨</i><span><span data-t="sgLook"></span><small data-t="sgLookS"></small></span><b>›</b></summary><div class="sgb">
   <h3 data-t="language"></h3>
   <div class="seg" id="sLang"></div>
   <h3 data-t="theme"></h3>
   <div class="seg" id="sTheme"></div>
-  <h3 data-t="view"></h3>
-  <div class="seg" id="sView"></div>
   <h3 data-t="nightT"></h3>
   <div class="seg" id="sNight"></div>
+  <p class="note" data-t="nAutoS" style="margin:6px 0 0"></p>
   <h3 data-t="sizeT"></h3>
   <div class="seg" id="sSize"></div>
-  <label class="row"><span><span data-t="ramL"></span><small data-t="ramS"></small></span><input type="checkbox" data-k="ram"><i class="sw"></i></label>
-  <label class="row"><span><span data-t="aNmL"></span><small data-t="aNmS"></small></span><input type="checkbox" data-k="aartiNm"><i class="sw"></i></label>
-  <h3 data-t="fxT"></h3>
-  <p class="note" data-t="mfT" style="margin:0 0 6px"></p><div class="seg" id="sMf"></div>
-  <label class="row"><span><span data-t="fxWaveL"></span><small data-t="fxWaveS"></small></span><input type="checkbox" data-k="fxWave"><i class="sw"></i></label>
-  <label class="row"><span><span data-t="fxPolL"></span><small data-t="fxPolS"></small></span><input type="checkbox" data-k="fxPol"><i class="sw"></i></label>
-  <label class="row"><span><span data-t="fxSmkL"></span><small data-t="fxSmkS"></small></span><input type="checkbox" data-k="fxSmk"><i class="sw"></i></label>
-  <label class="row"><span><span data-t="fxRipL"></span><small data-t="fxRipS"></small></span><input type="checkbox" data-k="fxRip"><i class="sw"></i></label>
+  <h3 data-t="mfT"></h3>
+  <div class="seg" id="sMf"></div>
+  <h3 data-t="guT"></h3>
+  <div class="gurow"><div class="guthumb" id="guThumb"></div><div style="flex:1"><p class="note" data-t="guNote" style="margin:0 0 8px"></p>
+    <div class="row2" style="margin:0"><button class="btn gold" id="guPick" data-t="guPick" style="flex:1"></button><button class="btn" id="guAdjB" data-t="guAdjB"></button><button class="btn" id="guDel" data-t="guDel"></button></div></div></div>
+  <input type="file" id="guIn" accept="image/*" hidden>
+  </div></details>
+  <details class="sg"><summary><i>📿</i><span><span data-t="sgMala"></span><small data-t="sgMalaS"></small></span><b>›</b></summary><div class="sgb">
+  <h3 data-t="view"></h3>
+  <div class="seg" id="sView"></div>
+  <h3 data-t="beads"></h3>
+  <div class="beads" id="sBeads"></div>
+  <h3 data-t="thread"></h3>
+  <div class="threads" id="sThread"></div>
+  <h3 data-t="sgMalaH"></h3>
   <label class="row"><span><span data-t="fxKnotL"></span><small data-t="fxKnotS"></small></span><input type="checkbox" data-k="fxKnot"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxTwistL"></span><small data-t="fxTwistS"></small></span><input type="checkbox" data-k="fxTwist"><i class="sw"></i></label>
-  <label class="row"><span><span data-t="fxBelL"></span><small data-t="fxBelS"></small></span><input type="checkbox" data-k="fxBel"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxTasL"></span><small data-t="fxTasS"></small></span><input type="checkbox" data-k="fxTassel"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxPolL"></span><small data-t="fxPolS"></small></span><input type="checkbox" data-k="fxPol"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxWaveL"></span><small data-t="fxWaveS"></small></span><input type="checkbox" data-k="fxWave"><i class="sw"></i></label>
+  </div></details>
+  <details class="sg"><summary><i>✨</i><span><span data-t="sgFx"></span><small data-t="sgFxS"></small></span><b>›</b></summary><div class="sgb">
+  <h3 data-t="sgScrH"></h3>
+  <label class="row"><span><span data-t="ramL"></span><small data-t="ramS"></small></span><input type="checkbox" data-k="ram"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxSmkL"></span><small data-t="fxSmkS"></small></span><input type="checkbox" data-k="fxSmk"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxRipL"></span><small data-t="fxRipS"></small></span><input type="checkbox" data-k="fxRip"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxBelL"></span><small data-t="fxBelS"></small></span><input type="checkbox" data-k="fxBel"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxAkL"></span><small data-t="fxAkS"></small></span><input type="checkbox" data-k="fxAk"><i class="sw"></i></label>
+  <h3 data-t="sgDoneH"></h3>
   <label class="row"><span><span data-t="aartiL"></span><small data-t="aartiS"></small></span><input type="checkbox" data-k="aarti"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="aNmL"></span><small data-t="aNmS"></small></span><input type="checkbox" data-k="aartiNm"><i class="sw"></i></label>
   <label class="row"><span><span data-t="festL"></span><small data-t="festS"></small></span><input type="checkbox" data-k="fest"><i class="sw"></i></label>
+  </div></details>
+  <details class="sg"><summary><i>🙏</i><span><span data-t="sgJap"></span><small data-t="sgJapS"></small></span><b>›</b></summary><div class="sgb">
+  <h3 data-t="sankalpMalas"></h3>
+  <div class="seg num" id="sTarget"></div>
   <h3 data-t="ekT"></h3>
   <div class="seg num" id="sEk"></div>
   <div class="row2"><button class="btn" id="bTithi2" data-t="tithiOpen"></button></div>
@@ -761,12 +803,9 @@ body.focus #fxSmoke{display:none}
   <p class="note" data-t="snNote" style="margin-top:0"></p>
   <div class="seg" id="sSan"></div>
   <div class="vol" id="sanRow"><span id="sanLbl"></span><input type="range" id="sSanSec" min="0.3" max="8" step="0.1"><button class="btn" id="sanAuto" data-t="snAuto"></button></div>
-  <h3 data-t="beads"></h3>
-  <div class="beads" id="sBeads"></div>
-  <h3 data-t="thread"></h3>
-  <div class="threads" id="sThread"></div>
-  <h3 data-t="sankalpMalas"></h3>
-  <div class="seg num" id="sTarget"></div>
+  <label class="row"><span><span data-t="nmAutoL"></span><small data-t="nmAutoS"></small></span><input type="checkbox" data-k="nmAuto"><i class="sw"></i></label>
+  </div></details>
+  <details class="sg"><summary><i>🔔</i><span><span data-t="sgSnd"></span><small data-t="sgSndS"></small></span><b>›</b></summary><div class="sgb">
   <h3 data-t="ambient"></h3>
   <div class="seg" id="sAmb"></div>
   <div class="vol"><span data-t="volume"></span><input type="range" id="sVol" min="0" max="1" step="0.05"></div>
@@ -775,35 +814,36 @@ body.focus #fxSmoke{display:none}
   <label class="row"><span><span data-t="bellL"></span><small data-t="bellS"></small></span><input type="checkbox" data-k="bell"><i class="sw"></i></label>
   <label class="row"><span><span data-t="marks"></span><small data-t="marksS"></small></span><input type="checkbox" data-k="marks"><i class="sw"></i></label>
   <label class="row"><span><span data-t="haptic"></span><small data-t="hapticS"></small></span><input type="checkbox" data-k="haptic"><i class="sw"></i></label>
-  <label class="row"><span><span data-t="nmAutoL"></span><small data-t="nmAutoS"></small></span><input type="checkbox" data-k="nmAuto"><i class="sw"></i></label>
-  <label class="row"><span><span data-t="pushL"></span><small data-t="pushS"></small></span><input type="checkbox" id="pushSw"><i class="sw"></i></label>
-  <button class="btn" id="wnOpen" data-t="wnOpenL" style="margin:6px 0 4px"></button>
   <label class="row"><span><span data-t="voice"></span><small data-t="voiceS"></small></span><input type="checkbox" data-k="voice"><i class="sw"></i></label>
   <label class="row"><span><span data-t="wakeL"></span><small data-t="wakeS"></small></span><input type="checkbox" data-k="wake"><i class="sw"></i></label>
-  <h3 data-t="backup"></h3>
-  <p class="note" data-t="backupNote"></p>
-  <div class="row2"><button class="btn" id="bkCopy" data-t="copyBackup"></button></div>
-  <div class="row2"><textarea class="field" id="bkTxt" data-tp="restorePh" spellcheck="false"></textarea></div>
-  <div class="row2"><button class="btn" id="bkRestore" data-t="restore"></button></div>
-  <h3 data-t="voiceT"></h3>
+  <details class="sub"><summary data-t="voiceT"></summary>
   <p class="note" data-t="voiceNote"></p>
   <div class="vstat" id="vStat"></div>
   <div class="vbtns"><button class="btn" id="vRec"></button><button class="btn" id="vFile" data-t="voiceFile"></button><button class="btn" id="vPlay" data-t="voicePlay"></button><button class="btn danger" id="vDel" data-t="voiceDel"></button></div>
   <input type="file" id="vInput" accept="audio/*" hidden>
   <label class="row"><span><span data-t="voiceOn"></span><small data-t="voiceOnS"></small></span><input type="checkbox" data-k="voiceOn"><i class="sw"></i></label>
-  <h3 data-t="vachanT"></h3>
-  <label class="row"><span><span data-t="vachanAuto"></span><small data-t="vachanAutoS"></small></span><input type="checkbox" data-k="vachanAuto"><i class="sw"></i></label>
+  </details>
+  </div></details>
+  <details class="sg"><summary><i>⏰</i><span><span data-t="sgRem"></span><small data-t="sgRemS"></small></span><b>›</b></summary><div class="sgb">
   <h3 data-t="remindT"></h3>
   <p class="note" data-t="remindNote"></p>
   <div class="row2"><input class="field" type="time" id="remTime" style="max-width:140px"><button class="btn" id="remAdd" data-t="remindAdd"></button></div>
-  <h3 data-t="guT"></h3>
-  <div class="gurow"><div class="guthumb" id="guThumb"></div><div style="flex:1"><p class="note" data-t="guNote" style="margin:0 0 8px"></p>
-    <div class="row2" style="margin:0"><button class="btn gold" id="guPick" data-t="guPick" style="flex:1"></button><button class="btn" id="guAdjB" data-t="guAdjB"></button><button class="btn" id="guDel" data-t="guDel"></button></div></div></div>
-  <input type="file" id="guIn" accept="image/*" hidden>
+  <label class="row"><span><span data-t="pushL"></span><small data-t="pushS"></small></span><input type="checkbox" id="pushSw"><i class="sw"></i></label>
+  <h3 data-t="vachanT"></h3>
+  <label class="row"><span><span data-t="vachanAuto"></span><small data-t="vachanAutoS"></small></span><input type="checkbox" data-k="vachanAuto"><i class="sw"></i></label>
+  <button class="btn" id="wnOpen" data-t="wnOpenL" style="margin:6px 0 4px"></button>
+  </div></details>
+  <details class="sg"><summary><i>💾</i><span><span data-t="sgBk"></span><small data-t="sgBkS"></small></span><b>›</b></summary><div class="sgb">
   <h3 data-t="bkT"></h3>
   <p class="note" id="bkNote"></p>
   <div class="row2"><button class="btn gold" id="bkMake" style="flex:1" data-t="bkMake"></button><button class="btn" id="bkLoad" style="flex:1" data-t="bkLoad"></button></div>
   <input type="file" id="bkIn" accept=".txt,.json,text/plain,application/json" hidden>
+  <details class="sub"><summary data-t="bkCodeT"></summary>
+  <p class="note" data-t="backupNote"></p>
+  <div class="row2"><button class="btn" id="bkCopy" data-t="copyBackup"></button></div>
+  <div class="row2"><textarea class="field" id="bkTxt" data-tp="restorePh" spellcheck="false"></textarea></div>
+  <div class="row2"><button class="btn" id="bkRestore" data-t="restore"></button></div>
+  </details>
   <h3 data-t="reset"></h3>
   <div class="actions">
     <button class="btn" id="rMala" data-t="rMala"></button>
@@ -811,6 +851,7 @@ body.focus #fxSmoke{display:none}
     <button class="btn danger" id="rAll" data-t="rAll"></button>
   </div>
   <p class="note" data-t="savedNote"></p>
+  </div></details>
 </section>
 
 <section class="sheet" id="shGroup">
@@ -842,11 +883,10 @@ body.focus #fxSmoke{display:none}
   <div id="statsX"></div>
   <h3 data-t="last7"></h3>
   <div class="week" id="week"></div>
-  <div class="calhead"><button class="icon" id="calPrev" data-ta="prevM"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div id="calTitle"></div><button class="icon" id="calNext" data-ta="nextM"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="cal" id="cal"></div>
-  <div class="calday" id="calDay"></div>
-  <div class="row2 wrap"><button class="btn" id="bTithi3" data-t="tithiOpen"></button><button class="btn" id="bYear" data-t="yearT"></button><button class="btn" id="bReg" data-t="regOpen"></button><button class="btn gold" id="bShareMe" data-t="shareMine"></button></div>
+  <div class="stbtn"><button class="btn" id="bReg" data-t="regOpenI"></button><button class="btn" id="bYear" data-t="yearTI"></button><button class="btn" id="bTithi3" data-t="tithiOpen"></button><button class="btn gold" id="bShareMe" data-t="shareMine"></button></div>
+  <details class="sg gs"><summary><i>📅</i><span><span data-t="stCal"></span><small data-t="stCalS"></small></span><b>›</b></summary><div class="sgb"><div class="calhead" style="margin-top:4px"><button class="icon" id="calPrev" data-ta="prevM"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="calTitle"></div><button class="icon" id="calNext" data-ta="nextM"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cal" id="cal"></div><div class="calday" id="calDay"></div></div></details>
+  <details class="sg gs"><summary><i>⏱️</i><span><span data-t="stPace"></span><small data-t="stPaceS"></small></span><b>›</b></summary><div class="sgb"><div id="stPaceB"></div></div></details>
+  <details class="sg gs"><summary><i>📊</i><span><span data-t="stMore"></span><small data-t="stMoreS"></small></span><b>›</b></summary><div class="sgb"><div id="stMoreB"></div></div></details>
 </section>
 
 <section class="sheet" id="shTithi">
@@ -928,6 +968,7 @@ body.focus #fxSmoke{display:none}
       <li><i>३</i><div><b data-t="w3b"></b><span data-th="w3"></span></div></li>
       <li><i>४</i><div><b data-t="w4b"></b><span data-th="w4"></span></div></li>
       <li><i>५</i><div><b data-t="w5b"></b><span data-th="w5"></span></div></li>
+      <li><i>६</i><div><b data-t="w6b"></b><span data-th="w6"></span></div></li>
     </ol>
     <p class="tip" data-t="wTip"></p>
     <div class="wfoot">
@@ -1078,7 +1119,7 @@ Object.assign(T.en,{
  ctxNiji:'🙏 Private jap today <b>{b}</b> naam',ctxAnu:'🪔 Day <b>{d}</b>/{n} · today <b>{b}</b> / {t}',ctxAnuDone:'🪔 Anushthan complete · {total} naam 🙏',ctxOffered:'🙏 {f}',
  snT:'Sanyam mode',snNote:'For calm jap with feeling. Each naam should take at least the time below; it is set from your mantra.',snOff:'Off',snSoft:'Gentle reminder',snLock:'Strict lock',snSec:'At least {s} s per naam',snAuto:'From mantra',snToast:'Slowly, with feeling 🙏',snToastS:'Take each naam fully · at least {s} s',snLockT:'Slowly…',snBadge:'Sanyam mode on',
  mNiji:'Private',mAnu:'Anushthan',mGroup:'Group',todayBy:'Today, by jap',paceT:'Pace',paceMala:'Average mala (7 days)',paceNaam:'Per naam',paceLast:'Last mala',paceToday:'Average mala today',paceNone:'Complete a mala to see your pace. Pauses over 20 seconds are not counted.',paceIn:'This mala took {d}',
- nightT:'Night mode',nOff:'Off',nOn:'On',nAuto:'Auto (9 pm–5 am)',sizeT:'App size',szS:'Small',szN:'Normal',szB:'Big',szX:'Extra big',
+ nightT:'Night mode',nOff:'Off',nOn:'On',nAuto:'Auto',sizeT:'App size',szS:'Small',szN:'Normal',szB:'Big',szX:'Extra big',
  aartiL:'Aarti at each mala',aartiS:'Diya, bell and petals when a mala completes',festL:'Festival decoration',festS:'The look changes by itself on Diwali, Holi, Janmashtami and more',
  ekT:'Ekadashi sankalp (malas)',ekOff:'Off',tithiOpen:'🌙 Vrat & tithi',tithiT:'Vrat & tithi',
  ekS:'Shukla Ekadashi',ekK:'Krishna Ekadashi',purnima:'Purnima',amavasya:'Amavasya',
@@ -1092,7 +1133,7 @@ Object.assign(T.en,{
  prevM:'Previous month',nextM:'Next month',calLegend:'',dayLine:'<b>{b}</b> naam · <b>{m}</b> malas',dayNone:'No jap on this day',
  yearT:'Year report',yearSub:'malas · {n} naam',yDays:'days of jap',yBest:'longest streak',yBestDay:'best day (naam)',yAvg:'malas a day (avg)',yMonths:'Malas each month',
  yTop:'Most jap in {m}',shareMine:'Share my sadhana',shareYear:'Share this card',
- pToday:'Today',pWeek:'This week',pMonth:'This month',together:'Together the family has done',malasW:'malas',
+ pToday:'Today',pWeek:'This week',pMonth:'This month',together:'Together:',malasW:'malas',
  shareWA:'Send on WhatsApp',shareText:'🙏 {g}: {n} malas {p}! Join us: {link}',shareDl:'The picture is saved — attach it in WhatsApp',
  cardWeek:'This week',cardToday:'Today',cardMonth:'This month',cardApp:'Naam Jap · Mala',
  dupT:'{n} names appear twice',dupP:'This happens when someone opens the app on a new phone or browser. Remove the old entries; their count stays in the group sankalp.',dupFix:'Fix all',
@@ -1111,7 +1152,7 @@ Object.assign(T.hi,{
  ctxNiji:'🙏 आज निजी जप <b>{b}</b> नाम',ctxAnu:'🪔 दिन <b>{d}</b>/{n} · आज <b>{b}</b> / {t}',ctxAnuDone:'🪔 अनुष्ठान पूर्ण · {total} नाम 🙏',ctxOffered:'🙏 {f}',
  snT:'संयम मोड',snNote:'शांत, भाव से जप के लिए। हर नाम में कम से कम नीचे लिखा समय लगना चाहिए; यह आपके मंत्र से अपने-आप तय होता है।',snOff:'बंद',snSoft:'प्यार से टोकना',snLock:'सख़्त ताला',snSec:'हर नाम कम से कम {s} से',snAuto:'मंत्र से',snToast:'धीरे, भाव से 🙏',snToastS:'हर नाम पूरा लें · कम से कम {s} सेकंड',snLockT:'धीरे…',snBadge:'संयम मोड चालू',
  mNiji:'निजी',mAnu:'अनुष्ठान',mGroup:'समूह',todayBy:'आज, जप के हिसाब से',paceT:'गति',paceMala:'औसत एक माला (7 दिन)',paceNaam:'एक नाम में',paceLast:'पिछली माला',paceToday:'आज की औसत माला',paceNone:'एक माला पूरी करें, फिर आपकी गति दिखेगी। 20 सेकंड से लंबा रुकना नहीं गिना जाता।',paceIn:'यह माला {d} में हुई',
- nightT:'रात का मोड',nOff:'बंद',nOn:'चालू',nAuto:'अपने-आप (रात 9 – सुबह 5)',sizeT:'ऐप का आकार',szS:'छोटा',szN:'सामान्य',szB:'बड़ा',szX:'बहुत बड़ा',
+ nightT:'रात का मोड',nOff:'बंद',nOn:'चालू',nAuto:'अपने-आप',sizeT:'ऐप का आकार',szS:'छोटा',szN:'सामान्य',szB:'बड़ा',szX:'बहुत बड़ा',
  aartiL:'हर माला पर आरती',aartiS:'माला पूर्ण होने पर दीया, घंटी और फूल',festL:'त्योहार की सजावट',festS:'दीपावली, होली, जन्माष्टमी आदि पर रूप अपने-आप बदलेगा',
  ekT:'एकादशी का संकल्प (माला)',ekOff:'बंद',tithiOpen:'🌙 व्रत और तिथि',tithiT:'व्रत और तिथि',
  ekS:'शुक्ल एकादशी',ekK:'कृष्ण एकादशी',purnima:'पूर्णिमा',amavasya:'अमावस्या',
@@ -1125,7 +1166,7 @@ Object.assign(T.hi,{
  prevM:'पिछला महीना',nextM:'अगला महीना',dayLine:'<b>{b}</b> नाम · <b>{m}</b> माला',dayNone:'इस दिन जप नहीं हुआ',
  yearT:'साल की रिपोर्ट',yearSub:'माला · {n} नाम',yDays:'दिन जप किया',yBest:'सबसे लंबी लगातार',yBestDay:'सबसे अच्छा दिन (नाम)',yAvg:'रोज़ औसत माला',yMonths:'हर महीने की माला',
  yTop:'{m} में सबसे ज़्यादा जप',shareMine:'मेरी साधना शेयर करें',shareYear:'यह कार्ड शेयर करें',
- pToday:'आज',pWeek:'इस हफ़्ते',pMonth:'इस महीने',together:'पूरे परिवार ने मिलकर',malasW:'माला',
+ pToday:'आज',pWeek:'इस हफ़्ते',pMonth:'इस महीने',together:'सबने मिलकर:',malasW:'माला',
  shareWA:'WhatsApp पर भेजें',shareText:'🙏 {g}: {p} {n} माला! आप भी जुड़ें: {link}',shareDl:'फ़ोटो सहेज ली गई — WhatsApp में जोड़कर भेजें',
  cardWeek:'इस हफ़्ते',cardToday:'आज',cardMonth:'इस महीने',cardApp:'नाम जप · माला',
  dupT:'{n} नाम दो-दो बार दिख रहे हैं',dupP:'नया फ़ोन या ब्राउज़र होने पर ऐसा होता है। पुराने नाम हटा दें; उनकी गिनती समूह संकल्प में बनी रहेगी।',dupFix:'सब ठीक करें',
@@ -1989,21 +2030,22 @@ function japMeter(tot){
 }
 function renderStats(){
   const td=today(),LT=lifeTime();let best=0;Object.values(S.hist).forEach(h=>{if(h&&h.b>best)best=h.b;});const st=streak();
-  const items=[[fmt(td.b),'todayJap'],[td.m,'malasToday'],[fmt(S.total),'lifeJap'],[fmt(S.malas),'lifeMalas'],
-    [st+' '+t(st===1?'dayOne':'dayMany'),'streakL'],[fmt(best),'best'],[(dayTime(td).ap&&dayTime(td).s?'~':'')+fmtHM(dayTime(td).s,true),'timeToday'],[(LT.ap?'~':'')+fmtHM(LT.s,true),'timeLife']];
+  const tdT=dayTime(td),items=[[fmt(td.b),'todayJap'],[td.m+' / '+effT(),'malasToday'],[st+' '+t(st===1?'dayOne':'dayMany'),'streakL'],[fmt(S.total),'lifeJap']];
   const B=$('#bigs');B.innerHTML='';
-  items.forEach(([a,k])=>{const d=document.createElement('div');d.className='big';const x=document.createElement('b');x.textContent=a;
-    const y=document.createElement('small');y.textContent=t(k);d.append(x,y);B.append(d);});
-  $('#statsX').innerHTML='';const X=$('#statsX');
-  X.append(japMeter());
-  if(LT.days){X.append(el('p','note',t('timeAvg',{t:fmtHM(LT.s/LT.days,true)})+(LT.ap?' '+t('timeApprox'):'')));}
-  X.append(el('h3',null,t('todayBy')));const sp=el('div','split');
-  [['n','mNiji'],['a','mAnu'],['g','mGroup']].forEach(([k,l])=>{const p=part(td,k),d=el('div');d.append(el('b',null,fmt(p.b)),el('small',null,t(l)+' · '+p.m+' '+t('malasW')));sp.append(d);});X.append(sp);
-  X.append(el('h3',null,t('paceT')));
+  items.forEach(([a,k])=>{const d=el('div','big');d.append(el('b',null,a),el('small',null,t(k)));B.append(d);});
+  const X=$('#statsX');X.innerHTML='';X.append(japMeter());
+  const P=$('#stPaceB');P.innerHTML='';
+  {const g=el('div','split');[[(tdT.ap&&tdT.s?'~':'')+fmtHM(tdT.s,true),t('timeToday')],[(LT.ap?'~':'')+fmtHM(LT.s,true),t('timeLife')],[LT.days?fmtHM(LT.s/LT.days,true):'—',t('timeDay')]].forEach(([a,b])=>{const d=el('div');d.append(el('b',null,a),el('small',null,b));g.append(d);});P.append(g);}
+  if(LT.ap)P.append(el('p','note',t('timeApprox')));
+  P.append(el('h3',null,t('paceT')));
   const p7=paceFrom(weekAgo()),pt=td.tc?td.ts/td.tc:0;
-  if(!p7)X.append(el('p','note',t('paceNone')));
+  if(!p7)P.append(el('p','note',t('paceNone')));
   else{const pg=el('div','split');[[fmtDur(p7),t('paceMala')],[(p7/BEADS).toFixed(1)+(S.lang==='hi'?' से':' s'),t('paceNaam')],[S.lastMala?fmtDur(S.lastMala):(pt?fmtDur(pt):'—'),t(S.lastMala?'paceLast':'paceToday')]].forEach(([a,b])=>{
-    const d=el('div');d.append(el('b',null,a),el('small',null,b));pg.append(d);});X.append(pg);}
+    const d=el('div');d.append(el('b',null,a),el('small',null,b));pg.append(d);});P.append(pg);}
+  const M=$('#stMoreB');M.innerHTML='';
+  {const g=el('div','split');[[fmt(S.malas),t('lifeMalas')],[fmt(best),t('best')],[fmt(Object.values(S.hist).filter(h=>h&&+h.b>0).length),t('yDays')]].forEach(([a,b])=>{const d=el('div');d.append(el('b',null,a),el('small',null,b));g.append(d);});M.append(g);}
+  M.append(el('h3',null,t('todayBy')));const sp=el('div','split');
+  [['n','mNiji'],['a','mAnu'],['g','mGroup']].forEach(([k,l])=>{const p=part(td,k),d=el('div');d.append(el('b',null,fmt(p.b)),el('small',null,t(l)+' · '+p.m+' '+t('malasW')));sp.append(d);});M.append(sp);
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d);}
   const vals=days.map(d=>(S.hist[dkey(d)]||{}).b||0),mx=Math.max(108,...vals);
   const Wk=$('#week');Wk.innerHTML='';
@@ -2196,10 +2238,11 @@ async function gPush(){
 let gAdding=false;
 function gStash(){if(!S.gCode)return;S.gOther=S.gOther||{};S.gOther[S.gCode]={n:(gGroup&&gGroup.name)||(S.gOther[S.gCode]||{}).n||'',t:S.gTotal||0,p:S.gPrayer||null,s:S.gSeen||0};}
 function gLoad(c){const o=(S.gOther||{})[c]||{};delete S.gOther[c];S.gCode=c;S.gTotal=+o.t||0;S.gPrayer=o.p||null;S.gSeen=o.s||0;}
-async function gSwitch(c){if(c===S.gCode){gAdding=false;renderGroup();return;}gDirty=true;try{await gPush();}catch(e){}
-  gStash();gLoad(c);gUnwatch();gGroup=null;gMembers=[];gMsgs=[];gPrayers=[];gTab='members';gStatus='idle';gAdding=false;save();renderGroup();updateUI();gWatch();}
-function gSwitchRow(B){const row=el('div','gsw'),L=[[S.gCode,(gGroup&&gGroup.name)||((S.gOther||{})[S.gCode]||{}).n||S.gCode],...Object.entries(S.gOther||{}).map(([c,o])=>[c,o.n||c])];
-  L.forEach(([c,n],i)=>{const b=el('button',i===0&&!gAdding?'on':'',n);b.onclick=()=>gSwitch(c);row.append(b);});
+function gSwitch(c){if(c===S.gCode){gAdding=false;renderGroup();return;}gDirty=true;gPush().catch(()=>{});   // don't wait for the internet: switch at once
+  gUnwatch();gStash();gLoad(c);gGroup=null;gMembers=[];gMsgs=[];gPrayers=[];gTab='members';gStatus='idle';gAdding=false;save();renderGroup();updateUI();gWatch();}
+function gSwitchRow(B){const row=el('div','gsw'),all=[S.gCode,...Object.keys(S.gOther||{})],ord=(S.gList||[]).filter(c=>all.includes(c));all.forEach(c=>{if(!ord.includes(c))ord.push(c);});S.gList=ord;   // chips keep their place
+  const L=ord.map(c=>[c,c===S.gCode?((gGroup&&gGroup.name)||c):(S.gOther[c].n||c)]);
+  L.forEach(([c,n])=>{const b=el('button',c===S.gCode&&!gAdding?'on':'',n);b.onclick=()=>gSwitch(c);row.append(b);});
   const ad=el('button',gAdding?'on':'',t('gAdd'));ad.onclick=()=>{gAdding=true;renderGroup();};row.append(ad);B.append(row);
   if(L.length>1)B.append(el('p','note',t('gAllNote')));}
 function gUnwatch(){if(gUnsub){gUnsub();gUnsub=null;}if(gMsgUnsub){gMsgUnsub();gMsgUnsub=null;}if(gPrUnsub){gPrUnsub();gPrUnsub=null;}}
@@ -2270,10 +2313,9 @@ function renderGroup(){
   if(S.gCode)gSwitchRow(B);
   if(S.gCode&&!gAdding){
     if(!gGroup){B.append(el('p','gmsg',t('gConnecting')));return;}
-    B.append(el('div','gname',gGroup.name||S.gCode));
+    const gh=el('div','ghead'),gl=el('div');gl.append(el('div','gname',gGroup.name||S.gCode),el('code',null,S.gCode));
+    const inv=el('button','btn gold',t('invite'));inv.onclick=()=>shareInvite(inv);gh.append(gl,inv);B.append(gh);
     const op=el('div','offpill',t('offline'));op.id='gOff';op.hidden=navigator.onLine;B.append(op);
-    const cr=el('div','gcode');cr.append(el('code',null,S.gCode));
-    const inv=el('button','btn gold',t('invite'));inv.onclick=()=>shareInvite(inv);cr.append(inv);B.append(cr);
     const ta=el('textarea','field');ta.id='gInv';ta.hidden=true;ta.readOnly=true;B.append(ta);
     const tabs=el('div','gtabs');
     [['members',t('tabMembers')],['prayer',t('tabPrayer')],['chat',t('tabChat')]].forEach(([k,l])=>{const b=el('button',gTab===k?'on':'',l);
@@ -2282,13 +2324,16 @@ function renderGroup(){
     B.append(tabs);
     if(gTab==='chat'){renderChatPane(B);updateBadge();return;}
     if(gTab==='prayer'){const pa=el('div');pa.id='prArea';B.append(pa);renderPrayers();updateBadge();return;}
-    const ss=el('div');ss.id='sessArea';B.append(ss);renderSession();
+    const gsec=(ico,k,ks,open,fill)=>{const d=el('details','sg gs');if(open)d.open=true;const su=el('summary'),sp=el('span');sp.append(document.createTextNode(t(k)),el('small',null,t(ks)));
+      su.append(el('i',null,ico),sp,el('b',null,'›'));d.append(su);const bd=el('div','sgb');d.append(bd);fill(bd);return d;};
     const live=el('div');live.id='gLiveArea';B.append(live);gLive();updateBadge();
-    B.append(el('h3',null,t('symT')));const sg=el('div','symgrid');
+    {const si=sessInfo();B.append(gsec('🔔','sessT','gsSessS',!!(si&&si.live),bd=>{const ss=el('div');ss.id='sessArea';bd.append(ss);}));renderSession();}
+    const sg=el('div','symgrid');
     const drawSym=()=>{sg.innerHTML='';const me={id:GB&&GB.uid,day:dkey(),malas:today().m,sanyam:S.sanyam!=='off',streak:streak()};
       SYMS.forEach(k=>{const ok=symOpen(k),b=el('button',(S.sym||'diya')===k?'sel':(ok?'':'lk'));b.innerHTML=jyoti({...me,sym:k},false);b.append(el('span',null,ok?t('sym_'+k):'🔒 '+lakhTxt(SYM_LOCK[k])));
         b.onclick=()=>{if(!ok){toast(t('symLock',{n:lakhTxt(SYM_LOCK[k]),c:fmt(S.total||0)}),'',2600);return;}S.sym=k;save();drawSym();gDirty=true;gPush();renderModeBar();};sg.append(b);});};
-    drawSym();B.append(sg,el('p','note',t('symNote')));
+    drawSym();B.append(gsec('🪔','symT','gsSymS',false,bd=>bd.append(sg,el('p','note',t('symNote')))));
+    const more=gsec('⚙️','gsMore','gsMoreS',false,()=>{}),mb=more.querySelector('.sgb');B.append(more);
     const ft=el('div','gfoot');
     const en=el('button','btn',t('editName'));en.onclick=()=>{const f=$('#gEdit');f.hidden=!f.hidden;$('#gEditIn').value=S.gName;$('#gEditIn').dataset.mode='name';};ft.append(en);
     if(GB&&gGroup.createdBy===GB.uid){const cg=el('button','btn',t('changeGoal'));
@@ -2296,15 +2341,15 @@ function renderGroup(){
     const lv=el('button','btn danger',t('leave'));let armed=false;
     lv.onclick=async()=>{if(!armed){armed=true;lv.textContent=t('leaveConfirm');setTimeout(()=>{armed=false;lv.textContent=t('leave');},3000);return;}
       try{await GB.removeMember(S.gCode);}catch(e){}gUnwatch();{const nx=Object.keys(S.gOther||{})[0];if(nx)gLoad(nx);else{S.gCode=null;S.gTotal=0;S.gPrayer=null;}}gGroup=null;gMembers=[];gMsgs=[];gPrayers=[];gTab='members';gStatus='idle';save();renderStrip();renderGroup();updateBadge();updateUI();if(S.gCode)gWatch();};
-    ft.append(lv);B.append(ft);
+    ft.append(lv);mb.append(ft);
     const ed=el('div','row2');ed.id='gEdit';ed.hidden=true;const ei=el('input','field');ei.id='gEditIn';ei.maxLength=30;
     ei.addEventListener('keydown',e=>e.stopPropagation());
     const es=el('button','btn gold',t('save'));es.onclick=async()=>{const v=ei.value.trim();
       if(ei.dataset.mode==='goal'){const n=Math.max(0,Math.min(1e8,parseInt(v.replace(/\D/g,''))||0));try{await GB.updateGroup(S.gCode,{goal:n});}catch(e){}}
       else if(v){S.gName=v.slice(0,30);save();gDirty=true;gPush();}
       ed.hidden=true;};
-    ed.append(ei,es);B.append(ed);
-    B.append(el('p','note',t('gPrivacy')));
+    ed.append(ei,es);mb.append(ed);
+    mb.append(el('p','note',t('gPrivacy')));
     return;
   }
   // not in a group yet (or adding one more): name, join, create
@@ -2334,9 +2379,9 @@ function renderGroup(){
     catch(e){er.textContent=t('gOffline');}finally{busyBtn(cb,false);}};
 }
 async function enterGroup(code,g,total){
-  if(S.gCode&&S.gCode!==code){gDirty=true;try{await gPush();}catch(e){}gStash();}gAdding=false;if(S.gOther)delete S.gOther[code];
+  if(S.gCode&&S.gCode!==code){gDirty=true;gPush().catch(()=>{});gUnwatch();gStash();}gAdding=false;if(S.gOther)delete S.gOther[code];
   S.gCode=code;S.gTotal=total;S.mode='group';gGroup=g;gMembers=[];gMsgs=[];gStatus='in';gPendingCode=null;S.gSeen=Date.now();save();
-  gDirty=true;await gPush();gUnwatch();await gWatch();renderStrip();renderGroup();updateUI();
+  gUnwatch();gDirty=true;gPush().catch(()=>{});renderStrip();renderGroup();updateUI();await gWatch();
   postEvent({ev:'join'},'join-'+(GB?GB.uid:''));
 }
 let gPeriod='today';
@@ -2374,7 +2419,7 @@ function gLive(){
   const sg=el('div','seg');sg.style.marginTop='14px';
   seg(sg,[['today',t('pToday')],['week',t('pWeek')],['month',t('pMonth')]],gPeriod,v=>{gPeriod=v;gLive();});A.append(sg);
   const list=ranked(gPeriod),sumM=list.reduce((a,m)=>a+m.v.m,0),sumB=list.reduce((a,m)=>a+m.v.b,0);
-  const hd=el('div','year');const yb=el('div','yb');yb.append(el('small',null,t('together')),el('b',null,fmt(sumM)),el('small',null,t('yearSub',{n:fmt(sumB)})));hd.append(yb);A.append(hd);
+  {const g=el('div','gtog');g.append(document.createTextNode(t('together')+' '),el('b',null,fmt(sumM)),document.createTextNode(' '+t('malasW')+' · '+fmt(sumB)+' '+t('naam')));A.append(g);}
   const top=list.filter(m=>m.v.b>0).slice(0,3);
   if(top.length===3){const P=el('div','podium');const hs=[84,108,68];
     [1,0,2].forEach((i,k)=>{const m=top[i],c=el('div',i===0?'p1':'');
@@ -2667,7 +2712,7 @@ function fmtTime(t0){const [h,m]=t0.split(':').map(Number);const d=new Date();d.
   return d.toLocaleTimeString(S.lang==='hi'?'hi-IN':'en-IN',{hour:'numeric',minute:'2-digit'});}
 function renderSession(){
   const A=$('#sessArea');if(!A||!gGroup)return;A.innerHTML='';const si=sessInfo(),isCreator=GB&&gGroup.createdBy===GB.uid;
-  const c=el('div','sess'+(si&&si.live?' live':''));c.append(el('h3',null,t('sessT')));
+  const c=el('div','sess'+(si&&si.live?' live':''));
   const st=el('div','st');
   if(!si)st.textContent=t('sessNone');
   else{const mins=Math.max(1,Math.round(si.left/60e3)),left=mins>=60?t('hm',{h:Math.floor(mins/60),m:mins%60}):t('mOnly',{m:mins});
@@ -3692,10 +3737,10 @@ const onNet=()=>{const o=$('#gOff');if(o)o.hidden=navigator.onLine;renderStrip()
 window.addEventListener('online',onNet);window.addEventListener('offline',onNet);
 
 /* ================= v50: agarbatti ka dhuaan ================= */
-Object.assign(T.en,{mLadL:'Lakh',mLadLs:'{n}',mLadT:'Every 10 lakh',mLadTs:'{n}',mLadC:'Crore',mLadCs:'{n}',mNextS:'Next: {m}',moti:'Pearl',kamal:'Kamal gatta',vaijayanti:'Vaijayanti',sona:'Gold',fxKnotL:'Knots between beads',fxKnotS:'A small thread knot between every two beads, like a real mala',fxTwistL:'Twisted thread',fxTwistS:'The thread looks twisted from two colours, like real silk',fxBelL:'Golden vine under the naam',fxBelS:'A thin golden design under the mantra',mfT:'Lettering of the naam',fxTasL:'Golden Meru tassel',fxTasS:'A gold cap and a pearl on the tassel, with gold threads',gAdd:'+ New group',gAllNote:'Your group jap is added to all your groups. Each group has its own chat, members and prayers.',fxT:'Beauty',fxWaveL:'Wave of light',fxWaveS:'A golden light runs along the mala when it completes',fxPolL:'Shining beads',fxPolS:'Beads counted in this mala look polished',
+Object.assign(T.en,{mLadL:'Lakh',mLadLs:'{n}',mLadT:'Every 10 lakh',mLadTs:'{n}',mLadC:'Crore',mLadCs:'{n}',mNextS:'Next: {m}',moti:'Pearl',kamal:'Kamal gatta',vaijayanti:'Vaijayanti',sona:'Gold',fxKnotL:'Knots between beads',fxKnotS:'A small thread knot between every two beads, like a real mala',fxTwistL:'Twisted thread',fxTwistS:'The thread looks twisted from two colours, like real silk',fxBelL:'Golden vine under the naam',fxBelS:'A thin golden design under the mantra',mfT:'Lettering of the naam',fxTasL:'Golden Meru tassel',fxTasS:'A gold cap and a pearl on the tassel, with gold threads',gAdd:'+ New group',gAllNote:'Your group jap is added to all your groups. Each group has its own chat, members and prayers.',sgLook:'Look',sgLookS:'Language, design, night, size, lettering, photo',sgMala:'Mala',sgMalaS:'Beads, thread, knots, tassel, view',sgMalaH:'On the mala',sgScrH:'On the screen',sgDoneH:'When a mala completes',bkCodeT:'Backup code (old way)',nAutoS:'Auto: night mode from 9 pm to 5 am',sgFx:'Beauty',sgFxS:'Ram in the background, smoke, vine, aarti, festivals',sgJap:'Jap and sankalp',sgJapS:'Daily sankalp, Ekadashi, sanyam mode',sgSnd:'Sound and feel',sgSndS:'Background sound, bell, vibration, your voice',sgRem:'Reminders',sgRemS:'Calendar reminder, vachan, notifications',sgBk:'Backup and reset',sgBkS:'Keep your count safe, start again',gsSessS:'Chant together every day at one time',gsSymS:'How you appear while you chant',gsMore:'Name, goal, leave',gsMoreS:'Change your name or the group goal, or leave the group',regOpenI:'📒 Jap register',yearTI:'📈 Year report',stCal:'Calendar',stCalS:'Jap on every day of the month, with vrat days',stPace:'Time and pace',stPaceS:'How long you chant, how long a mala takes',stMore:'More numbers',stMoreS:'Lifetime malas, best day, today by jap',timeDay:'A day (avg)',w6b:'Chant together',w6:'Tap <em>👥</em> to make a group with family or friends; your group jap counts in every group you are in. <em>📊</em> shows your sadhana and the jap meter.',fxT:'Beauty',fxWaveL:'Wave of light',fxWaveS:'A golden light runs along the mala when it completes',fxPolL:'Shining beads',fxPolS:'Beads counted in this mala look polished',
   fxSmkL:'Incense smoke',fxSmkS:'A thin line of smoke rises in the corner',fxRipL:'Ripple under the thumb',fxRipS:'A small golden ring with every bead',fxAkL:'Mantra lights letter by letter',fxAkS:'Light moves across the naam with every bead',
   wn1:'👥 You can now be in more than one group (+ New group). Your group jap counts in all of them',wn2:'📿 4 new beads (Pearl, Kamal gatta, Vaijayanti, Gold), knots between beads, a twisted thread and a golden Meru tassel',wn3:'✍️ Choose the lettering of your naam, with a thin golden vine under it (Settings › Beauty)'});
-Object.assign(T.hi,{mLadL:'लाख',mLadLs:'{n}',mLadT:'हर 10 लाख',mLadTs:'{n}',mLadC:'करोड़',mLadCs:'{n}',mNextS:'अगली सीढ़ी: {m}',moti:'मोती',kamal:'कमल गट्टा',vaijayanti:'वैजयंती',sona:'सोना',fxKnotL:'मनकों के बीच गाँठ',fxKnotS:'असली माला की तरह हर दो मनकों के बीच धागे की छोटी गाँठ',fxTwistL:'बटा हुआ धागा',fxTwistS:'असली रेशम की तरह धागा दो रंगों से बटा हुआ दिखे',fxBelL:'नाम के नीचे सुनहरी बेल',fxBelS:'मंत्र के नीचे पतली सुनहरी नक्काशी',mfT:'नाम की लिखाई',fxTasL:'मेरु का सुनहरा झब्बा',fxTasS:'झब्बे पर सुनहरी टोपी और मोती, बीच में सुनहरे धागे',gAdd:'+ नया समूह',gAllNote:'आपका समूह जप आपके सभी समूहों में जुड़ता है। हर समूह की चैट, सदस्य और प्रार्थना अलग रहती है।',fxT:'सुंदरता',fxWaveL:'रोशनी की लहर',fxWaveS:'माला पूरी होने पर पूरी माला पर सुनहरी रोशनी घूमे',fxPolL:'चमकते मनके',fxPolS:'इस माला में गिने गए मनके चमकदार दिखें',
+Object.assign(T.hi,{mLadL:'लाख',mLadLs:'{n}',mLadT:'हर 10 लाख',mLadTs:'{n}',mLadC:'करोड़',mLadCs:'{n}',mNextS:'अगली सीढ़ी: {m}',moti:'मोती',kamal:'कमल गट्टा',vaijayanti:'वैजयंती',sona:'सोना',fxKnotL:'मनकों के बीच गाँठ',fxKnotS:'असली माला की तरह हर दो मनकों के बीच धागे की छोटी गाँठ',fxTwistL:'बटा हुआ धागा',fxTwistS:'असली रेशम की तरह धागा दो रंगों से बटा हुआ दिखे',fxBelL:'नाम के नीचे सुनहरी बेल',fxBelS:'मंत्र के नीचे पतली सुनहरी नक्काशी',mfT:'नाम की लिखाई',fxTasL:'मेरु का सुनहरा झब्बा',fxTasS:'झब्बे पर सुनहरी टोपी और मोती, बीच में सुनहरे धागे',gAdd:'+ नया समूह',gAllNote:'आपका समूह जप आपके सभी समूहों में जुड़ता है। हर समूह की चैट, सदस्य और प्रार्थना अलग रहती है।',sgLook:'रूप',sgLookS:'भाषा, डिज़ाइन, रात, आकार, लिखाई, फ़ोटो',sgMala:'माला',sgMalaS:'मनके, धागा, गाँठ, झब्बा, दृश्य',sgMalaH:'माला पर',sgScrH:'स्क्रीन पर',sgDoneH:'माला पूरी होने पर',bkCodeT:'बैकअप कोड (पुराना तरीका)',nAutoS:'अपने-आप: रात 9 से सुबह 5 तक रात का मोड',sgFx:'सुंदरता',sgFxS:'पीछे राम, धुआँ, बेल, आरती, त्योहार',sgJap:'जप और संकल्प',sgJapS:'रोज़ का संकल्प, एकादशी, संयम मोड',sgSnd:'ध्वनि और अनुभव',sgSndS:'पृष्ठभूमि ध्वनि, घंटा, कंपन, अपनी आवाज़',sgRem:'याद दिलाना',sgRemS:'कैलेंडर रिमाइंडर, वचन, नोटिफ़िकेशन',sgBk:'बैकअप और रीसेट',sgBkS:'गिनती सुरक्षित रखें, फिर से शुरू करें',gsSessS:'रोज़ एक समय सब साथ जप करें',gsSymS:'जप करते समय आप कैसे दिखते हैं',gsMore:'नाम, लक्ष्य, समूह छोड़ें',gsMoreS:'अपना नाम या समूह का लक्ष्य बदलें, या समूह छोड़ें',regOpenI:'📒 जप रजिस्टर',yearTI:'📈 साल की रिपोर्ट',stCal:'कैलेंडर',stCalS:'महीने के हर दिन का जप, व्रत के दिनों के साथ',stPace:'समय और गति',stPaceS:'कितनी देर जप किया, एक माला में कितना समय',stMore:'और आँकड़े',stMoreS:'कुल माला, सबसे अच्छा दिन, आज जप के हिसाब से',timeDay:'रोज़ औसत',w6b:'साथ मिलकर जप',w6:'<em>👥</em> दबाकर परिवार या दोस्तों के साथ समूह बनाएँ; आपका समूह जप आपके सभी समूहों में जुड़ता है। <em>📊</em> में आपकी साधना और जप मीटर है।',fxT:'सुंदरता',fxWaveL:'रोशनी की लहर',fxWaveS:'माला पूरी होने पर पूरी माला पर सुनहरी रोशनी घूमे',fxPolL:'चमकते मनके',fxPolS:'इस माला में गिने गए मनके चमकदार दिखें',
   fxSmkL:'अगरबत्ती का धुआँ',fxSmkS:'कोने में धुएँ की पतली लकीर धीरे-धीरे उठे',fxRipL:'अँगूठे के नीचे लहर',fxRipS:'हर मनके पर एक छोटा सुनहरा घेरा',fxAkL:'मंत्र अक्षर-अक्षर चमके',fxAkS:'हर मनके पर नाम पर रोशनी अक्षर-दर-अक्षर चले',
   wn1:'👥 अब आप एक से ज़्यादा समूह में रह सकते हैं (+ नया समूह)। आपका समूह जप सब समूहों में जुड़ता है',wn2:'📿 4 नए मनके (मोती, कमल गट्टा, वैजयंती, सोना), मनकों के बीच गाँठ, बटा हुआ धागा और मेरु का सुनहरा झब्बा',wn3:'✍️ अपने नाम की लिखाई चुनें, नीचे पतली सुनहरी बेल के साथ (Settings › सुंदरता)'});
 (()=>{const c=$('#fxSmoke');if(!c)return;const x=c.getContext('2d');let pts=[],last=0,cw=0,ch=0;
@@ -3714,6 +3759,8 @@ Object.assign(T.hi,{mLadL:'लाख',mLadLs:'{n}',mLadT:'हर 10 लाख',m
       x.strokeStyle=`rgba(${gc.map(v=>Math.round(v*.3+190*.7)).join()},${o.toFixed(3)})`;x.lineWidth=1+q.l*.9;x.beginPath();
       x.moveTo(sx+Math.sin(p.a)*p.l*4,top-2-p.y);x.lineTo(sx+Math.sin(q.a)*q.l*4,top-2-q.y);x.stroke();}}
   requestAnimationFrame(fr);})();
+document.querySelectorAll('#shSet details.sg').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;
+  document.querySelectorAll('#shSet details.sg[open]').forEach(o=>{if(o!==d)o.open=false;});setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),60);}));
 /* ================= wiring ================= */
 document.addEventListener('keydown',e=>{
   {const g=e.target;if(g&&(g.tagName==='INPUT'||g.tagName==='TEXTAREA'||g.tagName==='SELECT'||g.isContentEditable))return;}   // typing in a box must never count or undo jap
