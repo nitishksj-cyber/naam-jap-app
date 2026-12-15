@@ -469,7 +469,7 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
 /* ===== premium polish ===== */
 header{padding:12px 16px 0;gap:2px}
 .brand{font-size:20px;letter-spacing:.04em}
-header .icon{width:40px;height:40px;border:none;background:transparent;color:var(--gold);opacity:.85}
+header .icon{width:34px;height:40px;border:none;background:transparent;color:var(--gold);opacity:.85}
 header .icon svg{width:20px;height:20px;stroke-width:1.4}
 header .icon:active{background:rgba(242,184,75,.1)}
 .mantra{background:linear-gradient(180deg,#fff3d6 0%,var(--gold) 70%,#b9822c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -592,6 +592,9 @@ body:not(.atZero) .guruAdd{display:none}
 .nmTile .f{position:absolute;left:0;top:0;bottom:0;width:0;overflow:hidden;background:linear-gradient(#f2b84b,#c98a22);transition:width .25s}
 .nmTile .f .l{color:#2a1408}
 .nmScrim{position:absolute;inset:0;z-index:3}
+header .brand{font-size:18px;letter-spacing:0;gap:6px}
+.wnPill{position:relative;margin-left:2px;padding:3px 8px;border:1px solid rgba(242,184,75,.65);border-radius:12px;background:rgba(242,184,75,.1);color:var(--gold);font:600 11.5px Mukta,sans-serif;white-space:nowrap;flex:none}
+.wnPill.unseen::after{content:'';position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#ff5a3c;border:1.5px solid #1a0e08}
 .gnc .wnl{margin:0 0 9px;text-align:left;font-size:14px;line-height:1.45}
 .guNew[hidden]{display:none}
 .nmPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:42px;width:224px;max-height:62%;z-index:4;display:flex;flex-direction:column;gap:4px;padding:7px;background:#21120a;border:1px solid #c98a22;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6);box-sizing:border-box}
@@ -646,6 +649,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
 <div class="app">
   <header>
     <div class="brand"><i></i><span data-t="brand">नाम जप</span></div>
+    <button class="wnPill" id="wnPill"><span data-t="wnPillL"></span></button>
     <div class="spacer"></div>
     <button class="icon" id="bGroup" data-ta="group"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2c2.3.2 3.9 1.8 4.4 4.3"/></svg></button>
     <button class="icon" id="bVachan" data-ta="pathT"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.8-1.3 5.6-1.3 8 .8 2.4-2.1 5.2-2.1 8-.8V19c-2.8-1.3-5.6-1.3-8 .8-2.4-2.1-5.2-2.1-8-.8z"/><path d="M12 6.3v13.5"/></svg></button>
@@ -2628,9 +2632,9 @@ const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraks
 const SYM_LOCK={};SYM_ORDER.forEach((k,i)=>SYM_LOCK[k]=100000+20000*i);
 const symOpen=k=>!SYM_LOCK[k]||(+S.total||0)>=SYM_LOCK[k];
 const lakhTxt=n=>String(+(n/100000).toFixed(2))+(S.lang==='hi'?' लाख':' lakh');
-Object.assign(T.en,{nmT:'For whom',wnT:'What\'s new',wnOpenL:'✨ What\'s new',wn1:'🔔 Remind group members: tap "Remind" next to a name in the Group list',wn2:'🙏 "For whom" tile under the mala: keep a separate count for each name',wn3:'📏 App size: Small to Extra big, in Settings',wnOk:'OK',wnGo:'🔔 Turn on reminders',pushL:'Reminder notifications',pushS:'Let group members nudge you if today\'s jap is pending',pushOn:'Notifications on 🔔',pushOff:'Notifications off',pushNo:'This phone cannot receive notifications. On iPhone, add the app to Home Screen first.',pushDeny:'Notification permission was not given',pushFail:'Could not turn on notifications',ngBtn:'🔔 Remind',ngSent:'Sent ✓',ngOk:'Reminder sent to {n}',ngFail:'Could not send the reminder',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
+Object.assign(T.en,{nmT:'For whom',wnT:'What\'s new',wnOpenL:'✨ What\'s new',wnPillL:"What's new",wn1:'🔔 Remind group members: tap "Remind" next to a name in the Group list',wn2:'🙏 "For whom" tile under the mala: keep a separate count for each name',wn3:'📏 App size: Small to Extra big, in Settings',wnOk:'OK',wnGo:'🔔 Turn on reminders',pushL:'Reminder notifications',pushS:'Let group members nudge you if today\'s jap is pending',pushOn:'Notifications on 🔔',pushOff:'Notifications off',pushNo:'This phone cannot receive notifications. On iPhone, add the app to Home Screen first.',pushDeny:'Notification permission was not given',pushFail:'Could not turn on notifications',ngBtn:'🔔 Remind',ngSent:'Sent ✓',ngOk:'Reminder sent to {n}',ngFail:'Could not send the reminder',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
   symLock:'Opens at {n} naam jap. You are at {c}.',symNew:'New jyoti unlocked: {s} 🙏'});
-Object.assign(T.hi,{nmT:'किसके लिए',wnT:'नया क्या है',wnOpenL:'✨ नया क्या है',wn1:'🔔 समूह की सूची में नाम के आगे "याद दिलाओ" दबाकर किसी को याद दिलाएँ',wn2:'🙏 माला के नीचे "किसके लिए" tile: हर नाम की अलग गिनती',wn3:'📏 ऐप का आकार: छोटा से बहुत बड़ा, Settings में',wnOk:'ठीक है',wnGo:'🔔 याद दिलाना चालू करें',pushL:'याद दिलाने वाली नोटिफ़िकेशन',pushS:'आज का जप बाकी हो तो समूह के लोग आपको याद दिला सकें',pushOn:'नोटिफ़िकेशन चालू 🔔',pushOff:'नोटिफ़िकेशन बंद',pushNo:'इस फ़ोन में नोटिफ़िकेशन नहीं आ सकती। iPhone में पहले ऐप को Home Screen पर जोड़ें।',pushDeny:'नोटिफ़िकेशन की अनुमति नहीं मिली',pushFail:'नोटिफ़िकेशन चालू नहीं हो सकी',ngBtn:'🔔 याद दिलाओ',ngSent:'भेजा ✓',ngOk:'{n} को याद दिला दिया',ngFail:'याद दिलाना नहीं हो सका',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
+Object.assign(T.hi,{nmT:'किसके लिए',wnT:'नया क्या है',wnOpenL:'✨ नया क्या है',wnPillL:"What's new",wn1:'🔔 समूह की सूची में नाम के आगे "याद दिलाओ" दबाकर किसी को याद दिलाएँ',wn2:'🙏 माला के नीचे "किसके लिए" tile: हर नाम की अलग गिनती',wn3:'📏 ऐप का आकार: छोटा से बहुत बड़ा, Settings में',wnOk:'ठीक है',wnGo:'🔔 याद दिलाना चालू करें',pushL:'याद दिलाने वाली नोटिफ़िकेशन',pushS:'आज का जप बाकी हो तो समूह के लोग आपको याद दिला सकें',pushOn:'नोटिफ़िकेशन चालू 🔔',pushOff:'नोटिफ़िकेशन बंद',pushNo:'इस फ़ोन में नोटिफ़िकेशन नहीं आ सकती। iPhone में पहले ऐप को Home Screen पर जोड़ें।',pushDeny:'नोटिफ़िकेशन की अनुमति नहीं मिली',pushFail:'नोटिफ़िकेशन चालू नहीं हो सकी',ngBtn:'🔔 याद दिलाओ',ngSent:'भेजा ✓',ngOk:'{n} को याद दिला दिया',ngFail:'याद दिलाना नहीं हो सका',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
   symLock:'{n} नाम जप पर खुलेगा। अभी {c} हुए हैं।',symNew:'नई ज्योति खुली: {s} 🙏'});
 // finishes: [light, mid, dark] for the metal or clay
 const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
@@ -3589,10 +3593,11 @@ $('#gStrip').onclick=()=>{if(unread())gTab='chat';openGroup();};
 if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
 setInterval(updateUI,60000);   // roll over to a new day at midnight
 applyTheme();applyLook();renderSound();applyLang();resize();
-if(!S.hideIntro)showIntro();else if(gPendingCode&&!S.gCode)setTimeout(openGroup,300);
 /* one-time "what's new" card */
 const WN='36';
-function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;}
+function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
+function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
+$('#wnPill').onclick=()=>{$('#wnGo').hidden=!!S.push||!('PushManager' in window);$('#wnBox').hidden=false;};
 $('#wnOk').onclick=wnClose;
 $('#wnOpen').onclick=()=>{closeSheets();$('#wnGo').hidden=!!S.push||!('PushManager' in window);$('#wnBox').hidden=false;};
 $('#wnGo').onclick=async()=>{await pushOn();const sw=$('#pushSw');if(sw)sw.checked=!!S.push;wnClose();};
@@ -3600,6 +3605,8 @@ if(!S.hideIntro){S.wn=WN;save();}
 else if(S.wn!==WN){let tries=0;const tick=()=>{if(tries++>12)return;
   if($('#welcome').classList.contains('on')||$('#vachanBox').classList.contains('on')||anyOpen()){setTimeout(tick,2500);return;}
   $('#wnGo').hidden=!!S.push||!('PushManager' in window);$('#wnBox').hidden=false;};setTimeout(tick,2500);}
+wnBar();
+if(!S.hideIntro)showIntro();else if(gPendingCode&&!S.gCode)setTimeout(openGroup,300);
 else if(S.vachanAuto&&S.vachanSeen!==dkey())setTimeout(()=>showVachan(0),500);
 loadVoice();setInterval(sessTick,20000);
 if(S.gCode)gWatch();
