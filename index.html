@@ -294,6 +294,7 @@ body.sz3 .sheet,body.sz3 .wcard{zoom:1.2}
 @keyframes flick{0%{transform:scale(1,1) rotate(-1.5deg)}50%{transform:scale(1.04,.96) rotate(1deg)}100%{transform:scale(.97,1.05) rotate(-.5deg)}}
 .aarti .a1{font:400 clamp(30px,9vw,44px) 'Tiro Devanagari Hindi',serif;color:#ffd994;text-shadow:0 0 30px rgba(255,170,50,.5);margin-top:8px}
 .aarti .a2{font-size:15px;color:#e8d2b4}
+.aarti .a3{font:600 22px Mukta,sans-serif;color:var(--gold);margin:0 0 6px;min-height:0;text-shadow:0 0 18px rgba(255,170,50,.45)}
 /* calendar */
 .calhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
 .calhead div{font:600 17px Mukta,sans-serif;color:var(--ink)}
@@ -593,6 +594,11 @@ body:not(.atZero) .guruAdd{display:none}
 .nmTile .f .l{color:#2a1408}
 .nmScrim{position:absolute;inset:0;z-index:3}
 header .brand{font-size:18px;letter-spacing:0;gap:6px}
+.ramBg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ramBg svg{position:absolute;overflow:visible}
+.ramBg{animation:ramShim 5.5s ease-in-out infinite alternate}
+@keyframes ramShim{0%{opacity:.5}100%{opacity:1}}
+body.focus .ramBg,body.darshan .ramBg{display:none}
 .wnPill{position:relative}
 .wnPill.unseen::after{content:'';position:absolute;right:5px;top:6px;width:9px;height:9px;border-radius:50%;background:#ff5a3c;border:1.5px solid #1a0e08}
 .gnc .wnl{margin:0 0 9px;text-align:left;font-size:14px;line-height:1.45}
@@ -671,6 +677,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <button class="gstrip" id="gStrip" hidden></button>
 
   <div class="stage" id="stage" tabindex="0" data-ta="stageLabel">
+    <div class="ramBg" id="ramBg" aria-hidden="true"></div>
     <canvas id="cv"></canvas>
     <button class="guruAdd" id="guruAdd" hidden><span class="ga1">📷</span><span class="ga2" data-t="guAddT"></span><span class="gax" id="guruAddX" aria-label="×">×</span></button>
     <div class="nmScrim" id="nmScrim" hidden></div>
@@ -717,6 +724,8 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <div class="seg" id="sNight"></div>
   <h3 data-t="sizeT"></h3>
   <div class="seg" id="sSize"></div>
+  <label class="row"><span><span data-t="ramL"></span><small data-t="ramS"></small></span><input type="checkbox" data-k="ram"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="aNmL"></span><small data-t="aNmS"></small></span><input type="checkbox" data-k="aartiNm"><i class="sw"></i></label>
   <label class="row"><span><span data-t="aartiL"></span><small data-t="aartiS"></small></span><input type="checkbox" data-k="aarti"><i class="sw"></i></label>
   <label class="row"><span><span data-t="festL"></span><small data-t="festS"></small></span><input type="checkbox" data-k="fest"><i class="sw"></i></label>
   <h3 data-t="ekT"></h3>
@@ -868,6 +877,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
 </section>
 
 <div class="aarti" id="aarti" aria-live="polite">
+  <div class="a3" id="aarti3"></div>
   <svg class="diya" viewBox="0 0 200 220" aria-hidden="true">
     <defs><radialGradient id="aGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
     <radialGradient id="aFlame" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd04a"/><stop offset=".8" stop-color="#ff7a12"/><stop offset="1" stop-color="#ff4d00" stop-opacity="0"/></radialGradient>
@@ -1118,7 +1128,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1436,6 +1446,7 @@ function resize(){
   if(S.view==='full'){fitFull();cnt.classList.add('c3');}
   else{const r=beadR();buildSprites(r);cnt.classList.remove('c3');cnt.style.left=(W*.4+r*2.7)+'px';cnt.style.top='50%';}
   try{guruApply();}catch(e){}
+  try{ramBg(true);}catch(e){}
   draw();
 }
 function draw(){if(S.view==='full')drawFull();else drawClose();}
@@ -1472,7 +1483,7 @@ function layGuru(){const g=$('#guru');if(!g)return;try{guruAddVis();}catch(e){}
     fw=Math.min(zone*.94,dz?300:230);if(fw*GAR>H*.56)fw=H*.56/GAR;fw=Math.round(fw);fh=Math.round(fw*GAR);top=dz?(H-fh)/2:(H-fh-fw*.42)/2;if(document.body.classList.contains('hasGuru'))cnt.style.left=fx+'px';}
   fn=Math.round(Math.max(34,Math.min(64,fw*.34)));
   for(const el of [g,a]){if(!el)continue;el.style.width=fw+'px';el.style.height=fh+'px';el.style.left=fx+'px';el.style.top=(top+fh/2)+'px';}
-  r.setProperty('--guN',fn+'px');r.setProperty('--guT',(top+fh+6)+'px');
+  r.setProperty('--guN',fn+'px');r.setProperty('--guT',(top+fh+Math.round(10+fw*.07))+'px');
   if(S.view==='full'&&(document.body.classList.contains('hasGuru')||document.body.classList.contains('guAddOn')))cnt.style.left=fx+'px';else if(S.view==='full')cnt.style.left=CAM.cx+'px';
   if(!g.hidden){guruRing();guruPlace();}}
 function fitFull(){
@@ -1638,6 +1649,24 @@ function count(){
   }
   anuCheck();save();updateUI();kick();return true;
 }
+let ramFz=1,ramM=-1,ramK=0,ramP=-1,ramS0=0;
+function hal(i,b){let f=1,r=0;i++;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;}
+const RAMPATH='M87 -636H459Q506 -636 506.0 -612.0Q506 -588 459 -588H364Q396 -553 396 -492Q396 -386 325.5 -314.0Q255 -242 148 -242H141Q192 -158 205.0 -140.5Q218 -123 250 -84Q316 -5 316 7Q316 24 300.0 24.0Q284 24 243.0 -21.0Q202 -66 167.0 -113.0Q132 -160 101 -212Q57 -287 57 -308V-309Q57 -312 58 -314Q62 -331 72 -331Q84 -331 103.5 -310.5Q123 -290 146 -290Q232 -290 287.0 -347.0Q342 -404 342 -485Q342 -532 324.5 -554.0Q307 -576 268.5 -576.0Q230 -576 211.5 -555.5Q193 -535 183.0 -535.0Q173 -535 161.5 -543.5Q150 -552 150.0 -562.5Q150 -573 167 -588H87Q40 -588 40.0 -612.0Q40 -636 87 -636ZM457 -636H754Q801 -636 801.0 -612.0Q801 -588 754 -588H636Q630 -539 568.5 -275.5Q507 -12 492 -12Q486 -12 475.0 -21.5Q464 -31 464.0 -38.5Q464 -46 473.0 -86.5Q482 -127 498.0 -197.0Q514 -267 547.0 -426.0Q580 -585 581 -588H457Q410 -588 410.0 -612.0Q410 -636 457 -636ZM758 -636H1398Q1445 -636 1445.0 -612.0Q1445 -588 1398 -588H1279Q1273 -539 1211.5 -275.5Q1150 -12 1135 -12Q1129 -12 1118.0 -21.5Q1107 -31 1107.0 -38.5Q1107 -46 1116.0 -86.5Q1125 -127 1141 -197Q1153 -250 1179 -370Q1119 -354 940 -326Q904 -107 810 -107Q765 -107 724.0 -159.0Q683 -211 683.0 -255.5Q683 -300 738.5 -324.0Q794 -348 893 -364Q903 -447 904.0 -508.5Q905 -570 907 -588H758Q711 -588 711.0 -612.0Q711 -636 758 -636ZM809 -151Q862 -151 887 -318Q812 -305 772.5 -289.5Q733 -274 733.0 -246.0Q733 -218 759.0 -184.5Q785 -151 809 -151ZM957 -588V-581Q957 -466 946 -372Q1069 -392 1125.5 -403.0Q1182 -414 1188 -415Q1216 -545 1224 -588Z';
+function ramAvoid(box){const B=box.getBoundingClientRect(),out=[];
+  ['#guru','#count','#nmTile','#guruAdd','#bExit'].forEach(q=>{const e=$(q);if(!e||e.hidden)return;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;
+    const pd=q==='#guru'?26:10;out.push([r.left-B.left-pd,r.top-B.top-pd,r.right-B.left+pd,r.bottom-B.top+pd]);});return out;}
+function ramSet(e,p){e.style.clipPath='inset(0 '+((1-Math.max(0,Math.min(1,p)))*100).toFixed(1)+'% 0 0)';}
+function ramBg(force){const box=$('#ramBg');if(!box)return;const on=S.ram!==false,m=on?(today().m||0):0;
+  const p=on?Math.min(1,(S.n||0)/BEADS):0;
+  if(m!==ramM||force||ramM<0){box.textContent='';ramK=0;ramM=m;ramP=-1;
+    if(on){const W=box.clientWidth||390,H=box.clientHeight||600,av=[];let j=0,ok=[];const need=Math.min(300,m+1),fz=Math.max(.38,Math.min(1,Math.sqrt(70/need)));ramFz=fz;
+      while(ok.length<need&&j<need*14+60){const w=Math.round((24+hal(j+3,5)*14)*fz),h=w*.6,x=hal(j,2)*(W-w*1.3),y=hal(j,3)*(H-h*1.6);j++;
+        if(av.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]))continue;ok.push([x,y,w,j]);}
+      box.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><path id="ramP" d="'+RAMPATH+'"/></defs></svg>');
+      ramS0=Math.max(0,m-299);for(let i=ramS0;i<=m;i++){const q=ok[i%ok.length],ii=i;{const sw=Math.round(2.4/q[2]*1380);let h='<svg viewBox="-40 -740 1380 840" width="'+q[2]+'" height="'+(q[2]*840/1380).toFixed(1)+'" style="left:'+(q[0]/W*100).toFixed(1)+'%;top:'+(q[1]/H*100).toFixed(1)+'%;transform:rotate('+Math.round((hal(q[3],7)-.5)*20)+'deg)"><use href="#ramP" fill="none" stroke-width="'+sw+'" style="stroke:var(--gold);opacity:.16"/><use href="#ramP" style="fill:var(--gold);opacity:'+(.35+.4*ramFz).toFixed(2)+'"/></svg>';
+        box.insertAdjacentHTML('beforeend',h);ramSet(box.lastChild,ii<m?1:p);}}}}
+  else if(p!==ramP&&on){const e=box.children[m-ramS0+1];if(e)ramSet(e,p);}
+  ramP=p;}
 function turnAtMeru(){S.n=0;S.turned=!S.turned;target=POS();busy=false;save();updateUI();kick();
   const p=pending;pending=0;for(let i=0;i<p;i++)count();}
 function undo(){
@@ -1651,7 +1680,8 @@ function undo(){
 function nmDay(){if(!S.nd||S.nd.d!==dkey())S.nd={d:dkey(),c:{}};return S.nd.c;}
 function nmSel(){return (S.nm||[]).find(p=>p.i===S.ns)||null;}
 function nmTg(p){return BEADS*Math.max(1,p.t||1);}
-function nmBump(k){const p=nmSel();if(!p)return;const c=nmDay(),was=c[p.i]||0,tg=nmTg(p);c[p.i]=Math.max(0,was+k);
+let nmLastN='';
+function nmBump(k){const p=nmSel();nmLastN=p?p.n:'';if(!p)return;const c=nmDay(),was=c[p.i]||0,tg=nmTg(p);c[p.i]=Math.max(0,was+k);
   if(k>0&&was<tg&&c[p.i]>=tg){const dl=S.n>=BEADS?3300:400;let nx=null;
     if(S.nmAuto!==false){const L=S.nm,at=L.findIndex(q=>q.i===p.i);for(let o=1;o<L.length;o++){const q=L[(at+o)%L.length];if((c[q.i]||0)<nmTg(q)){nx=q;break;}}
       if(nx)S.ns=nx.i;else if(L.every(q=>(c[q.i]||0)>=nmTg(q)))S.ns=null;}
@@ -1679,7 +1709,7 @@ $('#nmAddB').addEventListener('click',e=>{e.stopPropagation();nmAdd();});
 $('#nmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nmAdd();}});
 function symCheck(){const op=SYMS.filter(symOpen);if(!Array.isArray(S.symSeen)){S.symSeen=op;save();return;}
   const nw=op.filter(k=>!S.symSeen.includes(k));if(nw.length){S.symSeen=op;save();toast(t('symNew',{s:nw.map(k=>t('sym_'+k)).join(' · ')}),'',3200);}}
-function updateUI(){try{symCheck();}catch(e){}try{nmRender();}catch(e){}document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
+function updateUI(){try{symCheck();}catch(e){}try{ramBg();}catch(e){}try{nmRender();}catch(e){}document.body.classList.toggle('atZero',S.n===0);try{if(S.view!=='full'&&document.body.classList.contains('hasGuru'))guruRing();}catch(e){}
   const td=today(),st=streak();
   $('#n').textContent=S.n;
   $('#of').textContent=S.n>=BEADS?t('malaDone'):t('of',{m:td.m+1});
@@ -1763,7 +1793,7 @@ function petals(N){
 }
 let aartiTm=null;
 function showAarti(m){
-  const A=$('#aarti');$('#aarti1').textContent=t('tMala',{m}).replace('🙏 ','');$('#aarti2').textContent=S.lastMala?t('paceIn',{d:fmtDur(S.lastMala)}):fmt(m*108)+' '+t('naam')+' · '+curMantra().dev.split('\n')[0];
+  const A=$('#aarti');$('#aarti3').textContent=(S.aartiNm!==false&&S.gName)?S.gName+' के राम 🙏':'';$('#aarti1').textContent=t('tMala',{m}).replace('🙏 ','');$('#aarti2').textContent=S.lastMala?t('paceIn',{d:fmtDur(S.lastMala)}):fmt(m*108)+' '+t('naam')+' · '+curMantra().dev.split('\n')[0];
   A.classList.add('on');petals(36);clearTimeout(aartiTm);aartiTm=setTimeout(()=>A.classList.remove('on'),2700);
 }
 $('#aarti').addEventListener('pointerdown',e=>{e.preventDefault();clearTimeout(aartiTm);$('#aarti').classList.remove('on');});
@@ -2632,9 +2662,9 @@ const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraks
 const SYM_LOCK={};SYM_ORDER.forEach((k,i)=>SYM_LOCK[k]=100000+20000*i);
 const symOpen=k=>!SYM_LOCK[k]||(+S.total||0)>=SYM_LOCK[k];
 const lakhTxt=n=>String(+(n/100000).toFixed(2))+(S.lang==='hi'?' लाख':' lakh');
-Object.assign(T.en,{nmT:'For whom',wnT:'What\'s new',wnOpenL:'✨ What\'s new',wnPillL:"What's new",wn1:'🔔 Remind group members: tap "Remind" next to a name in the Group list',wn2:'🙏 "For whom" tile under the mala: keep a separate count for each name',wn3:'📏 App size: Small to Extra big, in Settings',wnOk:'OK',wnGo:'🔔 Turn on reminders',pushL:'Reminder notifications',pushS:'Let group members nudge you if today\'s jap is pending',pushOn:'Notifications on 🔔',pushOff:'Notifications off',pushNo:'This phone cannot receive notifications. On iPhone, add the app to Home Screen first.',pushDeny:'Notification permission was not given',pushFail:'Could not turn on notifications',ngBtn:'🔔 Remind',ngSent:'Sent ✓',ngOk:'Reminder sent to {n}',ngFail:'Could not send the reminder',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
+Object.assign(T.en,{aNm:'Ram for {n} 🙏',aNmL:'My name on mala complete',aNmS:'Shows your name with "के राम" on the aarti screen',ramL:'Ram in the background',ramS:'A handwritten Ram is added behind the mala with every mala today (up to 300 shown)',nmT:'For whom',wnT:'What\'s new',wnOpenL:'✨ What\'s new',wnPillL:"What's new",wn1:'🔔 Remind group members: tap "Remind" next to a name in the Group list',wn2:'🙏 "For whom" tile under the mala: keep a separate count for each name',wn3:'📏 App size: Small to Extra big, in Settings',wnOk:'OK',wnGo:'🔔 Turn on reminders',pushL:'Reminder notifications',pushS:'Let group members nudge you if today\'s jap is pending',pushOn:'Notifications on 🔔',pushOff:'Notifications off',pushNo:'This phone cannot receive notifications. On iPhone, add the app to Home Screen first.',pushDeny:'Notification permission was not given',pushFail:'Could not turn on notifications',ngBtn:'🔔 Remind',ngSent:'Sent ✓',ngOk:'Reminder sent to {n}',ngFail:'Could not send the reminder',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
   symLock:'Opens at {n} naam jap. You are at {c}.',symNew:'New jyoti unlocked: {s} 🙏'});
-Object.assign(T.hi,{nmT:'किसके लिए',wnT:'नया क्या है',wnOpenL:'✨ नया क्या है',wnPillL:"What's new",wn1:'🔔 समूह की सूची में नाम के आगे "याद दिलाओ" दबाकर किसी को याद दिलाएँ',wn2:'🙏 माला के नीचे "किसके लिए" tile: हर नाम की अलग गिनती',wn3:'📏 ऐप का आकार: छोटा से बहुत बड़ा, Settings में',wnOk:'ठीक है',wnGo:'🔔 याद दिलाना चालू करें',pushL:'याद दिलाने वाली नोटिफ़िकेशन',pushS:'आज का जप बाकी हो तो समूह के लोग आपको याद दिला सकें',pushOn:'नोटिफ़िकेशन चालू 🔔',pushOff:'नोटिफ़िकेशन बंद',pushNo:'इस फ़ोन में नोटिफ़िकेशन नहीं आ सकती। iPhone में पहले ऐप को Home Screen पर जोड़ें।',pushDeny:'नोटिफ़िकेशन की अनुमति नहीं मिली',pushFail:'नोटिफ़िकेशन चालू नहीं हो सकी',ngBtn:'🔔 याद दिलाओ',ngSent:'भेजा ✓',ngOk:'{n} को याद दिला दिया',ngFail:'याद दिलाना नहीं हो सका',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
+Object.assign(T.hi,{aNm:'{n} के राम 🙏',aNmL:'माला पूरी होने पर मेरा नाम',aNmS:'आरती वाली स्क्रीन पर "आपका नाम के राम" दिखे',ramL:'पीछे राम',ramS:'आज की हर माला पर माला के पीछे एक छोटा हल्का राम जुड़ता जाए',nmT:'किसके लिए',wnT:'नया क्या है',wnOpenL:'✨ नया क्या है',wnPillL:"What's new",wn1:'🔔 समूह की सूची में नाम के आगे "याद दिलाओ" दबाकर किसी को याद दिलाएँ',wn2:'🙏 माला के नीचे "किसके लिए" tile: हर नाम की अलग गिनती',wn3:'📏 ऐप का आकार: छोटा से बहुत बड़ा, Settings में',wnOk:'ठीक है',wnGo:'🔔 याद दिलाना चालू करें',pushL:'याद दिलाने वाली नोटिफ़िकेशन',pushS:'आज का जप बाकी हो तो समूह के लोग आपको याद दिला सकें',pushOn:'नोटिफ़िकेशन चालू 🔔',pushOff:'नोटिफ़िकेशन बंद',pushNo:'इस फ़ोन में नोटिफ़िकेशन नहीं आ सकती। iPhone में पहले ऐप को Home Screen पर जोड़ें।',pushDeny:'नोटिफ़िकेशन की अनुमति नहीं मिली',pushFail:'नोटिफ़िकेशन चालू नहीं हो सकी',ngBtn:'🔔 याद दिलाओ',ngSent:'भेजा ✓',ngOk:'{n} को याद दिला दिया',ngFail:'याद दिलाना नहीं हो सका',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
   symLock:'{n} नाम जप पर खुलेगा। अभी {c} हुए हैं।',symNew:'नई ज्योति खुली: {s} 🙏'});
 // finishes: [light, mid, dark] for the metal or clay
 const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
