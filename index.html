@@ -556,6 +556,13 @@ body.sheeton .fl,body.sheeton .live,body.sheeton #decor *{animation-play-state:p
 .jrow small{font-size:11.5px;color:var(--muted)}
 .jrow.done .jr1 span,.jrow.done small{color:var(--accent)}
 .jtip{margin:8px 0 0;text-align:center}
+.jlad h4{font:500 12.5px Mukta,sans-serif;color:var(--muted);margin:12px 0 6px;display:flex;justify-content:space-between}
+.jlad h4 b{color:var(--gold);font-weight:600}
+.jdots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.jdots.n9{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.jdots.n9 span{font-size:14px}
+.jdots span{height:32px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font:600 15px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--muted)}
+.jdots span.d{background:linear-gradient(180deg,var(--btn1),var(--btn2));color:var(--btnInk);border-color:transparent}
+.jdots span.c{border:1.5px solid var(--gold);color:var(--gold);background:linear-gradient(90deg,rgba(242,184,75,.32) var(--p),transparent var(--p))}
 .guru{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
 .guru .gf{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(242,184,75,.55),0 0 30px rgba(255,180,80,.3);background:#2a1408}
 .guru img,.guEd .gfr img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;user-select:none;-webkit-user-drag:none}
@@ -642,6 +649,11 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
 .regTbl tr.vr td{background:rgba(242,140,40,.08)}
 .regTbl tr.z td{opacity:.55}
 #shReg .calhead button:disabled{opacity:.3}
+#fxSmoke{position:absolute;left:2px;bottom:0;width:70px;height:240px;pointer-events:none;z-index:0}
+body.focus #fxSmoke{display:none}
+.mantra .ak{--akG:#fff3d6}body.t-ganga .mantra .ak{--akG:#d4570a}
+.mantra.sweep .ak{animation:akG .42s ease-out both}
+@keyframes akG{40%{color:var(--akG);-webkit-text-fill-color:var(--akG)}}
 
 </style>
 </head>
@@ -674,6 +686,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
 
   <div class="stage" id="stage" tabindex="0" data-ta="stageLabel">
     <div class="ramBg" id="ramBg" aria-hidden="true"></div>
+    <canvas id="fxSmoke" aria-hidden="true"></canvas>
     <canvas id="cv"></canvas>
     <button class="guruAdd" id="guruAdd" hidden><span class="ga1">📷</span><span class="ga2" data-t="guAddT"></span><span class="gax" id="guruAddX" aria-label="×">×</span></button>
     <div class="nmScrim" id="nmScrim" hidden></div>
@@ -722,6 +735,12 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <div class="seg" id="sSize"></div>
   <label class="row"><span><span data-t="ramL"></span><small data-t="ramS"></small></span><input type="checkbox" data-k="ram"><i class="sw"></i></label>
   <label class="row"><span><span data-t="aNmL"></span><small data-t="aNmS"></small></span><input type="checkbox" data-k="aartiNm"><i class="sw"></i></label>
+  <h3 data-t="fxT"></h3>
+  <label class="row"><span><span data-t="fxWaveL"></span><small data-t="fxWaveS"></small></span><input type="checkbox" data-k="fxWave"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxPolL"></span><small data-t="fxPolS"></small></span><input type="checkbox" data-k="fxPol"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxSmkL"></span><small data-t="fxSmkS"></small></span><input type="checkbox" data-k="fxSmk"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxRipL"></span><small data-t="fxRipS"></small></span><input type="checkbox" data-k="fxRip"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxAkL"></span><small data-t="fxAkS"></small></span><input type="checkbox" data-k="fxAk"><i class="sw"></i></label>
   <label class="row"><span><span data-t="aartiL"></span><small data-t="aartiS"></small></span><input type="checkbox" data-k="aarti"><i class="sw"></i></label>
   <label class="row"><span><span data-t="festL"></span><small data-t="festS"></small></span><input type="checkbox" data-k="fest"><i class="sw"></i></label>
   <h3 data-t="ekT"></h3>
@@ -1124,7 +1143,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1508,6 +1527,20 @@ function fitFull(){
 }
 const mix=(c,f)=>c.map((v,i)=>Math.round(v*(1-f)+FOG[i]*f)).join();
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
+/* v50: roshni ki lehar, chamakdaar manke, anguthe ki lehar */
+let fxWaveT=0;const fxRips=[];
+const fxWaveOn=()=>fxWaveT&&performance.now()-fxWaveT<1300;
+const fxRipOn=()=>fxRips.length&&performance.now()-fxRips[fxRips.length-1]<650;
+function fxStartWave(){if(S.fxWave===false)return;const d=(S.aarti&&!isFocus())?2750:350;setTimeout(()=>{fxWaveT=performance.now();kick();},d);}
+function fxBead(px,py,rad,k){
+  if(S.fxPol!==false&&(S.turned?k>=s:k<s)){ctx.fillStyle='rgba(255,190,110,.16)';ctx.beginPath();ctx.arc(px,py,rad*.95,0,7);ctx.fill();
+    ctx.fillStyle='rgba(255,250,235,.5)';ctx.beginPath();ctx.ellipse(px-rad*.38,py-rad*.45,rad*.2,rad*.12,-.6,0,7);ctx.fill();}
+  if(fxWaveOn()){const w=(performance.now()-fxWaveT)/1100*1.25-.1,l=Math.max(0,1-Math.abs(k/BEADS-w)*9);
+    if(l>.01){ctx.fillStyle=`rgba(255,215,120,${(l*.75).toFixed(3)})`;ctx.beginPath();ctx.arc(px,py,rad,0,7);ctx.fill();
+      ctx.fillStyle=`rgba(255,190,80,${(l*.18).toFixed(3)})`;ctx.beginPath();ctx.arc(px,py,rad*2.1,0,7);ctx.fill();}}}
+function fxRipDraw(x0,y0,k0){if(S.fxRip===false)return;const now=performance.now();
+  while(fxRips.length&&now-fxRips[0]>650)fxRips.shift();
+  fxRips.forEach(t0=>{const q=(now-t0)/650;ctx.strokeStyle=`rgba(${GLOW},${((1-q)*.75).toFixed(3)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x0,y0,k0*(1.3+q*3),0,7);ctx.stroke();});}
 function drawFull(){
   if(!CAM)fitFull();
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
@@ -1541,7 +1574,9 @@ function drawFull(){
     ctx.save();ctx.translate(P[0],P[1]);ctx.rotate(ang+(((it.k||0)*1.7)%0.6-.3)*.4);
     ctx.drawImage(spr.c,-spr.C*sc,-spr.C*sc,spr.C*2*sc,spr.C*2*sc);ctx.restore();
     if(fg>.01){ctx.fillStyle=`rgba(${FOG.join()},${fg})`;ctx.beginPath();ctx.arc(P[0],P[1],rad*.99,0,7);ctx.fill();}
+    if(it.t===1)fxBead(P[0],P[1],rad,it.k);
   }
+  fxRipDraw(th.x,th.y,th.k);
   if(!busy){const dd=DIR(),nx=-th.uy,ny=th.ux,cxp=W/2-th.x,cyp=H/2-th.y;let sg=(nx*cxp+ny*cyp)>0?-1:1;
     const off=th.k*3.2;if(th.x+nx*sg*off>W-th.k*1.2||th.x+nx*sg*off<th.k*1.2)sg=-sg;   // keep the arrows on screen
     const bx=th.x+nx*sg*off,by=th.y+ny*sg*off,ux=th.ux*dd,uy=th.uy*dd,w=th.k*.5;
@@ -1585,13 +1620,15 @@ function drawClose(){
   const put=(spr,p,R,k)=>{const [x,y,th]=P(p),dy=y-cy;if(Math.abs(dy)>half+spr.C)return;
     const q=Math.min(1,Math.abs(dy)/half),sc=(1-.22*q*q)*(R/spr.R);
     ctx.save();ctx.globalAlpha=fade(dy);ctx.translate(x,y);ctx.rotate(th+(((k||0)*1.7)%0.6-.3)*.4);
-    ctx.drawImage(spr.c,-spr.C*sc,-spr.C*sc,spr.C*2*sc,spr.C*2*sc);ctx.restore();};
+    ctx.drawImage(spr.c,-spr.C*sc,-spr.C*sc,spr.C*2*sc,spr.C*2*sc);ctx.restore();
+    if(k!=null){ctx.save();ctx.globalAlpha=fade(dy);fxBead(x,y,R*(1-.22*q*q),k);ctx.restore();}};
   const tasAt=(p,dir)=>{const [x,y]=P(p);if(Math.abs(y-cy)>half+r*5)return;ctx.save();ctx.globalAlpha=fade(y-cy);
     if(dir<0){ctx.translate(x,y);ctx.scale(1,-1);ctx.translate(-x,-y);}drawTassel(x,y,gr,0,0);ctx.restore();};
   tasAt(pBot,1);tasAt(pTop,-1);
   const vis=Math.ceil(half/sp)+3,fs=Math.floor(s);
   for(let k=Math.max(0,fs-vis);k<=Math.min(BEADS-1,fs+vis);k++)put(sprites.v[k%6],f(s-k),r*SIZE[k],k);
   put(sprites.g,pBot,gr);put(sprites.g,pTop,gr);
+  fxRipDraw(gx,cy,r);
 }
 
 /* ---------- animation loop ---------- */
@@ -1607,14 +1644,17 @@ function loop(now){
       tas.va+=(-55*tas.a-4.5*tas.va-Math.max(-4000,Math.min(4000,ax))*.0035)*dt;tas.a=Math.max(-.7,Math.min(.7,tas.a+tas.va*dt));}
     tas.px=CAM.gx;
   }
-  const still=Math.abs(target-s)<.001&&Math.abs(v)<.001&&glow<=0&&!drag&&Math.abs(tas.a)<.003&&Math.abs(tas.va)<.02;
+  const still=Math.abs(target-s)<.001&&Math.abs(v)<.001&&glow<=0&&!drag&&Math.abs(tas.a)<.003&&Math.abs(tas.va)<.02&&!fxWaveOn()&&!fxRipOn();
   if(still){s=target;v=0;tas.a=0;tas.va=0;tas.px=null;tas.vx=0;draw();running=false;return;}
   requestAnimationFrame(loop);
 }
 
 /* ================= counting ================= */
 const mantraEl=$('#mantra');
-function pulse(){mantraEl.classList.remove('pulse');void mantraEl.offsetWidth;mantraEl.classList.add('pulse');}
+function pulse(){const ak=mantraEl.querySelectorAll('.ak');
+  if(S.fxAk!==false&&ak.length){const st=Math.min(70,520/ak.length);ak.forEach((e,i)=>e.style.animationDelay=Math.round(i*st)+'ms');
+    mantraEl.classList.remove('sweep');void mantraEl.offsetWidth;mantraEl.classList.add('sweep');return;}
+  mantraEl.classList.remove('pulse');void mantraEl.offsetWidth;mantraEl.classList.add('pulse');}
 let firstTouch=true;
 function count(){
   if(firstTouch){firstTouch=false;wake();}
@@ -1629,13 +1669,13 @@ function count(){
   let jt=0;if(S.mt&&S.mt.last){const gap=now-S.mt.last;if(gap<20000){S.mt.acc+=gap;S.mt.n++;jt=gap;}}   // pauses over 20 s are not counted as jap time
   S.mt=S.mt||{acc:0,n:0,last:0};S.mt.last=now;
   S.n++;target=POS();glow=1;S.total++;try{nmBump(1);}catch(e){}const td=today();td.b++;if(td.b===1)td.tf=1;if(jt)td.tt=Math.round(((+td.tt||0)+jt/1000)*10)/10;td[mk+'b']=(+td[mk+'b']||0)+1;if(mk==='g')gMark(1);
-  click();playVoice();pulse();
+  click();playVoice();pulse();if(S.fxRip!==false){fxRips.push(performance.now());}
   if(S.n%27===0&&S.n<BEADS&&S.marks){setTimeout(chime,60);buzz([18,70,18]);}else buzz(14);
   if(S.n>=BEADS){
     S.malas++;td.m++;td[mk+'m']=(+td[mk+'m']||0)+1;busy=true;
     if(S.mt.n>=60){const sec=S.mt.acc/S.mt.n*BEADS/1000;td.ts=(+td.ts||0)+sec;td.tc=(+td.tc||0)+1;S.lastMala=sec;}else S.lastMala=0;
     S.mt={acc:0,n:0,last:0};
-    bell();buzz([70,60,170]);
+    bell();buzz([70,60,170]);fxStartWave();
     setTimeout(()=>say(`${td.m} माला पूर्ण`),1600);
     toast(t('tMala',{m:td.m}),t('tMalaS',{d:t(S.turned?'down':'up')}),3000);
     if(S.aarti&&!isFocus())showAarti(td.m);
@@ -1717,6 +1757,8 @@ const SPK_OFF='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.
 function renderSound(){const b=$('#bSound');b.innerHTML=S.sound?SPK_ON:SPK_OFF;b.classList.toggle('off',!S.sound);}
 function renderMantra(){
   const m=curMantra();mantraEl.textContent=m.dev;mantraEl.classList.toggle('long',m.dev.length>22);
+  try{if(window.Intl&&Intl.Segmenter){mantraEl.textContent='';const sg=new Intl.Segmenter('hi',{granularity:'grapheme'});
+    for(const {segment:g} of sg.segment(m.dev)){if(/\s/.test(g)){mantraEl.append(g);continue;}const e=document.createElement('span');e.className='ak';e.textContent=g;mantraEl.append(e);}}}catch(e){mantraEl.textContent=m.dev;}
   $('#translit').textContent=m.tr;
 }
 const THEMES={
@@ -1872,28 +1914,36 @@ $('#bkRestore').onclick=()=>{
 $('#bkTxt').addEventListener('keydown',e=>e.stopPropagation());
 
 /* ---- jap meter: 1 lakh, 1 crore, 14 crore, with dates at the recent pace ---- */
-const MILES=[[1e5,'m1L'],[1e7,'m1Cr'],[14e7,'m14Cr']];
+/* v50 jap meter: 1–9 lakh, 10–90 lakh, 1–14 crore — 32 seedhiyan */
+const JSTEPS=[...Array.from({length:9},(_,i)=>(i+1)*1e5),...Array.from({length:9},(_,i)=>(i+1)*1e6),...Array.from({length:14},(_,i)=>(i+1)*1e7)];
+const jLbl=n=>n>=1e7?(n/1e7)+(S.lang==='hi'?' करोड़':' crore'):(n/1e5)+(S.lang==='hi'?' लाख':' lakh');
 function japRate(){let s=0;const d=new Date();for(let i=0;i<30;i++){const h=S.hist[dkey(d)];s+=h?(+h.b||0):0;d.setDate(d.getDate()-1);}return s/30;}
 function etaText(left,rate){if(!rate)return t('mNoRate');const days=Math.ceil(left/rate);if(days>36500)return t('mYears',{n:'100+'});
   const d=new Date();d.setDate(d.getDate()+days);const when=d.toLocaleDateString(loc(),{month:'long',year:'numeric'});
   const y=days/365;return when+' · '+(y>=1?t('mYears',{n:y<10?y.toFixed(1).replace('.0',''):Math.round(y)}):t('mDays',{n:days}));}
-function japMeter(){
-  const tot=+S.total||0,rate=japRate(),W=el('div','jmeter');W.append(el('h3',null,t('mT')));
-  const nx=MILES.find(m=>tot<m[0])||MILES[MILES.length-1],pct=Math.min(1,tot/nx[0]);
-  // gauge for the next milestone
+const jPct=p=>p*100<1?(p*100).toFixed(2):(p*100).toFixed(1).replace('.0','');
+function japMeter(tot){
+  tot=tot!=null?tot:(+S.total||0);const rate=japRate(),W=el('div','jmeter');W.append(el('h3',null,t('mT')));
+  const i=JSTEPS.findIndex(m=>tot<m),all=i<0,nx=all?JSTEPS[JSTEPS.length-1]:JSTEPS[i],pv=all||i===0?0:JSTEPS[i-1],pct=all?1:Math.min(1,(tot-pv)/(nx-pv));
   const R0=80,cx=100,cy=96,a=Math.PI*(1-pct),ex=cx+R0*Math.cos(a),ey=cy-R0*Math.sin(a);
   const g=el('div','jgauge');g.innerHTML=`<svg viewBox="0 0 200 108"><defs><linearGradient id="jmg" x1="0" x2="1"><stop offset="0" stop-color="#e8962a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs>
     <path d="M20 96A80 80 0 0 1 180 96" fill="none" stroke="rgba(242,184,75,.16)" stroke-width="14" stroke-linecap="round"/>
     ${pct>0.002?`<path d="M20 96A80 80 0 0 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="url(#jmg)" stroke-width="14" stroke-linecap="round"/>`:''}
     ${[0,.25,.5,.75,1].map(f=>{const b=Math.PI*(1-f);return`<path d="M${(cx+66*Math.cos(b)).toFixed(1)} ${(cy-66*Math.sin(b)).toFixed(1)}L${(cx+60*Math.cos(b)).toFixed(1)} ${(cy-60*Math.sin(b)).toFixed(1)}" stroke="rgba(242,184,75,.5)" stroke-width="1.5"/>`;}).join('')}
     <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" fill="#fff6dc"/></svg>`;
-  const c=el('div','jgc');c.append(el('b',null,(pct*100<1?(pct*100).toFixed(2):(pct*100).toFixed(1).replace('.0',''))+'%'),el('small',null,t('mOf',{m:t(nx[1])})));g.append(c);W.append(g);
+  const c=el('div','jgc');c.append(el('b',null,jPct(pct)+'%'),el('small',null,all?t('mDoneS'):(pv?jLbl(pv)+' → ':'')+jLbl(nx)));g.append(c);W.append(g);
   W.append(el('p','jnow',fmt(tot)+' '+t('naam')+' · '+t('mRate',{n:fmt(Math.round(rate))})));
-  MILES.forEach(([n,k])=>{const done=tot>=n,r=el('div','jrow'+(done?' done':'')),p2=Math.min(1,tot/n);
-    const top=el('div','jr1');top.append(el('b',null,t(k)),el('span',null,done?t('mDone'):(p2*100<1?(p2*100).toFixed(2):(p2*100).toFixed(1))+'%'));
-    const bar=el('i'),f=el('em');f.style.width=Math.max(done?100:.6,p2*100)+'%';bar.append(f);
-    r.append(top,bar,el('small',null,done?t('mDoneS'):t('mLeft',{n:fmt(n-tot)})+' · '+etaText(n-tot,rate)));W.append(r);});
-  if(rate&&tot<14e7){const extra=rate+BEADS,left=nx[0]-tot;W.append(el('p','note jtip',t('mTip',{m:t(nx[1]),d:etaText(left,extra).split(' · ')[0]})));}
+  const lad=el('div','jlad');
+  [[0,9,'mLadL','mLadLs'],[9,18,'mLadT','mLadTs'],[18,32,'mLadC','mLadCs']].forEach(([f,to,k,ks])=>{const st=JSTEPS.slice(f,to),dn=st.filter(m=>tot>=m).length;
+    const h=el('h4');h.append(el('span',null,t(k)),el('b',null,dn+'/'+st.length));lad.append(h);const row=el('div','jdots'+(st.length===9?' n9':''));
+    st.forEach((m,j)=>{const done=tot>=m,cur=m===nx&&!all,sp=el('span',done?'d':cur?'c':'',t(ks,{n:f===9?(j+1)*10:j+1}));
+      if(cur)sp.style.setProperty('--p',(pct*100).toFixed(1)+'%');sp.title=jLbl(m);row.append(sp);});lad.append(row);});
+  W.append(lad);
+  if(!all){[[nx,'mNextS'],[14e7,'m14Cr']].forEach(([n,k])=>{if(k==='m14Cr'&&n===nx)return;const r=el('div','jrow'),p2=Math.min(1,tot/n);
+    const top=el('div','jr1');top.append(el('b',null,k==='mNextS'?t(k,{m:jLbl(n)}):t(k)),el('span',null,jPct(k==='mNextS'?pct:p2)+'%'));
+    const bar=el('i'),f=el('em');f.style.width=Math.max(.6,(k==='mNextS'?pct:p2)*100)+'%';bar.append(f);
+    r.append(top,bar,el('small',null,t('mLeft',{n:fmt(n-tot)})+' · '+etaText(n-tot,rate)));W.append(r);});}
+  if(rate&&!all)W.append(el('p','note jtip',t('mTip',{m:jLbl(nx),d:etaText(nx-tot,rate+BEADS).split(' · ')[0]})));
   return W;
 }
 function renderStats(){
@@ -3583,6 +3633,29 @@ $('#bShareMe').onclick=shareMine;
 const onNet=()=>{const o=$('#gOff');if(o)o.hidden=navigator.onLine;renderStrip();if(navigator.onLine&&S.gCode){gDirty=true;gPush();}};
 window.addEventListener('online',onNet);window.addEventListener('offline',onNet);
 
+/* ================= v50: agarbatti ka dhuaan ================= */
+Object.assign(T.en,{mLadL:'Lakh',mLadLs:'{n}',mLadT:'Every 10 lakh',mLadTs:'{n}',mLadC:'Crore',mLadCs:'{n}',mNextS:'Next: {m}',fxT:'Beauty',fxWaveL:'Wave of light',fxWaveS:'A golden light runs along the mala when it completes',fxPolL:'Shining beads',fxPolS:'Beads counted in this mala look polished',
+  fxSmkL:'Incense smoke',fxSmkS:'A thin line of smoke rises in the corner',fxRipL:'Ripple under the thumb',fxRipS:'A small golden ring with every bead',fxAkL:'Mantra lights letter by letter',fxAkS:'Light moves across the naam with every bead',
+  wn1:'🪔 When a mala completes, a wave of light runs along the mala',wn2:'✨ Counted beads shine, a ripple under the thumb, incense smoke in the corner, and the naam lights letter by letter',wn3:'📊 New jap meter in Your sadhana: steps from 1 lakh to 14 crore. Effects can be switched off in Settings › Beauty'});
+Object.assign(T.hi,{mLadL:'लाख',mLadLs:'{n}',mLadT:'हर 10 लाख',mLadTs:'{n}',mLadC:'करोड़',mLadCs:'{n}',mNextS:'अगली सीढ़ी: {m}',fxT:'सुंदरता',fxWaveL:'रोशनी की लहर',fxWaveS:'माला पूरी होने पर पूरी माला पर सुनहरी रोशनी घूमे',fxPolL:'चमकते मनके',fxPolS:'इस माला में गिने गए मनके चमकदार दिखें',
+  fxSmkL:'अगरबत्ती का धुआँ',fxSmkS:'कोने में धुएँ की पतली लकीर धीरे-धीरे उठे',fxRipL:'अँगूठे के नीचे लहर',fxRipS:'हर मनके पर एक छोटा सुनहरा घेरा',fxAkL:'मंत्र अक्षर-अक्षर चमके',fxAkS:'हर मनके पर नाम पर रोशनी अक्षर-दर-अक्षर चले',
+  wn1:'🪔 माला पूरी होने पर पूरी माला पर रोशनी की लहर घूमती है',wn2:'✨ गिने मनके चमकते हैं, अँगूठे के नीचे लहर, कोने में अगरबत्ती का धुआँ, और नाम अक्षर-अक्षर चमकता है',wn3:'📊 आपकी साधना में नया जप मीटर: 1 लाख से 14 करोड़ तक की सीढ़ियाँ। सुंदरता वाली चीज़ें Settings › सुंदरता से बंद कर सकते हैं'});
+(()=>{const c=$('#fxSmoke');if(!c)return;const x=c.getContext('2d');let pts=[],last=0,cw=0,ch=0;
+  function fr(now){requestAnimationFrame(fr);if(now-last<33)return;const dt=Math.min(.1,(now-last)/1000);last=now;
+    const off=S.fxSmk===false||document.body.classList.contains('focus')||document.body.classList.contains('sheeton');
+    if(off){if(cw){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);cw=0;}return;}
+    const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,window.devicePixelRatio||1);if(!w||!h)return;
+    if(cw!==w*d||ch!==h*d){c.width=cw=Math.round(w*d);c.height=ch=Math.round(h*d);}
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+    const sx=22,base=h-4,top=base-58,gc=hexRgb(getComputedStyle(document.body).getPropertyValue('--gold').trim()||'#f2b84b');
+    x.strokeStyle='#6a3a1c';x.lineWidth=2;x.beginPath();x.moveTo(sx,base);x.lineTo(sx,top);x.stroke();
+    x.fillStyle=`rgba(255,${120+Math.round(Math.random()*40)},40,.95)`;x.beginPath();x.arc(sx,top,2,0,7);x.fill();
+    pts.push({y:0,a:Math.random()*6,l:0});pts.forEach(p=>{p.y+=dt*16;p.l+=dt;p.a+=dt*1.1;});pts=pts.filter(p=>p.l<7&&top-2-p.y>0);
+    x.lineCap='round';
+    for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],o=Math.max(0,.11-q.l*.015);if(o<=0)continue;
+      x.strokeStyle=`rgba(${gc.map(v=>Math.round(v*.3+190*.7)).join()},${o.toFixed(3)})`;x.lineWidth=1+q.l*.9;x.beginPath();
+      x.moveTo(sx+Math.sin(p.a)*p.l*4,top-2-p.y);x.lineTo(sx+Math.sin(q.a)*q.l*4,top-2-q.y);x.stroke();}}
+  requestAnimationFrame(fr);})();
 /* ================= wiring ================= */
 document.addEventListener('keydown',e=>{
   {const g=e.target;if(g&&(g.tagName==='INPUT'||g.tagName==='TEXTAREA'||g.tagName==='SELECT'||g.isContentEditable))return;}   // typing in a box must never count or undo jap
@@ -3621,7 +3694,7 @@ if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else win
 setInterval(updateUI,60000);   // roll over to a new day at midnight
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='43';
+const WN='50';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=!!S.push||!('PushManager' in window);$('#wnBox').hidden=false;};
