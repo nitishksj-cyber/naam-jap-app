@@ -85,7 +85,7 @@ header{display:flex;align-items:center;gap:7px;padding:10px 14px 0}
 .count{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;z-index:1}
 .count .n{font:600 clamp(68px,21vw,118px)/.88 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;
   text-shadow:0 2px 30px var(--shadow)}
-.count .of{font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:6px}
+.count .of{white-space:pre-line;line-height:1.5;font-size:12.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:6px}
 .count .dir{font-size:13px;color:var(--accent);margin-top:5px;letter-spacing:.05em}
 .count.c3{transform:translate(-50%,-50%);text-align:center}
 .count.c3 .n{font-size:clamp(54px,16vw,92px)}
@@ -595,9 +595,9 @@ body:not(.atZero) .guruAdd{display:none}
 .nmScrim{position:absolute;inset:0;z-index:3}
 header .brand{font-size:18px;letter-spacing:0;gap:6px}
 .ramBg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.ramBg svg{position:absolute;overflow:visible}
-.ramBg{animation:ramShim 5.5s ease-in-out infinite alternate}
-@keyframes ramShim{0%{opacity:.5}100%{opacity:1}}
+.ramBg span{position:absolute;font-family:Mukta,sans-serif;font-weight:700;color:var(--gold);opacity:.08;white-space:nowrap;line-height:1}
+.ramBg span.nw{animation:ramIn 2.4s ease-out}
+@keyframes ramIn{0%{opacity:0}100%{opacity:.08}}
 body.focus .ramBg,body.darshan .ramBg{display:none}
 .wnPill{position:relative}
 .wnPill.unseen::after{content:'';position:absolute;right:5px;top:6px;width:9px;height:9px;border-radius:50%;background:#ff5a3c;border:1.5px solid #1a0e08}
@@ -923,7 +923,7 @@ en:{brand:'Naam Jap',help:'How to use',sound:'Sound',stats:'Your sadhana',settin
  openEyes:'Open eyes',undo:'Undo',eyes:'Eyes closed',
  stat:'<span>Sankalp <b>{m}/{t}</b></span><span class="sep">·</span><span>Today <b>{b}</b></span><span class="sep">·</span><span>Streak <b>{s}</b> {d}</span>',
  dayOne:'day',dayMany:'days',
- of:'of 108 · Mala {m}',malaDone:'Mala complete',dirDown:'↓ Pull down',dirUp:'↑ Reverse · pull up',turning:'Turning at the Meru',
+ of:'of 108\nMala {m}',malaDone:'Mala complete',dirDown:'↓ Pull down',dirUp:'↑ Reverse · pull up',turning:'Turning at the Meru',
  hintDown:'Pull beads <b>down</b><br>with your thumb',hintUp:'Pull beads <b>up</b><br>with your thumb',
  tMala:'🙏 Mala {m} complete',tMalaS:'Meru reached · now pull the beads {d}',down:'down',up:'up',
  tSank:'संकल्प पूर्ण 🌼',tSankS:"Today's sankalp of {n} mala{p} is complete",
@@ -985,7 +985,7 @@ hi:{brand:'नाम जप',help:'उपयोग कैसे करें',so
  openEyes:'आँखें खोलें',undo:'वापस',eyes:'आँखें बंद',
  stat:'<span>संकल्प <b>{m}/{t}</b></span><span class="sep">·</span><span>आज <b>{b}</b></span><span class="sep">·</span><span>लगातार <b>{s}</b> {d}</span>',
  dayOne:'दिन',dayMany:'दिन',
- of:'108 में से · माला {m}',malaDone:'माला पूर्ण',dirDown:'↓ नीचे खींचें',dirUp:'↑ उल्टी दिशा · ऊपर खींचें',turning:'मेरु पर दिशा बदलें',
+ of:'108 में से\nमाला {m}',malaDone:'माला पूर्ण',dirDown:'↓ नीचे खींचें',dirUp:'↑ उल्टी दिशा · ऊपर खींचें',turning:'मेरु पर दिशा बदलें',
  hintDown:'अंगूठे से मनके<br><b>नीचे</b> खींचें',hintUp:'अंगूठे से मनके<br><b>ऊपर</b> खींचें',
  tMala:'🙏 {m} माला पूर्ण',tMalaS:'मेरु आ गया · अब मनके {d} खींचें',down:'नीचे',up:'ऊपर',
  tSank:'संकल्प पूर्ण 🌼',tSankS:'आज का {n} माला का संकल्प पूर्ण हुआ',
@@ -1649,24 +1649,20 @@ function count(){
   }
   anuCheck();save();updateUI();kick();return true;
 }
-let ramFz=1,ramM=-1,ramK=0,ramP=-1,ramS0=0;
+let ramM=-1;
 function hal(i,b){let f=1,r=0;i++;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;}
-const RAMPATH='M87 -636H459Q506 -636 506.0 -612.0Q506 -588 459 -588H364Q396 -553 396 -492Q396 -386 325.5 -314.0Q255 -242 148 -242H141Q192 -158 205.0 -140.5Q218 -123 250 -84Q316 -5 316 7Q316 24 300.0 24.0Q284 24 243.0 -21.0Q202 -66 167.0 -113.0Q132 -160 101 -212Q57 -287 57 -308V-309Q57 -312 58 -314Q62 -331 72 -331Q84 -331 103.5 -310.5Q123 -290 146 -290Q232 -290 287.0 -347.0Q342 -404 342 -485Q342 -532 324.5 -554.0Q307 -576 268.5 -576.0Q230 -576 211.5 -555.5Q193 -535 183.0 -535.0Q173 -535 161.5 -543.5Q150 -552 150.0 -562.5Q150 -573 167 -588H87Q40 -588 40.0 -612.0Q40 -636 87 -636ZM457 -636H754Q801 -636 801.0 -612.0Q801 -588 754 -588H636Q630 -539 568.5 -275.5Q507 -12 492 -12Q486 -12 475.0 -21.5Q464 -31 464.0 -38.5Q464 -46 473.0 -86.5Q482 -127 498.0 -197.0Q514 -267 547.0 -426.0Q580 -585 581 -588H457Q410 -588 410.0 -612.0Q410 -636 457 -636ZM758 -636H1398Q1445 -636 1445.0 -612.0Q1445 -588 1398 -588H1279Q1273 -539 1211.5 -275.5Q1150 -12 1135 -12Q1129 -12 1118.0 -21.5Q1107 -31 1107.0 -38.5Q1107 -46 1116.0 -86.5Q1125 -127 1141 -197Q1153 -250 1179 -370Q1119 -354 940 -326Q904 -107 810 -107Q765 -107 724.0 -159.0Q683 -211 683.0 -255.5Q683 -300 738.5 -324.0Q794 -348 893 -364Q903 -447 904.0 -508.5Q905 -570 907 -588H758Q711 -588 711.0 -612.0Q711 -636 758 -636ZM809 -151Q862 -151 887 -318Q812 -305 772.5 -289.5Q733 -274 733.0 -246.0Q733 -218 759.0 -184.5Q785 -151 809 -151ZM957 -588V-581Q957 -466 946 -372Q1069 -392 1125.5 -403.0Q1182 -414 1188 -415Q1216 -545 1224 -588Z';
 function ramAvoid(box){const B=box.getBoundingClientRect(),out=[];
   ['#guru','#count','#nmTile','#guruAdd','#bExit'].forEach(q=>{const e=$(q);if(!e||e.hidden)return;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;
     const pd=q==='#guru'?26:10;out.push([r.left-B.left-pd,r.top-B.top-pd,r.right-B.left+pd,r.bottom-B.top+pd]);});return out;}
-function ramSet(e,p){e.style.clipPath='inset(0 '+((1-Math.max(0,Math.min(1,p)))*100).toFixed(1)+'% 0 0)';}
-function ramBg(force){const box=$('#ramBg');if(!box)return;const on=S.ram!==false,m=on?(today().m||0):0;
-  const p=on?Math.min(1,(S.n||0)/BEADS):0;
-  if(m!==ramM||force||ramM<0){box.textContent='';ramK=0;ramM=m;ramP=-1;
-    if(on){const W=box.clientWidth||390,H=box.clientHeight||600,av=[];let j=0,ok=[];const need=Math.min(300,m+1),fz=Math.max(.38,Math.min(1,Math.sqrt(70/need)));ramFz=fz;
-      while(ok.length<need&&j<need*14+60){const w=Math.round((24+hal(j+3,5)*14)*fz),h=w*.6,x=hal(j,2)*(W-w*1.3),y=hal(j,3)*(H-h*1.6);j++;
-        if(av.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]))continue;ok.push([x,y,w,j]);}
-      box.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><path id="ramP" d="'+RAMPATH+'"/></defs></svg>');
-      ramS0=Math.max(0,m-299);for(let i=ramS0;i<=m;i++){const q=ok[i%ok.length],ii=i;{const sw=Math.round(2.4/q[2]*1380);let h='<svg viewBox="-40 -740 1380 840" width="'+q[2]+'" height="'+(q[2]*840/1380).toFixed(1)+'" style="left:'+(q[0]/W*100).toFixed(1)+'%;top:'+(q[1]/H*100).toFixed(1)+'%;transform:rotate('+Math.round((hal(q[3],7)-.5)*20)+'deg)"><use href="#ramP" fill="none" stroke-width="'+sw+'" style="stroke:var(--gold);opacity:.16"/><use href="#ramP" style="fill:var(--gold);opacity:'+(.35+.4*ramFz).toFixed(2)+'"/></svg>';
-        box.insertAdjacentHTML('beforeend',h);ramSet(box.lastChild,ii<m?1:p);}}}}
-  else if(p!==ramP&&on){const e=box.children[m-ramS0+1];if(e)ramSet(e,p);}
-  ramP=p;}
+function ramBg(force){const box=$('#ramBg');if(!box)return;const m=S.ram===false?0:(today().m||0);
+  if(m===ramM&&!force)return;const grow=m>ramM&&ramM>=0&&!force;box.textContent='';ramM=m;
+  if(!m)return;const W=box.clientWidth||390,H=box.clientHeight||600,av=ramAvoid(box),slots=Math.min(300,m);let j=0,ok=[];
+  while(ok.length<slots&&j<slots*14+60){const sz=6+Math.round(hal(j+3,5)*3),w=sz*2.4,h=sz*1.3,x=hal(j,2)*W*.92,y=hal(j,3)*H*.94;j++;
+    if(av.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]))continue;ok.push([x,y,sz,j]);}
+  if(!ok.length)return;
+  for(let i=Math.max(0,m-300);i<m;i++){const q=ok[i%ok.length],e=document.createElement('span');e.textContent='राम';
+    e.style.cssText='font-size:'+q[2]+'px;left:'+(q[0]/W*100).toFixed(1)+'%;top:'+(q[1]/H*100).toFixed(1)+'%;transform:rotate('+Math.round((hal(q[3],7)-.5)*28)+'deg)';
+    if(grow&&i===m-1)e.className='nw';box.appendChild(e);}}
 function turnAtMeru(){S.n=0;S.turned=!S.turned;target=POS();busy=false;save();updateUI();kick();
   const p=pending;pending=0;for(let i=0;i<p;i++)count();}
 function undo(){
@@ -2662,9 +2658,9 @@ const SYMS=['diya','pital','kalash','shankh','kamal','om','mor','tulsi','rudraks
 const SYM_LOCK={};SYM_ORDER.forEach((k,i)=>SYM_LOCK[k]=100000+20000*i);
 const symOpen=k=>!SYM_LOCK[k]||(+S.total||0)>=SYM_LOCK[k];
 const lakhTxt=n=>String(+(n/100000).toFixed(2))+(S.lang==='hi'?' लाख':' lakh');
-Object.assign(T.en,{aNm:'Ram for {n} 🙏',aNmL:'My name on mala complete',aNmS:'Shows your name with "के राम" on the aarti screen',ramL:'Ram in the background',ramS:'A handwritten Ram is added behind the mala with every mala today (up to 300 shown)',nmT:'For whom',wnT:'What\'s new',wnOpenL:'✨ What\'s new',wnPillL:"What's new",wn1:'🔔 Remind group members: tap "Remind" next to a name in the Group list',wn2:'🙏 "For whom" tile under the mala: keep a separate count for each name',wn3:'📏 App size: Small to Extra big, in Settings',wnOk:'OK',wnGo:'🔔 Turn on reminders',pushL:'Reminder notifications',pushS:'Let group members nudge you if today\'s jap is pending',pushOn:'Notifications on 🔔',pushOff:'Notifications off',pushNo:'This phone cannot receive notifications. On iPhone, add the app to Home Screen first.',pushDeny:'Notification permission was not given',pushFail:'Could not turn on notifications',ngBtn:'🔔 Remind',ngSent:'Sent ✓',ngOk:'Reminder sent to {n}',ngFail:'Could not send the reminder',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
+Object.assign(T.en,{aNm:'Ram for {n} 🙏',aNmL:'My name on mala complete',aNmS:'Shows your name with "के राम" on the aarti screen',ramL:'Ram in the background',ramS:'A tiny Ram is added behind the mala with every mala today',nmT:'For whom',wnT:'What\'s new',wnOpenL:'✨ What\'s new',wnPillL:"What's new",wn1:'🙏 Every mala adds a tiny Ram behind the mala (switch it off in Settings)',wn2:'🪔 When a mala completes, the aarti screen shows your name: "Name के राम"',wn3:'🔢 "Mala 5" now sits below "of 108" so the screen stays clean',wnOk:'OK',wnGo:'🔔 Turn on reminders',pushL:'Reminder notifications',pushS:'Let group members nudge you if today\'s jap is pending',pushOn:'Notifications on 🔔',pushOff:'Notifications off',pushNo:'This phone cannot receive notifications. On iPhone, add the app to Home Screen first.',pushDeny:'Notification permission was not given',pushFail:'Could not turn on notifications',ngBtn:'🔔 Remind',ngSent:'Sent ✓',ngOk:'Reminder sent to {n}',ngFail:'Could not send the reminder',nmAutoL:'Next name automatically',nmAutoS:'When a name is complete, jap moves to the next name',nmAll:'All done ✓',nmShift:'{a} done · now {b}',nmAllDone:'{a} done · all names complete',nmM:'{n} mala',nmMlL:'Malas',nmAddT:'Add',nmNew:'New name',nmDone:'Mala complete for {n}',nmDel:'Remove {n}?',nmMax:'Up to 12 names',sym_swastik:'Swastik',sym_bansuri:'Bansuri',sym_trishul:'Trishul',sym_damru:'Damru',sym_dhwaj:'Dhwaj',sym_dhanush:'Dhanush',sym_chakra:'Chakra',sym_gada:'Gada',sym_krishna:'Krishna',sym_hanuman:'Hanuman',sym_ganesh:'Ganesh',sym_shiv:'Shiv',sym_ram:'Ram',sym_devi:'Durga Maa',
   symLock:'Opens at {n} naam jap. You are at {c}.',symNew:'New jyoti unlocked: {s} 🙏'});
-Object.assign(T.hi,{aNm:'{n} के राम 🙏',aNmL:'माला पूरी होने पर मेरा नाम',aNmS:'आरती वाली स्क्रीन पर "आपका नाम के राम" दिखे',ramL:'पीछे राम',ramS:'आज की हर माला पर माला के पीछे एक छोटा हल्का राम जुड़ता जाए',nmT:'किसके लिए',wnT:'नया क्या है',wnOpenL:'✨ नया क्या है',wnPillL:"What's new",wn1:'🔔 समूह की सूची में नाम के आगे "याद दिलाओ" दबाकर किसी को याद दिलाएँ',wn2:'🙏 माला के नीचे "किसके लिए" tile: हर नाम की अलग गिनती',wn3:'📏 ऐप का आकार: छोटा से बहुत बड़ा, Settings में',wnOk:'ठीक है',wnGo:'🔔 याद दिलाना चालू करें',pushL:'याद दिलाने वाली नोटिफ़िकेशन',pushS:'आज का जप बाकी हो तो समूह के लोग आपको याद दिला सकें',pushOn:'नोटिफ़िकेशन चालू 🔔',pushOff:'नोटिफ़िकेशन बंद',pushNo:'इस फ़ोन में नोटिफ़िकेशन नहीं आ सकती। iPhone में पहले ऐप को Home Screen पर जोड़ें।',pushDeny:'नोटिफ़िकेशन की अनुमति नहीं मिली',pushFail:'नोटिफ़िकेशन चालू नहीं हो सकी',ngBtn:'🔔 याद दिलाओ',ngSent:'भेजा ✓',ngOk:'{n} को याद दिला दिया',ngFail:'याद दिलाना नहीं हो सका',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
+Object.assign(T.hi,{aNm:'{n} के राम 🙏',aNmL:'माला पूरी होने पर मेरा नाम',aNmS:'आरती वाली स्क्रीन पर "आपका नाम के राम" दिखे',ramL:'पीछे राम',ramS:'आज की हर माला पर माला के पीछे एक छोटा हल्का राम जुड़ता जाए',nmT:'किसके लिए',wnT:'नया क्या है',wnOpenL:'✨ नया क्या है',wnPillL:"What's new",wn1:'🙏 हर माला पर माला के पीछे एक छोटा "राम" जुड़ता है (Settings से बंद कर सकते हैं)',wn2:'🪔 माला पूरी होने पर आरती स्क्रीन पर आपका नाम: "नाम के राम"',wn3:'🔢 "माला 5" अब "108 में से" के नीचे है, ताकि स्क्रीन साफ़ रहे',wnOk:'ठीक है',wnGo:'🔔 याद दिलाना चालू करें',pushL:'याद दिलाने वाली नोटिफ़िकेशन',pushS:'आज का जप बाकी हो तो समूह के लोग आपको याद दिला सकें',pushOn:'नोटिफ़िकेशन चालू 🔔',pushOff:'नोटिफ़िकेशन बंद',pushNo:'इस फ़ोन में नोटिफ़िकेशन नहीं आ सकती। iPhone में पहले ऐप को Home Screen पर जोड़ें।',pushDeny:'नोटिफ़िकेशन की अनुमति नहीं मिली',pushFail:'नोटिफ़िकेशन चालू नहीं हो सकी',ngBtn:'🔔 याद दिलाओ',ngSent:'भेजा ✓',ngOk:'{n} को याद दिला दिया',ngFail:'याद दिलाना नहीं हो सका',nmAutoL:'अगला नाम अपने-आप',nmAutoS:'एक नाम पूरा होते ही जप अगले नाम पर चला जाए',nmAll:'सब पूरे ✓',nmShift:'{a} पूरा · अब {b}',nmAllDone:'{a} पूरा · सभी नाम पूरे',nmM:'{n} माला',nmMlL:'कितनी माला',nmAddT:'जोड़ें',nmNew:'नया नाम',nmDone:'{n} के लिए माला पूरी',nmDel:'{n} को हटाएँ?',nmMax:'12 नाम तक',sym_swastik:'स्वस्तिक',sym_bansuri:'बाँसुरी',sym_trishul:'त्रिशूल',sym_damru:'डमरू',sym_dhwaj:'ध्वज',sym_dhanush:'धनुष',sym_chakra:'चक्र',sym_gada:'गदा',sym_krishna:'कृष्ण',sym_hanuman:'हनुमान',sym_ganesh:'गणेश',sym_shiv:'शिव',sym_ram:'राम',sym_devi:'दुर्गा माँ',
   symLock:'{n} नाम जप पर खुलेगा। अभी {c} हुए हैं।',symNew:'नई ज्योति खुली: {s} 🙏'});
 // finishes: [light, mid, dark] for the metal or clay
 const JPAL=[['#e9a06a','#b5562a','#5e2410'],['#ffe39a','#d9a531','#7a5212'],['#f2c2a2','#c06a46','#6a2e18'],['#f3f1ea','#b9b5aa','#5f5b52'],
@@ -3624,7 +3620,7 @@ if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else win
 setInterval(updateUI,60000);   // roll over to a new day at midnight
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='36';
+const WN='43';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=!!S.push||!('PushManager' in window);$('#wnBox').hidden=false;};
