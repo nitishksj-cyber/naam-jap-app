@@ -2798,12 +2798,17 @@ function jyoti(m,rank1){const sym=SYMS.includes(m.sym)?m.sym:'diya',c=sym==='pit
 function renderModeBar(){
   const C=$('#modeBar'),Tb=$('#mTabs'),L=$('#mLine'),Cl=$('#mCols'),Lv=$('#mLive');if(!C)return;
   const td=today(),st=streak();
-  const tm=dayTime(td);Cl.innerHTML='';[[fmt(td.b),'cToday'],[td.m+'/'+effT(),'cSank'],[String(st),'cStreak'],[(tm.ap&&tm.s?'~':'')+fmtHM(tm.s),'cTime']].forEach(([v,k])=>{const d=el('div');d.append(el('small',null,t(k)),el('b',null,v));Cl.append(d);});
+  const tm=dayTime(td);const cols=[[fmt(td.b),'cToday'],[td.m+'/'+effT(),'cSank'],[String(st),'cStreak'],[(tm.ap&&tm.s?'~':'')+fmtHM(tm.s),'cTime']];
+  if(Cl.children.length!==4){Cl.innerHTML='';cols.forEach(([v,k])=>{const d=el('div');d.append(el('small',null,t(k)),el('b',null,v));Cl.append(d);});}
+  else cols.forEach(([v,k],i)=>{const d=Cl.children[i],sm=d.firstChild,bb=d.lastChild,lb=t(k);if(sm.textContent!==lb)sm.textContent=lb;if(bb.textContent!==v)bb.textContent=v;});
   const av=[['niji','mNiji','n']];if(S.anu)av.push(['anu','mAnu','a']);if(S.gCode)av.push(['group','mGroup','g']);
-  const cur=curMode();Tb.hidden=av.length<2;Tb.innerHTML='';
-  av.forEach(([id,lb,k])=>{const b=el('button',id===cur?'on':'',t(lb));b.append(el('b',null,fmt(part(td,k).b)));
-    if(id==='group'){const un=unread();if(un)b.append(document.createTextNode(' 💬'));}
-    b.onclick=()=>{S.mode=id;save();updateUI();buzz(10);};Tb.append(b);});
+  const cur=curMode();Tb.hidden=av.length<2;
+  const tk=av.map(a=>a[0]+t(a[1])).join('|')+'|'+cur+'|'+(unread()?1:0);
+  if(Tb.__k!==tk){Tb.__k=tk;Tb.innerHTML='';
+    av.forEach(([id,lb,k])=>{const b=el('button',id===cur?'on':'',t(lb));b.append(el('b',null,fmt(part(td,k).b)));b.dataset.k=k;
+      if(id==='group'){const un=unread();if(un)b.append(document.createTextNode(' 💬'));}
+      b.onclick=()=>{S.mode=id;save();updateUI();buzz(10);};Tb.append(b);});}
+  else av.forEach(([id,lb,k],i)=>{const bb=Tb.children[i]&&Tb.children[i].querySelector('b'),v=fmt(part(td,k).b);if(bb&&bb.textContent!==v)bb.textContent=v;});
   // one quiet line for the chosen jap
   L.innerHTML='';L.onclick=null;
   if(cur==='anu'){const a=anuStats();if(a)L.innerHTML=a.complete?t('ctxAnuDone',{total:fmt(S.anu.total)}):t('ctxAnu',{d:Math.min(a.day,S.anu.days),n:S.anu.days,b:fmt(a.todayDone),t:fmt(a.todayTarget)});L.onclick=openAnu;}
