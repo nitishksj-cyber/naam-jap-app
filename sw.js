@@ -1,5 +1,5 @@
 // Naam Jap offline support: keeps the app and its fonts on the phone after the first visit.
-const CACHE = 'naamjap-v55';
+const CACHE = 'naamjap-v57';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './firebase-config.js'];
 

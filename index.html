@@ -564,23 +564,31 @@ body.t-ganga header .icon{color:var(--gold)}
 body.t-ganga .rdhead h2{background:none;color:var(--mantra);-webkit-text-fill-color:currentColor}
 body.sheeton .fl,body.sheeton .live,body.sheeton #decor *{animation-play-state:paused!important}
 .sheet .fl{animation:none!important}
-.jmeter{margin:16px 0 4px;padding:12px 14px 10px;border-radius:18px;border:1px solid rgba(242,184,75,.25);background:linear-gradient(160deg,rgba(255,236,200,.07),rgba(255,236,200,.015))}
-.jmeter h3{margin-top:0}
-.jgauge{position:relative;width:220px;margin:4px auto 0}
-.jgauge svg{width:220px;height:119px;display:block}
-.jgc{position:absolute;left:0;right:0;bottom:4px;text-align:center}
-.jgc b{display:block;font:600 34px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold)}
-.jgc small{font-size:11.5px;color:var(--muted)}
-.jnow{text-align:center;font-size:12.5px;color:var(--ink);margin:6px 0 10px}
-.jrow{margin:10px 0}
+.jmeter{position:relative;margin:16px 0 4px;padding:14px 14px 12px;border-radius:20px;border:1px solid rgba(242,184,75,.3);background:radial-gradient(120% 60% at 50% 0%,rgba(242,184,75,.13),transparent 70%),linear-gradient(170deg,rgba(255,236,200,.07),rgba(255,236,200,.012));overflow:hidden}
+.jmeter::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,224,138,.75),transparent)}
+.jhd{display:flex;justify-content:space-between;align-items:center}
+.jmeter .jhd h3{margin:0}
+.jhd span{font:600 11.5px Mukta,sans-serif;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:rgba(242,184,75,.07)}
+.jgauge{position:relative;width:264px;margin:2px auto 0}
+.jgauge svg{width:264px;height:196px;display:block}
+.jgauge text{font:500 10.5px Mukta,sans-serif;fill:var(--muted)}
+.jgc{position:absolute;left:0;right:0;top:66px;text-align:center}
+.jgc .jk{display:block;font:500 12px Mukta,sans-serif;color:var(--muted)}
+.jgc b{display:block;font:600 50px/1.02 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold);letter-spacing:-.01em}
+.jgc .jtot{display:inline-block;margin-top:2px;font:500 12.5px Mukta,sans-serif;color:var(--ink)}
+.jleg{display:flex;justify-content:center;gap:14px;margin:-6px 0 14px;font:400 11.5px Mukta,sans-serif;color:var(--muted)}
+.jleg i{display:inline-block;width:14px;height:4px;border-radius:4px;margin-right:5px;vertical-align:middle}
+.jleg i.o{background:linear-gradient(90deg,#c9731a,#fff0b8)}.jleg i.c{background:linear-gradient(90deg,#ff7a1a,#ffb35a)}
+.jtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jtiles div{border:1px solid var(--line);border-radius:14px;padding:9px 11px 8px;background:var(--card)}
+.jtiles small{display:block;font:500 11.5px Mukta,sans-serif;color:var(--muted)}
+.jtiles b{display:block;font:600 23px/1.15 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jtiles em{display:block;font:400 11px Mukta,sans-serif;font-style:normal;color:var(--muted)}
+.jtiles em.up{color:#8fd18a}.jtiles em.dn{color:#f0a070}
 .jr1{display:flex;justify-content:space-between;align-items:baseline}
-.jr1 b{font:500 15px Mukta,sans-serif;color:var(--ink)}
-.jr1 span{font:600 15px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold)}
-.jrow i{display:block;height:7px;border-radius:7px;background:rgba(242,184,75,.14);margin:4px 0 3px;overflow:hidden}
-.jrow i em{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--btn2),var(--btn1))}
-.jrow small{font-size:11.5px;color:var(--muted)}
-.jrow.done .jr1 span,.jrow.done small{color:var(--accent)}
-.jtip{margin:8px 0 0;text-align:center}
+.jr1 b{font:600 15px Mukta,sans-serif;color:var(--ink)}
+.jr1 span{font:600 17px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold)}
+.jtip{margin:10px 0 0;text-align:center}
 .jlad h4{font:500 12.5px Mukta,sans-serif;color:var(--muted);margin:12px 0 6px;display:flex;justify-content:space-between}
 .jlad h4 b{color:var(--gold);font-weight:600}
 .jdots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -588,6 +596,52 @@ body.sheeton .fl,body.sheeton .live,body.sheeton #decor *{animation-play-state:p
 .jdots span{height:32px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font:600 15px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--muted)}
 .jdots span.d{background:linear-gradient(180deg,var(--btn1),var(--btn2));color:var(--btnInk);border-color:transparent}
 .jdots span.c{border:1.5px solid var(--gold);color:var(--gold);background:linear-gradient(90deg,rgba(242,184,75,.32) var(--p),transparent var(--p))}
+.jdots span.k{border-color:rgba(255,138,31,.6);color:#ffb35a}
+.jdots span.k.d{background:linear-gradient(180deg,#ffc46a,#ff7a1a);color:var(--btnInk)}
+.jdots span{height:38px;grid-template-rows:auto auto;align-content:center;place-items:center;row-gap:0;line-height:1}
+.jdots span small{font:400 7.5px Mukta,sans-serif;opacity:.7;margin-top:1px}
+.gchart{margin:16px 0 4px;padding:14px 14px 10px;border-radius:20px;border:1px solid rgba(242,184,75,.3);background:radial-gradient(120% 60% at 50% 0%,rgba(242,184,75,.11),transparent 70%),linear-gradient(170deg,rgba(255,236,200,.07),rgba(255,236,200,.012))}
+.gchart h3{margin:0 0 10px}
+.gcseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.gcseg button{border:0;background:none;color:var(--muted);font:500 13px Mukta,sans-serif;padding:6px 0;border-radius:9px;cursor:pointer}
+.gcseg button.on{background:linear-gradient(180deg,var(--btn1),var(--btn2));color:var(--btnInk);font-weight:600}
+.gcsum{margin:10px 0 6px;font-size:12.5px;color:var(--muted)}.gcsum b{color:var(--gold);font-weight:600}
+.gcr{display:grid;grid-template-columns:96px 1fr 76px;align-items:center;gap:8px;padding:6px 0}
+.gcn{display:flex;align-items:center;gap:6px;min-width:0;font:500 13px Mukta,sans-serif;color:var(--ink)}
+.gcn span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gca{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px Mukta,sans-serif;background:rgba(242,184,75,.14);color:var(--gold)}
+.gcr i{display:block;height:12px;border-radius:12px;background:rgba(242,184,75,.1);overflow:hidden}
+.gcr i em{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,var(--btn2),var(--btn1))}
+.gcr.me i em{background:linear-gradient(90deg,#ff7a1a,#ffc46a)}
+.gcr.me .gcn{color:var(--mantra)}.gcr.me .gca{background:rgba(255,138,31,.25);color:#ffc46a}
+.gcr.top .gca{background:linear-gradient(180deg,var(--btn1),var(--btn2));color:var(--btnInk)}
+.gcr b{text-align:right;font:600 17px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--gold)}
+.gcr b small{display:block;font:400 10.5px Mukta,sans-serif;color:var(--muted);margin-top:2px}
+.jsub{font:500 12.5px Mukta,sans-serif;color:var(--muted);margin:16px 0 4px}
+.jjour{margin-top:4px}
+.jj{position:relative;display:grid;grid-template-columns:18px 1fr auto;align-items:center;column-gap:8px;padding:7px 0}
+.jj>i{position:relative;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(242,184,75,.55);background:var(--sheet);justify-self:center;z-index:1}
+.jj::before{content:"";position:absolute;left:8.25px;top:0;bottom:0;width:1.5px;background:rgba(242,184,75,.2)}
+.jjour .jj:nth-child(2)::before{top:50%}.jjour .jj:last-child::before{bottom:50%}
+.jj.ok>i{background:var(--gold);border-color:var(--gold)}
+.jj.ok b{font:500 13px Mukta,sans-serif;color:var(--muted)}.jj.ok span{font-size:12px;color:var(--accent);text-align:right}
+.jj.nx>i{width:12px;height:12px;background:var(--gold);border-color:#fff0b8}
+.jj.gap{display:block;padding:0 0 0 4px;color:var(--muted);font-size:13px;line-height:1}
+.jj.gap::before{display:none}
+.jjn b{display:block;font:600 15px Mukta,sans-serif;color:var(--ink)}
+.jjn small,.jjd small{display:block;font:400 11px Mukta,sans-serif;color:var(--muted)}
+.jjd{text-align:right}
+.jjd b{display:block;font:600 14.5px Mukta,sans-serif;color:var(--gold)}
+.jj.nx .jjn b{color:var(--mantra)}
+.jj.kr{margin:4px 0;padding:9px 10px 9px 0;border-radius:14px;border:1px solid rgba(255,138,31,.42);background:linear-gradient(160deg,rgba(255,138,31,.1),rgba(255,138,31,.02))}
+.jj.kr::before{display:none}
+.jj.kr>i{border-color:#ff8a1f;background:rgba(255,138,31,.25)}
+.jj.kr .jjn b{font-size:16px;color:var(--mantra)}
+.jj.kr u{grid-column:2/4;display:flex;align-items:center;gap:8px;margin-top:6px;text-decoration:none;height:8px;border-radius:8px;background:rgba(255,138,31,.13);position:relative}
+.jj.kr u em{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ff7a1a,#ffc46a)}
+.jj.kr u span{position:absolute;right:0;top:-1px;transform:translateY(-100%);font:600 11px Mukta,sans-serif;color:#ffb35a;display:none}
+.gmeter{margin-top:6px}
+body.t-ganga .jtiles em.up{color:#2f7d32}body.t-ganga .jtiles em.dn{color:#b4501a}body.t-ganga .jgc b,body.t-ganga .jj.kr .jjn b,body.t-ganga .jj.nx .jjn b{color:#9a4f08}body.t-ganga .jdots span.k{color:#c25a0a}body.t-ganga .gcr.me .gcn{color:#a2400a}
 .guru{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
 .guru .gf{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(242,184,75,.55),0 0 30px rgba(255,180,80,.3);background:#2a1408}
 .guru img,.guEd .gfr img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;user-select:none;-webkit-user-drag:none}
@@ -2097,39 +2151,122 @@ $('#bkRestore').onclick=()=>{
 };
 $('#bkTxt').addEventListener('keydown',e=>e.stopPropagation());
 
-/* ---- jap meter: 1 lakh, 1 crore, 14 crore, with dates at the recent pace ---- */
-/* v50 jap meter: 1–9 lakh, 10–90 lakh, 1–14 crore — 32 seedhiyan */
+/* v57 jap meter — gol meter (agli seedhi + 1 crore), metric dibbe, aage ka safar (har seedhi ka andaaz), 32 seedhiyan; samooh ka bhi gol meter */
 const JSTEPS=[...Array.from({length:9},(_,i)=>(i+1)*1e5),...Array.from({length:9},(_,i)=>(i+1)*1e6),...Array.from({length:14},(_,i)=>(i+1)*1e7)];
 const jLbl=n=>n>=1e7?(n/1e7)+(S.lang==='hi'?' करोड़':' crore'):(n/1e5)+(S.lang==='hi'?' लाख':' lakh');
-function japRate(){let s=0;const d=new Date();for(let i=0;i<30;i++){const h=S.hist[dkey(d)];s+=h?(+h.b||0):0;d.setDate(d.getDate()-1);}return s/30;}
-function etaText(left,rate){if(!rate)return t('mNoRate');const days=Math.ceil(left/rate);if(days>36500)return t('mYears',{n:'100+'});
-  const d=new Date();d.setDate(d.getDate()+days);const when=d.toLocaleDateString(loc(),{month:'long',year:'numeric'});
-  const y=days/365;return when+' · '+(y>=1?t('mYears',{n:y<10?y.toFixed(1).replace('.0',''):Math.round(y)}):t('mDays',{n:days}));}
+function jSum(from,days){let s=0;const d=new Date();d.setDate(d.getDate()-from);for(let i=0;i<days;i++){const h=S.hist[dkey(d)];s+=h?(+h.b||0):0;d.setDate(d.getDate()-1);}return s;}
+function japRate(){return jSum(0,30)/30;}
+function jMonth(){let s=0;const d=new Date(),m=d.getMonth();while(d.getMonth()===m){const h=S.hist[dkey(d)];s+=h?(+h.b||0):0;d.setDate(d.getDate()-1);}return s;}
+function jWhen(left,rate){if(!rate)return null;const days=Math.ceil(left/rate);if(days>36500)return{d:days,when:'—',y:t('mYears',{n:'100+'})};
+  const d=new Date();d.setDate(d.getDate()+days);const y=days/365;
+  return{d:days,when:d.toLocaleDateString(loc(),{month:'long',year:'numeric'}),y:y>=1?t('mYears',{n:y<10?y.toFixed(1).replace('.0',''):Math.round(y)}):t('mDays',{n:days})};}
+function etaText(left,rate){const w=jWhen(left,rate);return w?(w.when==='—'?w.y:w.when+' · '+w.y):t('mNoRate');}
 const jPct=p=>p*100<1?(p*100).toFixed(2):(p*100).toFixed(1).replace('.0','');
+const jPt=(f,r)=>{const a=(210-240*f)*Math.PI/180;return[(120+r*Math.cos(a)).toFixed(1),(118-r*Math.sin(a)).toFixed(1)];};
+const jArc=(f,r)=>{const[a,b]=jPt(0,r),[c,d]=jPt(f,r);return`M${a} ${b}A${r} ${r} 0 ${240*f>180?1:0} 1 ${c} ${d}`;};
+function jStep(tot){const i=JSTEPS.findIndex(m=>tot<m),all=i<0,nx=all?JSTEPS[JSTEPS.length-1]:JSTEPS[i],pv=all||i===0?0:JSTEPS[i-1];
+  return{all,nx,pv,pct:all?1:Math.min(1,(tot-pv)/(nx-pv)),done:JSTEPS.filter(m=>tot>=m).length};}
+/* gol meter: bahar ki ring = pct (l0 → l1), andar ki patli ring = 1 crore */
+let jgN=0;
+function jGauge(o){
+  const g=el('div','jgauge'),q='j'+(++jgN);let tk='';
+  for(let k=0;k<=40;k++){const f=k/40,mj=k%10===0,[a,b]=jPt(f,mj?106:107),[c,d]=jPt(f,mj?99:102);tk+=`<path d="M${a} ${b}L${c} ${d}" stroke="${f<=o.pct?'rgba(255,224,138,.85)':'rgba(242,184,75,.28)'}" stroke-width="${mj?1.6:1}"/>`;}
+  const[ex,ey]=jPt(o.pct,90),[l0x,l0y]=jPt(0,90),[l1x,l1y]=jPt(1,90);
+  g.innerHTML=`<svg viewBox="0 0 240 178"><defs>
+    <linearGradient id="${q}g" x1="0" x2="1"><stop offset="0" stop-color="#c9731a"/><stop offset=".55" stop-color="#f2b84b"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+    <linearGradient id="${q}c" x1="0" x2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb35a"/></linearGradient>
+    <radialGradient id="${q}t"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".45" stop-color="#f2b84b" stop-opacity=".45"/><stop offset="1" stop-color="#f2b84b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${q}h" cx=".5" cy=".62" r=".5"><stop offset="0" stop-color="#f2b84b" stop-opacity=".16"/><stop offset="1" stop-color="#f2b84b" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="120" cy="118" r="80" fill="url(#${q}h)"/>${tk}
+    <path d="${jArc(1,90)}" fill="none" stroke="rgba(242,184,75,.13)" stroke-width="12" stroke-linecap="round"/>
+    ${o.pct>0.002?`<path d="${jArc(o.pct,90)}" fill="none" stroke="url(#${q}g)" stroke-width="12" stroke-linecap="round"/>`:''}
+    <path d="${jArc(1,74)}" fill="none" stroke="rgba(255,138,31,.13)" stroke-width="4" stroke-linecap="round"/>
+    ${o.pc>0.002?`<path d="${jArc(o.pc,74)}" fill="none" stroke="url(#${q}c)" stroke-width="4" stroke-linecap="round"/>`:''}
+    <circle cx="${ex}" cy="${ey}" r="15" fill="url(#${q}t)"/><circle cx="${ex}" cy="${ey}" r="4.6" fill="#fffaf0"/>
+    <text x="${l0x}" y="${+l0y+22}" text-anchor="middle">${o.l0}</text><text x="${l1x}" y="${+l1y+22}" text-anchor="middle">${o.l1}</text></svg>`;
+  const c=el('div','jgc');c.append(el('small','jk',o.top),el('b',null,jPct(o.pct)+'%'),el('span','jtot',o.sub));g.append(c);
+  const lg=el('div','jleg');lg.innerHTML=`<span><i class="o"></i>${o.leg}</span><span><i class="c"></i>${t('mLegC',{p:jPct(o.pc)})}</span>`;
+  return[g,lg];
+}
+/* aage ka safar: agli 6 seedhiyan + 1 crore + 14 crore, har ek ka andaaz */
+function jJourney(tot,rate){
+  const W=el('div','jjour'),st=jStep(tot);W.append(el('h4','jsub',t('mJour')));
+  if(st.done){const r=el('div','jj ok');r.append(el('i'),el('b',null,jLbl(JSTEPS[st.done-1])),el('span',null,t('mDone')));W.append(r);}
+  const up=JSTEPS.filter(m=>m>tot),list=up.slice(0,6);[1e7,14e7].forEach(m=>{if(m>tot&&!list.includes(m))list.push(m);});
+  let gap=false;
+  list.forEach((m,k)=>{if(k&&!gap&&up.indexOf(m)>up.indexOf(list[k-1])+1){gap=true;W.append(el('div','jj gap','⋮'));}
+    const big=m===1e7||m===14e7,w=jWhen(m-tot,rate),r=el('div','jj'+(k===0?' nx':'')+(big?' kr':''));
+    const nm=el('div','jjn');nm.append(el('b',null,jLbl(m)),el('small',null,t('mLeft',{n:fmt(m-tot)})));
+    const dt=el('div','jjd');dt.append(el('b',null,w?(w.when==='—'?w.y:w.when):'—'),el('small',null,w?(w.when==='—'?'':w.y):t('mNoRate')));
+    r.append(el('i'),nm,dt);
+    if(big){const bar=el('u'),f=el('em');f.style.width=Math.max(.8,tot/m*100)+'%';bar.append(f);bar.append(el('span',null,jPct(tot/m)+'%'));r.append(bar);}
+    W.append(r);});
+  if(!up.length)W.append(el('p','note',t('mDoneS')));
+  return W;
+}
 function japMeter(tot){
-  tot=tot!=null?tot:(+S.total||0);const rate=japRate(),W=el('div','jmeter');W.append(el('h3',null,t('mT')));
-  const i=JSTEPS.findIndex(m=>tot<m),all=i<0,nx=all?JSTEPS[JSTEPS.length-1]:JSTEPS[i],pv=all||i===0?0:JSTEPS[i-1],pct=all?1:Math.min(1,(tot-pv)/(nx-pv));
-  const R0=80,cx=100,cy=96,a=Math.PI*(1-pct),ex=cx+R0*Math.cos(a),ey=cy-R0*Math.sin(a);
-  const g=el('div','jgauge');g.innerHTML=`<svg viewBox="0 0 200 108"><defs><linearGradient id="jmg" x1="0" x2="1"><stop offset="0" stop-color="#e8962a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs>
-    <path d="M20 96A80 80 0 0 1 180 96" fill="none" stroke="rgba(242,184,75,.16)" stroke-width="14" stroke-linecap="round"/>
-    ${pct>0.002?`<path d="M20 96A80 80 0 0 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="url(#jmg)" stroke-width="14" stroke-linecap="round"/>`:''}
-    ${[0,.25,.5,.75,1].map(f=>{const b=Math.PI*(1-f);return`<path d="M${(cx+66*Math.cos(b)).toFixed(1)} ${(cy-66*Math.sin(b)).toFixed(1)}L${(cx+60*Math.cos(b)).toFixed(1)} ${(cy-60*Math.sin(b)).toFixed(1)}" stroke="rgba(242,184,75,.5)" stroke-width="1.5"/>`;}).join('')}
-    <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" fill="#fff6dc"/></svg>`;
-  const c=el('div','jgc');c.append(el('b',null,jPct(pct)+'%'),el('small',null,all?t('mDoneS'):(pv?jLbl(pv)+' → ':'')+jLbl(nx)));g.append(c);W.append(g);
-  W.append(el('p','jnow',fmt(tot)+' '+t('naam')+' · '+t('mRate',{n:fmt(Math.round(rate))})));
+  tot=tot!=null?tot:(+S.total||0);const rate=japRate(),W=el('div','jmeter'),{all,nx,pv,pct,done}=jStep(tot),pc=Math.min(1,tot/1e7);
+  const hd=el('div','jhd');hd.append(el('h3',null,t('mT')),el('span',null,t('mStep',{n:done,m:32})));W.append(hd);
+  W.append(...jGauge({pct,pc,l0:pv?jLbl(pv):'0',l1:jLbl(nx),top:all?t('mDoneS'):t('mNextS',{m:jLbl(nx)}),sub:fmt(tot)+' '+t('naam'),leg:t('mLegS')}));
+  const w1=jSum(0,7),w0=jSum(7,7),ch=w0?Math.round((w1-w0)/w0*100):null,nw=all?null:jWhen(nx-tot,rate);
+  const tiles=el('div','jtiles');
+  [[fmt(Math.round(rate)),t('mT1'),t('mT1s',{n:(rate/BEADS).toFixed(1).replace('.0','')}),''],
+   [fmt(w1),t('mT2'),ch==null?'—':(ch>=0?'▲ ':'▼ ')+Math.abs(ch)+'% '+t('mT2s'),ch==null?'':ch>=0?'up':'dn'],
+   [fmt(jMonth()),t('mT3'),t('mT3s',{n:Math.floor(jMonth()/BEADS)}),''],
+   [all?'✓':nw?nw.when:'—',t('mT4'),all?t('mDoneS'):nw?nw.y:t('mNoRate'),'']].forEach(([a,b,s,cl])=>{
+    const d=el('div');d.append(el('small',null,b),el('b',null,a),el('em',cl,s));tiles.append(d);});
+  W.append(tiles);
+  W.append(jJourney(tot,rate));
   const lad=el('div','jlad');
-  [[0,9,'mLadL','mLadLs'],[9,18,'mLadT','mLadTs'],[18,32,'mLadC','mLadCs']].forEach(([f,to,k,ks])=>{const st=JSTEPS.slice(f,to),dn=st.filter(m=>tot>=m).length;
+  [[0,9,'mLadL',1,'mUL'],[9,18,'mLadT',10,'mUL'],[18,32,'mLadC',1,'mUC']].forEach(([f,to,k,mul,u])=>{const st=JSTEPS.slice(f,to),dn=st.filter(m=>tot>=m).length;
     const h=el('h4');h.append(el('span',null,t(k)),el('b',null,dn+'/'+st.length));lad.append(h);const row=el('div','jdots'+(st.length===9?' n9':''));
-    st.forEach((m,j)=>{const done=tot>=m,cur=m===nx&&!all,sp=el('span',done?'d':cur?'c':'',t(ks,{n:f===9?(j+1)*10:j+1}));
-      if(cur)sp.style.setProperty('--p',(pct*100).toFixed(1)+'%');sp.title=jLbl(m);row.append(sp);});lad.append(row);});
+    st.forEach((m,j)=>{const d=tot>=m,cur=m===nx&&!all,sp=el('span',d?'d':cur?'c':'',String((j+1)*mul));sp.append(el('small',null,t(u)));
+      if(cur)sp.style.setProperty('--p',(pct*100).toFixed(1)+'%');if(m===1e7)sp.classList.add('k');sp.title=jLbl(m);row.append(sp);});lad.append(row);});
   W.append(lad);
-  if(!all){[[nx,'mNextS'],[14e7,'m14Cr']].forEach(([n,k])=>{if(k==='m14Cr'&&n===nx)return;const r=el('div','jrow'),p2=Math.min(1,tot/n);
-    const top=el('div','jr1');top.append(el('b',null,k==='mNextS'?t(k,{m:jLbl(n)}):t(k)),el('span',null,jPct(k==='mNextS'?pct:p2)+'%'));
-    const bar=el('i'),f=el('em');f.style.width=Math.max(.6,(k==='mNextS'?pct:p2)*100)+'%';bar.append(f);
-    r.append(top,bar,el('small',null,t('mLeft',{n:fmt(n-tot)})+' · '+etaText(n-tot,rate)));W.append(r);});}
   if(rate&&!all)W.append(el('p','note jtip',t('mTip',{m:jLbl(nx),d:etaText(nx-tot,rate+BEADS).split(' · ')[0]})));
   return W;
 }
+/* v57 samooh ka gol meter: samooh ka kul jap, agli seedhi (ya samooh ka lakshya), 1 crore, aage ka safar */
+function gRate(){const ms=members(),d=new Date(),dm=d.getDate(),dw=(d.getDay()+6)%7+1;
+  if(dm>=7){return ms.reduce((a,m)=>a+(m.moKey===monthKey()?(+m.moB||0):0),0)/dm;}
+  return ms.reduce((a,m)=>a+(m.wkKey===weekKey()?(+m.wkB||0):0),0)/dw;}
+function gMeter(){
+  const tot=groupTotal(),goal=+(gGroup&&gGroup.goal)||0,rate=gRate(),W=el('div','jmeter gmeter'),st=jStep(tot),pc=Math.min(1,tot/1e7);
+  const useGoal=goal>0&&tot<goal,pct=useGoal?Math.min(1,tot/goal):st.pct;
+  const hd=el('div','jhd');hd.append(el('h3',null,t('gmT')),el('span',null,t('mStep',{n:st.done,m:32})));W.append(hd);
+  W.append(...jGauge({pct,pc,l0:useGoal?'0':(st.pv?jLbl(st.pv):'0'),l1:useGoal?fmt(goal):jLbl(st.nx),
+    top:useGoal?t('gGoal'):st.all?t('mDoneS'):t('mNextS',{m:jLbl(st.nx)}),sub:fmt(tot)+' '+t('naam'),leg:useGoal?t('gGoal'):t('mLegS')}));
+  const tw=useGoal?goal:st.nx,nw=st.all&&!useGoal?null:jWhen(tw-tot,rate);
+  const tiles=el('div','jtiles');
+  [[fmt(Math.round(rate)),t('gmT1'),t('mT1s2',{n:(rate/BEADS).toFixed(1).replace('.0','')}),''],
+   [fmt(Math.floor(groupToday()/BEADS)),t('gmT2'),fmt(groupToday())+' '+t('naam'),''],
+   [String(members().length),t('gMembers'),t('gmT3',{n:members().filter(isLive).length}),''],
+   [nw?nw.when:'—',useGoal?t('gmT4g'):t('mT4'),nw?nw.y:t('mNoRate'),'']].forEach(([a,b,s,cl])=>{
+    const d=el('div');d.append(el('small',null,b),el('b',null,a),el('em',cl,s));tiles.append(d);});
+  W.append(tiles);
+  W.append(jJourney(tot,rate));
+  W.append(el('p','note',t('gmNote')));
+  return W;
+}
+/* v56 group chart: sab sadasyon ki tulna — aaj / hafta / mahina / kul */
+let gcP='today';
+function gChart(){
+  const me=GB&&GB.uid,W=el('div','gchart'),hd=el('div','gch');hd.append(el('h3',null,t('gcT')));W.append(hd);
+  const sg=el('div','gcseg');[['today',t('pToday')],['week',t('pWeek')],['month',t('pMonth')],['all',t('gcAll')]].forEach(([k,l])=>{
+    const b=el('button',gcP===k?'on':'',l);b.onclick=()=>{gcP=k;W.replaceWith(gChart());};sg.append(b);});W.append(sg);
+  const rows=members().map(m=>{const v=gcP==='all'?+m.total||0:pval(m,gcP).b;return{m,v};}).sort((a,b)=>b.v-a.v);
+  const sum=rows.reduce((a,r)=>a+r.v,0),mx=Math.max(1,...rows.map(r=>r.v));
+  const tl=el('p','gcsum');tl.append(document.createTextNode(t('gcSum')+' '),el('b',null,gcP==='all'?fmt(sum)+' '+t('naam'):fmt(Math.floor(sum/BEADS))+' '+t('malasW')));W.append(tl);
+  const L=el('div','gcl');
+  rows.forEach((r,i)=>{const row=el('div','gcr'+(r.m.id===me?' me':'')+(i===0&&r.v>0?' top':''));
+    const nm=el('div','gcn');nm.append(el('span','gca',((r.m.name||'?').trim()[0]||'?').toUpperCase()),el('span',null,(r.m.name||'—')+(r.m.id===me?' ('+t('you')+')':'')));
+    const bar=el('i'),f=el('em');f.style.width=(r.v?Math.max(2,r.v/mx*100):0)+'%';bar.append(f);
+    const v=el('b',null,gcP==='all'?jShort(r.v):fmt(Math.floor(r.v/BEADS)));v.append(el('small',null,sum?Math.round(r.v/sum*100)+'%':'0%'));
+    row.append(nm,bar,v);L.append(row);});
+  W.append(L);W.append(el('p','note',gcP==='all'?t('gcNoteA'):t('gcNoteM')));
+  return W;
+}
+const jShort=n=>n>=1e7?+(n/1e7).toFixed(2)+(S.lang==='hi'?' करोड़':' Cr'):n>=1e5?+(n/1e5).toFixed(2)+(S.lang==='hi'?' लाख':' L'):fmt(n);
 function renderStats(){
   const td=today(),LT=lifeTime();let best=0;Object.values(S.hist).forEach(h=>{if(h&&h.b>best)best=h.b;});const st=streak();
   const tdT=dayTime(td),items=[[fmt(td.b),'todayJap'],[td.m+' / '+effT(),'malasToday'],[st+' '+t(st===1?'dayOne':'dayMany'),'streakL'],[fmt(S.total),'lifeJap']];
@@ -2507,8 +2644,7 @@ async function removeMember(m,isDup){
 function gLive(){
   const A0=$('#gLiveArea');if(!A0||!gGroup)return;const A=document.createElement('div');
   const tot=groupTotal(),goal=+gGroup.goal||0,me=GB&&GB.uid,creator=GB&&gGroup.createdBy===GB.uid;
-  if(goal){const h=el('h3',null,t('gGoal'));A.append(h);const bar=el('div','gbar'),fill=el('i');fill.style.width=Math.min(100,tot/goal*100)+'%';bar.append(fill);A.append(bar);
-    A.append(el('div','note',fmt(tot)+' / '+fmt(goal)+' '+t('naam')+' · '+Math.floor(Math.min(100,tot/goal*100))+'%'));}
+  A.append(gMeter());
   const sm=el('div','gsum');
   [[fmt(groupToday()),t('gToday')],[members().length,t('gMembers')],[members().filter(isLive).length,t('gLive')]].forEach(([a,b])=>{
     const d=el('div');d.append(el('b',null,String(a)),el('small',null,b));sm.append(d);});
@@ -2522,6 +2658,7 @@ function gLive(){
   seg(sg,[['today',t('pToday')],['week',t('pWeek')],['month',t('pMonth')]],gPeriod,v=>{gPeriod=v;gLive();});A.append(sg);
   const list=ranked(gPeriod),sumM=list.reduce((a,m)=>a+m.v.m,0),sumB=list.reduce((a,m)=>a+m.v.b,0);
   {const g=el('div','gtog');g.append(document.createTextNode(t('together')+' '),el('b',null,fmt(sumM)),document.createTextNode(' '+t('malasW')+' · '+fmt(sumB)+' '+t('naam')));A.append(g);}
+  A.append(gChart());
   const top=list.filter(m=>m.v.b>0).slice(0,3);
   if(top.length===3){const P=el('div','podium');const hs=[84,108,68];
     [1,0,2].forEach((i,k)=>{const m=top[i],c=el('div',i===0?'p1':'');
@@ -4020,9 +4157,19 @@ $('#gStrip').onclick=()=>{if(unread())gTab='chat';openGroup();};
 
 if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
 setInterval(updateUI,60000);   // roll over to a new day at midnight
+/* v56 strings (after older ones so they win) */
+Object.assign(T.en,{mStep:'Step {n}/{m}',mLegS:'Next step',mLegC:'1 crore ({p}%)',mT1:'Daily average',mT1s:'{n} malas · last 30 days',mT2:'This week',mT2s:'vs last week',mT3:'This month',mT3s:'{n} malas',mT4:'Next step by',mPad:'Big milestones',mNx:'Next step: {m}',mUL:'lakh',mUC:'crore',mLadL:'Lakh (1–9)',mLadT:'Lakh (10–90)',mLadC:'Crore (1–14)',gcT:'Everyone\'s chart',gcAll:'Total',gcSum:'Together:',gcNoteM:'Bars = malas · below = share of the group',gcNoteA:'Lifetime group jap · below = share of the group',
+  wn1:'📊 New jap meter: big gauge, daily average, this week vs last week, and when the next step comes',wn2:'🎯 Milestones: next step, 1 lakh, 1 crore and 14 crore, each with what is left and a date',wn3:'👥 In your group: "Everyone\'s chart" with today, week, month and total'});
+Object.assign(T.hi,{mStep:'सीढ़ी {n}/{m}',mLegS:'अगली सीढ़ी',mLegC:'1 करोड़ ({p}%)',mT1:'रोज़ औसत',mT1s:'{n} माला · पिछले 30 दिन',mT2:'यह हफ़्ता',mT2s:'पिछले हफ़्ते से',mT3:'इस महीने',mT3s:'{n} माला',mT4:'अगली सीढ़ी कब',mPad:'बड़े पड़ाव',mNx:'अगली सीढ़ी: {m}',mUL:'लाख',mUC:'करोड़',mLadL:'लाख (1–9)',mLadT:'लाख (10–90)',mLadC:'करोड़ (1–14)',gcT:'सबका चार्ट',gcAll:'कुल',gcSum:'समूह ने मिलकर:',gcNoteM:'बार = माला · नीचे = समूह में हिस्सा',gcNoteA:'जीवन भर का समूह जप · नीचे = समूह में हिस्सा',
+  wn1:'📊 नया जप मीटर: बड़ा गेज, रोज़ औसत, यह हफ़्ता बनाम पिछला, और अगली सीढ़ी कब आएगी',wn2:'🎯 बड़े पड़ाव: अगली सीढ़ी, 1 लाख, 1 करोड़ और 14 करोड़ — बाकी नाम और तारीख़ के साथ',wn3:'👥 समूह में "सबका चार्ट": आज, हफ़्ता, महीना और कुल'});
+/* v57 strings */
+Object.assign(T.en,{mJour:'The road ahead',gmT:'Group meter',gmT1:'Group daily average',mT1s2:'{n} malas a day',gmT2:'Malas today',gmT3:'{n} chanting now',gmT4g:'Goal by',gmNote:'Dates are at the group\'s pace this month.',
+  wn1:'🕉️ Group meter: a round meter for the whole group, with the next step, 1 crore and dates',wn2:'🛤️ The road ahead: 2 lakh, 3 lakh, 4 lakh… then 1 crore and 14 crore, each with an estimated date',wn3:'📊 Jap meter and "Everyone\'s chart" in the group'});
+Object.assign(T.hi,{mJour:'आगे का सफ़र',gmT:'समूह मीटर',gmT1:'समूह का रोज़ औसत',mT1s2:'रोज़ {n} माला',gmT2:'आज की माला',gmT3:'{n} अभी जप में',gmT4g:'लक्ष्य कब',gmNote:'तारीख़ें इस महीने की समूह की रफ़्तार से हैं।',
+  wn1:'🕉️ समूह मीटर: पूरे समूह का गोल मीटर — अगली सीढ़ी, 1 करोड़ और तारीख़ें',wn2:'🛤️ आगे का सफ़र: 2 लाख, 3 लाख, 4 लाख… फिर 1 करोड़ और 14 करोड़ — हर एक की अंदाज़न तारीख़',wn3:'📊 जप मीटर और समूह में "सबका चार्ट"'});
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='53';
+const WN='57';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=true;$('#wnBox').hidden=false;};
