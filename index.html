@@ -821,6 +821,8 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <div class="seg" id="sTheme"></div>
   <label class="row"><span><span data-t="fxSceneL"></span><small data-t="fxSceneS"></small></span><input type="checkbox" data-k="fxScene"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxDevL"></span><small data-t="fxDevS"></small></span><input type="checkbox" data-k="fxDev"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxMnFocL"></span><small data-t="fxMnFocS"></small></span><input type="checkbox" data-k="fxMnFoc"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxMnVisL"></span><small data-t="fxMnVisS"></small></span><input type="checkbox" data-k="fxMnVis"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxManL"></span><small data-t="fxManS"></small></span><input type="checkbox" data-k="fxMan"><i class="sw"></i></label>
   <div class="mnSz"><small data-t="mnAvT"></small><div class="seg" id="sMnAv"></div><small data-t="mnSzT" style="margin-top:10px"></small><div class="seg" id="sMnSz"></div><small data-t="mnColT" id="mnColL" style="margin-top:10px"></small><div class="seg" id="sMnCol"></div></div>
   <h3 data-t="nightT"></h3>
@@ -1262,7 +1264,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={mnCol:'blue',mnSize:'md',fxMan:true,mnAv:'resham',fxDev:true,fxScene:true,mfont:'',fxTassel:true,fxTwist:true,fxBel:true,fxKnot:true,fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={mnCol:'blue',mnSize:'md',fxMan:true,fxMnFoc:true,fxMnVis:true,mnAv:'resham',fxDev:true,fxScene:true,mfont:'',fxTassel:true,fxTwist:true,fxBel:true,fxKnot:true,fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gOther:{},gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1785,7 +1787,7 @@ function drawFull(){
       ctx.fillStyle=`rgba(255,235,210,${(.35*(1-fg)).toFixed(2)})`;ctx.beginPath();ctx.ellipse(P[0]-kr*.3,P[1]-kr*.3,kr*.35,kr*.22,a,0,7);ctx.fill();continue;}
     const q=it.q,P=prj(q[0],q[1],q[2]),P2=prj(q[0]+q[3],q[1]+q[4],q[2]+q[5]);
     const ang=Math.atan2(P2[1]-P[1],P2[0]-P[0])-Math.PI/2,rad=P[2]*it.R,spr=it.spr,sc=rad/spr.R,fg=fogOf(q[2]);
-    if(it.t===2){CAM.gx=P[0];drawTassel(P[0],P[1],rad,fg,tas.a);}
+    if(it.t===2){CAM.gx=P[0];CAM.meru={x:P[0],y:P[1]};drawTassel(P[0],P[1],rad,fg,tas.a);}
     ctx.save();ctx.translate(P[0],P[1]);ctx.rotate(ang+(((it.k||0)*1.7)%0.6-.3)*.4);
     ctx.drawImage(spr.c,-spr.C*sc,-spr.C*sc,spr.C*2*sc,spr.C*2*sc);ctx.restore();
     if(fg>.01){ctx.fillStyle=`rgba(${FOG.join()},${fg})`;ctx.beginPath();ctx.arc(P[0],P[1],rad*.99,0,7);ctx.fill();}
@@ -2127,8 +2129,8 @@ function renderSettings(){
     const l=document.createElement('span');l.textContent=t(k);b.append(i,l);
     b.onclick=()=>{S.thread=k;save();draw();renderSettings();};TH.append(b);});
   seg($('#sTarget'),[1,3,5,11,16,21,108].map(n=>[n,n]),S.target,v=>{S.target=+v;save();updateUI();renderSettings();});
-  seg($('#sMnAv'),['resham','deep','kamal','hans','titli','chandra'].map(k=>[k,t('mnA_'+k)]),MNAV[S.mnAv]?S.mnAv:'resham',v=>{S.mnAv=v;save();try{MN.apply();}catch(e){}renderSettings();});
-  {const r=!MNAV[S.mnAv];$('#sMnCol').hidden=!r;$('#mnColL').hidden=!r;}
+  seg($('#sMnAv'),['resham','deep','kamal','hans','titli','chandra','auto'].map(k=>[k,t('mnA_'+k)]),MNAV[S.mnAv]||S.mnAv==='auto'?S.mnAv:'resham',v=>{S.mnAv=v;save();try{MN.apply();}catch(e){}renderSettings();});
+  {const r=avK()==='resham';$('#sMnCol').hidden=!r;$('#mnColL').hidden=!r;}
   seg($('#sMnCol'),[['blue',t('mnCB')],['rang',t('mnCR')],['gold',t('mnCG')]],S.mnCol||'blue',v=>{S.mnCol=v;save();renderSettings();});
   seg($('#sMnSz'),[['sm',t('mnSm')],['md',t('mnMd')],['lg',t('mnLg')]],S.mnSize||'md',v=>{S.mnSize=v;save();renderSettings();});{const z=$('.mnSz');if(z)z.hidden=S.fxMan===false;}
   seg($('#sAmb'),[['off',t('off')],['theme',t('aTheme')],['bowl',t('aBowl')],['bansuri',t('aBansuri')],['rain',t('aRain')],['sea',t('aSea')],['wind',t('aWind')],['nadi',t('nadi')],['tanpura',t('tanpura')],['om',t('om')]],S.amb,v=>{S.amb=v;save();ensureAudio();if(v==='off')stopAmb();else startAmb();renderSettings();});
@@ -4314,19 +4316,21 @@ const DV=(()=>{
   return{apply,mala(){pend=true;}};
 })();
 
-Object.assign(T.en,{mnAvT:'Avatar',mnA_resham:'Silky spirit',mnA_deep:'Deep pari',mnA_kamal:'Kamal pari',mnA_hans:'Hans jyoti',mnA_titli:'Titli aatma',mnA_chandra:'Chandra shishu',fxManS:'A tiny being of light (choose its avatar below): it wanders when there is no jap, comes to your bead when you chant, and grows calmer as the mala goes on'});
-Object.assign(T.hi,{mnAvT:'अवतार',mnA_resham:'रेशमी आत्मा',mnA_deep:'दीप-परी',mnA_kamal:'कमल-परी',mnA_hans:'हंस-ज्योति',mnA_titli:'तितली-आत्मा',mnA_chandra:'चंद्र-शिशु',fxManS:'रोशनी का नन्हा अवतार (नीचे चुनें): जप न हो तो भटकता है, मनका चलाते ही पास आता है, और माला आगे बढ़ते-बढ़ते शांत होता जाता है'});
+Object.assign(T.en,{mnAvT:'Avatar',mnA_resham:'Silky spirit',mnA_deep:'Deep pari',mnA_kamal:'Kamal pari',mnA_hans:'Hans jyoti',mnA_titli:'Titli aatma',mnA_chandra:'Chandra shishu',mnA_auto:'From mantra',fxMnFocL:'Companion in eyes-closed',fxMnFocS:'With eyes closed, the avatar stays as a soft light that rises and falls like a breath',fxMnVisL:'Sangat avatars',fxMnVisS:'When someone in your group is chanting, their avatar sometimes flies across your screen and waves',fxManS:'A tiny being of light (choose its avatar below): it wanders when there is no jap, comes to your bead when you chant, and grows calmer as the mala goes on'});
+Object.assign(T.hi,{mnAvT:'अवतार',mnA_resham:'रेशमी आत्मा',mnA_deep:'दीप-परी',mnA_kamal:'कमल-परी',mnA_hans:'हंस-ज्योति',mnA_titli:'तितली-आत्मा',mnA_chandra:'चंद्र-शिशु',mnA_auto:'मंत्र से',fxMnFocL:'आँखें बंद में साथी',fxMnFocS:'आँखें बंद करने पर अवतार हल्की रोशनी बनकर साथ रहता है, जो साँस की तरह घटती-बढ़ती है',fxMnVisL:'संगत के अवतार',fxMnVisS:'समूह में कोई अभी जप कर रहा हो, तो उसका अवतार कभी-कभी आपकी स्क्रीन से उड़कर हाथ हिलाता है',fxManS:'रोशनी का नन्हा अवतार (नीचे चुनें): जप न हो तो भटकता है, मनका चलाते ही पास आता है, और माला आगे बढ़ते-बढ़ते शांत होता जाता है'});
 const mnTr=(k,v)=>t(k,v);   // MN ke andar 't' samay hai, isliye anuvaad yahan se
 /* ================= v62: मन का प्रतीक — रोशनी की नन्ही आकृति (poonchh wali, neeli / rang badalti) =================
    Jap na ho to kinaron par bhatakti hai; manka chalte hi manke ke paas aa jaati hai; chalte hue kirne aur chamakte daane chhodti hai.
    Ginti ke ank, guru ji ki photo, upar ke dibbe aur neeche bhagwan ke kone se door rehti hai. Halka: ek SVG, koi filter/blur nahi. */
 const MNAV={deep:`<ellipse class="mnRing" cx="80" cy="40" rx="13" ry="3.6" fill="none" stroke="#ffe9a8" stroke-width="3"/><path class="mnWl" data-p="70 82" d="M70 78 Q46 56 43 76 Q48 92 70 86Z" fill="url(#mnAw)"/><path class="mnWr" data-p="90 82" d="M90 78 Q114 56 117 76 Q112 92 90 86Z" fill="url(#mnAw)"/><path d="M80 44 C63 66 61 93 80 106 C99 93 97 66 80 44Z" fill="url(#mnAf)"/><path d="M80 70 C73 83 74 97 80 102 C86 97 87 83 80 70Z" fill="#fffbe6" opacity=".85"/><g class="mnEo"><ellipse cx="74.6" cy="86" rx="2.4" ry="3.1" fill="#5a2a10"/><ellipse cx="85.4" cy="86" rx="2.4" ry="3.1" fill="#5a2a10"/><circle cx="75.39999999999999" cy="84.8" r=".9" fill="#fff"/><circle cx="86.2" cy="84.8" r=".9" fill="#fff"/></g><path class="mnEc" d="M71.6 86 Q74.6 89.2 77.6 86 M82.4 86 Q85.4 89.2 88.4 86" stroke="#5a2a10" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0"/><ellipse cx="71" cy="92" rx="3" ry="1.8" fill="#ff8a8a" opacity=".55"/><ellipse cx="89" cy="92" rx="3" ry="1.8" fill="#ff8a8a" opacity=".55"/>`,kamal:`<ellipse class="mnRing" cx="80" cy="44" rx="11" ry="3.1" fill="none" stroke="#ffe9a8" stroke-width="3"/><path class="mnWl" data-p="72 76" d="M72 72 Q49 48 45 70 Q49 85 72 80Z" fill="url(#mnAw)"/><path class="mnWr" data-p="88 76" d="M88 72 Q111 48 115 70 Q111 85 88 80Z" fill="url(#mnAw)"/><path d="M69 76 Q80 69 91 76 L93 93 Q80 97 67 93Z" fill="#ffe1ec"/><circle cx="80" cy="61" r="13" fill="url(#mnAs)"/><g class="mnEo"><ellipse cx="75.2" cy="61" rx="2.4" ry="3.1" fill="#3a2010"/><ellipse cx="84.8" cy="61" rx="2.4" ry="3.1" fill="#3a2010"/><circle cx="76.0" cy="59.8" r=".9" fill="#fff"/><circle cx="85.6" cy="59.8" r=".9" fill="#fff"/></g><path class="mnEc" d="M72.2 61 Q75.2 64.2 78.2 61 M81.8 61 Q84.8 64.2 87.8 61" stroke="#3a2010" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0"/><path d="M76.5 67 q3.5 2.4 7 0" stroke="#c0506a" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="65" rx="3" ry="1.8" fill="#ff8a8a" opacity=".55"/><ellipse cx="88" cy="65" rx="3" ry="1.8" fill="#ff8a8a" opacity=".55"/><g transform="translate(80 104)"><ellipse cx="0" cy="2" rx="27" ry="5.5" fill="#2f7a3a"/><path d="M0 -4 q-20 -6 -28 -20 q16 -2 28 20z M0 -4 q20 -6 28 -20 q-16 -2 -28 20z" fill="#f39ab0"/><path d="M0 -2 q-12 -8 -12 -24 q12 6 12 24z M0 -2 q12 -8 12 -24 q-12 6 -12 24z" fill="#f8b8c8"/><path d="M0 0 q-6 -12 0 -26 q6 14 0 26z" fill="#ffd6e2"/></g>`,hans:`<ellipse class="mnRing" cx="96" cy="32" rx="10" ry="2.8" fill="none" stroke="#ffe9a8" stroke-width="3"/><path class="mnWl" data-p="78 86" d="M78 82 Q46 46 40 66 Q46 87 78 90Z" fill="url(#mnAw)"/><ellipse cx="82" cy="90" rx="25" ry="11.5" fill="url(#mnAb)"/><path d="M98 86 Q108 70 100 56 Q96 48 100 42" stroke="#f4f9ff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="101" cy="43" r="7" fill="#f4f9ff"/><path d="M107 43 l8 2.4 -8 2.4z" fill="#ffb347"/><g class="mnEo"><circle cx="101" cy="41.5" r="2" fill="#2a3a5a"/></g><path class="mnEc" d="M98.4 41.5 q2.4 2.4 4.8 0" stroke="#2a3a5a" stroke-width="1.8" fill="none" opacity="0"/><path class="mnWr" data-p="88 87" d="M86 84 Q118 52 125 70 Q118 89 88 90Z" fill="url(#mnAw)" opacity=".92"/>`,titli:`<ellipse class="mnRing" cx="80" cy="45" rx="9" ry="2.5" fill="none" stroke="#ffe9a8" stroke-width="3"/><g class="mnWl" data-p="80 78"><path d="M78 74 Q38 32 32 62 Q34 81 78 80Z" fill="url(#mnAt)" opacity=".92"/><path d="M78 82 Q44 88 49 108 Q64 112 78 86Z" fill="url(#mnAt)" opacity=".78"/><circle cx="51" cy="61" r="4.5" fill="#fff" opacity=".7"/></g><g class="mnWr" data-p="80 78"><path d="M82 74 Q122 32 128 62 Q126 81 82 80Z" fill="url(#mnAt)" opacity=".92"/><path d="M82 82 Q116 88 111 108 Q96 112 82 86Z" fill="url(#mnAt)" opacity=".78"/><circle cx="109" cy="61" r="4.5" fill="#fff" opacity=".7"/></g><ellipse cx="80" cy="85" rx="4.6" ry="17" fill="url(#mnAs)"/><path d="M77 55 q-4 -8 -9 -10 M83 55 q4 -8 9 -10" stroke="#ffe9b8" stroke-width="1.6" fill="none"/><circle cx="68" cy="45" r="2" fill="#fff"/><circle cx="92" cy="45" r="2" fill="#fff"/><circle cx="80" cy="62" r="9.5" fill="url(#mnAs)"/><g class="mnEo"><ellipse cx="76.4" cy="62" rx="2.4" ry="3.1" fill="#3a2010"/><ellipse cx="83.6" cy="62" rx="2.4" ry="3.1" fill="#3a2010"/><circle cx="77.2" cy="60.8" r=".9" fill="#fff"/><circle cx="84.39999999999999" cy="60.8" r=".9" fill="#fff"/></g><path class="mnEc" d="M73.4 62 Q76.4 65.2 79.4 62 M80.6 62 Q83.6 65.2 86.6 62" stroke="#3a2010" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0"/>`,chandra:`<path d="M78.8 50.0A32 32 0 1 0 109.5 94.4A27 27 0 0 1 78.8 50.0Z" fill="#f4efdc"/><path d="M78.8 50.0A32 32 0 1 0 109.5 94.4A27 27 0 0 1 78.8 50.0Z" fill="none" stroke="#fffbe6" stroke-width="1.5" opacity=".6"/><ellipse class="mnRing" cx="88" cy="56" rx="9" ry="2.5" fill="none" stroke="#ffe9a8" stroke-width="3"/><path d="M96 84 Q110 96 104 112" stroke="#cfe6ff" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M79 80 Q88 75 97 80 Q99 91 88 93 Q77 91 79 80Z" fill="#dbeeff"/><circle cx="88" cy="69" r="10" fill="url(#mnAb)"/><g class="mnEo"><ellipse cx="84.2" cy="69" rx="2.4" ry="3.1" fill="#2a3a5a"/><ellipse cx="91.8" cy="69" rx="2.4" ry="3.1" fill="#2a3a5a"/><circle cx="85.0" cy="67.8" r=".9" fill="#fff"/><circle cx="92.6" cy="67.8" r=".9" fill="#fff"/></g><path class="mnEc" d="M81.2 69 Q84.2 72.2 87.2 69 M88.8 69 Q91.8 72.2 94.8 69" stroke="#2a3a5a" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0"/>`},MNHUE={deep: 38, kamal: 340, hans: 205, titli: 275, chandra: 215};
+const MNAUTO={radhe:'kamal',hk:'kamal',vasudev:'kamal',shiv:'chandra',om:'chandra',ram:'deep',sitaram:'deep',waheguru:'deep',narayan:'hans',ganesh:'titli'};
+const avK=()=>S.mnAv==='auto'?(MNAUTO[S.mantra]||'resham'):(S.mnAv||'resham');
 const MN=(()=>{
   const NS='http://www.w3.org/2000/svg',box=document.createElement('div');box.id='mnBox';box.setAttribute('aria-hidden','true');
   const sv=document.createElementNS(NS,'svg');box.append(sv);document.body.append(box);
   const Sn=Math.sin,Cs=Math.cos,PI=Math.PI,cl=x=>x<0?0:x>1?1:x;
   let G,PT,RY,body,eyeO,eyeC,stA,stB,stC,stD,SS,TL,tS,ring,lt=false,WG=[];
-  function paint(){lt=S.theme==='ganga';
+  function paint(){lt=S.theme==='ganga';pav=avK();VG=null;vis=null;
     sv.innerHTML=`<defs>
       <radialGradient id="mnBody" cx=".42" cy=".38" r=".7"><stop class="s0" offset="0"/><stop class="s1" offset=".4"/><stop class="s2" offset="1"/></radialGradient>
       <radialGradient id="mnGl"><stop class="g0" offset="0"/><stop class="g1" offset="1" stop-opacity="0"/></radialGradient><radialGradient id="mnAf" cx=".5" cy=".72" r=".75"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#ffd04a"/><stop offset=".85" stop-color="#ff7a12"/><stop offset="1" stop-color="#ff4d00"/></radialGradient><radialGradient id="mnAs" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffe9b8"/><stop offset="1" stop-color="#f2b84b"/></radialGradient><radialGradient id="mnAb" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dbeeff"/><stop offset="1" stop-color="#9cc8ff"/></radialGradient><linearGradient id="mnAw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#cfe6ff" stop-opacity=".4"/></linearGradient><linearGradient id="mnAt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6f0"/><stop offset=".5" stop-color="#c9a8ff"/><stop offset="1" stop-color="#8fd8ff"/></linearGradient></defs>
@@ -4342,12 +4346,12 @@ const MN=(()=>{
         <ellipse cx="-5.6" cy="2" rx="1.6" ry="1" fill="#ff9fb8" opacity=".5"/><ellipse cx="5.6" cy="2" rx="1.6" ry="1" fill="#ff9fb8" opacity=".5"/></g>`;
     const g=c=>sv.querySelector('.'+c);G=g('mnG');PT=g('mnP');RY=g('mnRay');body=g('mnBd');eyeO=g('mnEo');SS=[g('mnS0'),g('mnS1'),g('mnS2')];TL=sv.querySelector('#mnTl');tS=[g('t0'),g('t1'),g('t2')];ring=g('mnRing');eyeC=g('mnEc');
     stA=g('s0');stB=g('s1');stC=g('s2');stD=[g('g0'),g('g1')];WG=[];
-    const av=MNAV[S.mnAv];if(av){[...G.children].forEach(e=>{if(!/mnHalo|mnRay|mnS\d/.test(e.getAttribute('class')||''))e.remove();});
+    const av=MNAV[avK()];if(av){[...G.children].forEach(e=>{if(!/mnHalo|mnRay|mnS\d/.test(e.getAttribute('class')||''))e.remove();});
       G.insertAdjacentHTML('beforeend',`<g transform="scale(.5) translate(-80 -76)">${av}</g>`);
-      SS.forEach(e=>e.setAttribute('opacity',S.mnAv==='hans'?'.9':'.5'));
+      SS.forEach(e=>e.setAttribute('opacity',avK()==='hans'?'.9':'.5'));
       ring=g('mnRing');eyeO=g('mnEo');eyeC=g('mnEc');
       WG=[...sv.querySelectorAll('.mnWl,.mnWr')].map(e=>({e,l:e.classList.contains('mnWl'),p:e.dataset.p}));}}
-  function hue(){if(MNHUE[S.mnAv]!=null)return MNHUE[S.mnAv];if(S.mnCol==='gold')return 42;if(S.mnCol==='rang'){hT+=.033*24*(1-.75*st);return hT%360;}return 203;}
+  function hue(){if(MNHUE[avK()]!=null)return MNHUE[avK()];if(S.mnCol==='gold')return 42;if(S.mnCol==='rang'){hT+=.033*24*(1-.75*st);return hT%360;}return 203;}
   function colors(h){const L=lt?-12:0;
     stA.setAttribute('stop-color',`hsl(${h},100%,${97+L/3}%)`);stB.setAttribute('stop-color',`hsl(${h},95%,${78+L}%)`);stC.setAttribute('stop-color',`hsl(${(h+25)%360},90%,${62+L}%)`);
     stC.setAttribute('stop-opacity',lt?'.95':'.85');stD[0].setAttribute('stop-color',`hsl(${h},100%,${lt?60:75}%)`);stD[0].setAttribute('stop-opacity',lt?'.45':'.42');stD[1].setAttribute('stop-color',`hsl(${h},100%,70%)`);
@@ -4360,63 +4364,100 @@ const MN=(()=>{
     if(S.view==='full'&&CAM&&CAM.thumb){P={x:cr.left+CAM.thumb.x,y:cr.top+CAM.thumb.y};if(CAM.cx!=null)C={x:cr.left+CAM.cx,y:cr.top+CAM.cy,r:(CAM.ar||60)+26};}
     if(!C)C={x:sr.left+sr.width/2,y:sr.top+sr.height*.45,r:90};
     const top=sr.top+24,bot=sr.bottom-(S.fxDev!==false?215:70),lx=Math.max(26,sr.left+sr.width*.09),rx=Math.min(W-26,sr.right-sr.width*.09);
-    R={P,C,W,H,zones:[[lx,top+30],[lx,(top+bot)/2],[lx,bot],[rx,top+30],[rx,(top+bot)/2],[rx,bot],[(lx+C.x)/2,top+10],[(rx+C.x)/2,top+10]],top,bot};}
+    let M=null;if(S.view==='full'&&CAM&&CAM.meru)M={x:cr.left+CAM.meru.x,y:cr.top+CAM.meru.y};
+    R={P,C,M,W,H,zones:[[lx,top+30],[lx,(top+bot)/2],[lx,bot],[rx,top+30],[rx,(top+bot)/2],[rx,bot],[(lx+C.x)/2,top+10],[(rx+C.x)/2,top+10]],top,bot};}
   function newTarget(){const z=R.zones[Math.floor(Math.random()*R.zones.length)];tgt={x:z[0]+(Math.random()-.5)*30,y:z[1]+(Math.random()-.5)*40};nextT=t+(3.5+Math.random()*3)*(1+st*1.5);}
   function emit(n,spd,h){for(let i=0;i<n;i++){if(parts.length>70)parts.shift();const a=Math.random()*2*PI,v=spd*(.3+Math.random()*.7),tx=pos.x+Cs(ang)*10*zs(),ty=pos.y+Sn(ang)*10*zs();
     parts.push({x:tx+(Math.random()-.5)*4,y:ty+(Math.random()-.5)*4,vx:Cs(a)*v*.4-vel.x*.05,vy:Sn(a)*v*.4-vel.y*.05-4,l:0,L:.7+Math.random()*.8,s:.8+Math.random()*1.6,h:(h+(Math.random()-.5)*30+360)%360,st:Math.random()<.18});}}
   const zs=()=>({sm:.75,md:1,lg:1.3}[S.mnSize]||1);
   /* sthirta 0..1: maala jitni aage, man utna shaant (aaj ki maalaayein bhi thoda jodti hain) */
   function steady(){let m=0;try{m=+today().m||0;}catch(e){}return cl(.78*Math.min(S.n||0,BEADS)/BEADS+.22*Math.min(1,m/5));}
-  let st=0;
+  let st=0,loveT=-99,wakeT=-99,meruT=-99,pendM=false,zzT=0,pav='',vis=null,nextVis=6,VG=null;const SLP=40;
   function draw(dt){
-    const idle=t-lastC;f=Math.max(0,f-dt*(idle>3?.12:.03));st+=(steady()-st)*Math.min(1,dt*1.5);const calm=f,P=R.P,h=hue();colors(h);
+    const idle=t-lastC;f=Math.max(0,f-dt*(idle>3?.12:.03));st+=(steady()-st)*Math.min(1,dt*1.5);const calm=f,P=R.P,h=hue();colors(h);const foc=document.body.classList.contains('focus'),mk=t-meruT,mer=mk>=0&&mk<3.4&&!!R.M,slp=!foc&&!mer&&idle>SLP;
     let goal;const away=-16*Math.sign(P.x-R.C.x||1);
-    if(t-pulse<2.2){const k=(t-pulse)/2.2;goal={x:P.x+away*1.6,y:P.y-70-20*Sn(PI*k)};}
+    if(foc){goal={x:R.W/2,y:R.H*.4};}
+    else if(mer){goal=mk<2.7?{x:R.M.x+(mk<1.2?0:0),y:R.M.y-24}:{x:P.x+away,y:P.y-24};}
+    else if(slp){goal={x:P.x+away*1.3,y:P.y+4};}
+    else if(t-pulse<2.2&&!R.M){const k=(t-pulse)/2.2;goal={x:P.x+away*1.6,y:P.y-70-20*Sn(PI*k)};}
     else if(calm>.05){const r=8+(1-calm)*40,a=t*(1-calm*.5);goal={x:P.x+away+r*Cs(a)*.7,y:P.y-24+r*.5*Sn(a*1.3)};}
     else{if(!tgt||t>nextT)newTarget();goal={x:tgt.x+(P.x+away*2-tgt.x)*st*.45,y:tgt.y+(P.y-30-tgt.y)*st*.45};}   // shaant man maala se door nahi jaata
-    const dk=t-dart<.45,k=dk?24:calm>.05?6:1.1*(1-.55*st),damp=dk?.82:.9;
+    const dk=t-dart<.45,k=dk?24:foc?3:mer?7:slp?2.2:calm>.05?6:1.1*(1-.55*st),damp=dk?.82:.9;
     vel.x=(vel.x+(goal.x-pos.x)*k*dt)*damp;vel.y=(vel.y+(goal.y-pos.y)*k*dt)*damp;
-    const wob=(1-calm)*9*(1-.8*st);pos.x+=vel.x*dt*8+Sn(t*1.1)*wob*dt;pos.y+=vel.y*dt*8+Cs(t*.9)*wob*dt;
-    const dx=pos.x-R.C.x,dy=pos.y-R.C.y,dd=Math.hypot(dx,dy);if(dd<R.C.r&&!dk){const p=(R.C.r-dd)/R.C.r;pos.x+=dx/(dd||1)*p*6;pos.y+=dy/(dd||1)*p*6;}
+    const wob=(1-calm)*9*(1-.8*st)*(slp||foc||mer?.08:1);pos.x+=vel.x*dt*8+Sn(t*1.1)*wob*dt;pos.y+=vel.y*dt*8+Cs(t*.9)*wob*dt;
+    const dx=pos.x-R.C.x,dy=pos.y-R.C.y,dd=Math.hypot(dx,dy);if(dd<R.C.r&&!dk&&!foc&&!mer&&!slp){const p=(R.C.r-dd)/R.C.r;pos.x+=dx/(dd||1)*p*6;pos.y+=dy/(dd||1)*p*6;}
     pos.x=Math.max(14,Math.min(R.W-14,pos.x));pos.y=Math.max(R.top,Math.min(R.H-60,pos.y));
     /* poonchh: chalne ki ulti disha mein, dheere ghoomti */
     const sp=Math.hypot(vel.x,vel.y),want=sp>1.5?Math.atan2(vel.y,vel.x)+PI:PI/2+.25*Sn(t*1.2);let da=want-ang;while(da>PI)da-=2*PI;while(da<-PI)da+=2*PI;ang+=da*Math.min(1,dt*5);
-    const z=zs(),ca=Cs(ang),sa=Sn(ang),px=-sa,py=ca,wf=5-2.4*st,amp=(1-.55*st)*(1+Math.min(1,sp*.04));
-    [[-4.6,30,1.1],[0,40,0],[4.6,28,2.2]].forEach(([bx,Ln,ph],i)=>{const Lx=Ln*(1+Math.min(.35,sp*.012))*(MNAV[S.mnAv]?(S.mnAv==='hans'?.9:.55):1),by=MNAV[S.mnAv]?14:9,
+    const z=zs(),ca=Cs(ang),sa=Sn(ang),px=-sa,py=ca,wf=5-2.4*st,amp=(1-.55*st)*(1+Math.min(1,sp*.04))*(slp?.22:foc?.45:1);
+    [[-4.6,30,1.1],[0,40,0],[4.6,28,2.2]].forEach(([bx,Ln,ph],i)=>{const Lx=Ln*(1+Math.min(.35,sp*.012))*(MNAV[avK()]?(avK()==='hans'?.9:.55):1),by=MNAV[avK()]?14:9,
       q=(d,o)=>`${(bx+ca*d+px*o).toFixed(1)} ${(by+sa*d+py*o).toFixed(1)}`,w1=Sn(t*wf+ph)*4*amp,w2=Sn(t*wf+ph-1.5)*5.5*amp,w3=Sn(t*wf+ph-2.8)*6*amp;
       SS[i].setAttribute('d',`M${q(0,0)} C${q(Lx*.35,w1)} ${q(Lx*.7,w2)} ${q(Lx,w3)}`);});
     TL.setAttribute('x1',0);TL.setAttribute('y1',9);TL.setAttribute('x2',(ca*44).toFixed(1));TL.setAttribute('y2',(9+sa*44).toFixed(1));
     ring.setAttribute('transform',`translate(0 ${(Sn(t*2)*.8).toFixed(2)})`);
-    if(WG.length){const a=(6+16*(1-st)*(1-calm*.5))*(.5+.5*Sn(t*(10-6*st-3*calm)));WG.forEach(w=>w.e.setAttribute('transform',`rotate(${(w.l?-a:a).toFixed(1)} ${w.p})`));}
-    const blink=(t%3.8)<.12,happy=calm>.4;eyeO.setAttribute('opacity',blink||happy?0:1);eyeC.setAttribute('opacity',blink||happy?1:0);
+    if(WG.length){const a=(6+16*(1-st)*(1-calm*.5))*(.5+.5*Sn(t*(10-6*st-3*calm)))*(slp?.08:foc?.35:1);WG.forEach(w=>w.e.setAttribute('transform',`rotate(${(w.l?-a:a).toFixed(1)} ${w.p})`));}
+    const blink=(t%3.8)<.12,happy=calm>.4||slp||foc||t-loveT<1.3||(mer&&mk>1.2&&mk<2.7);eyeO.setAttribute('opacity',blink||happy?0:1);eyeC.setAttribute('opacity',blink||happy?1:0);
     /* kirne: sir ke chaaron taraf chhoti chamakti rekhaayein */
     const rb=t-dart<.5?1:0,sc2=`hsl(${h},100%,${lt?50:92}%)`;let ry='';
     [[15,-13,1.1,0],[-18,3,.85,1.9],[13,9,.7,3.4]].forEach(([x,y,k,ph])=>{const tw=Math.max(0,Sn(t*(2.2-st)+ph)),r=(2.6+rb*1.5)*k*tw;if(r<.3)return;
       ry+=`<path d="M${x} ${(y-r).toFixed(1)}L${(x+r*.28).toFixed(1)} ${(y-r*.28).toFixed(1)}L${(x+r).toFixed(1)} ${y}L${(x+r*.28).toFixed(1)} ${(y+r*.28).toFixed(1)}L${x} ${(y+r).toFixed(1)}L${(x-r*.28).toFixed(1)} ${(y+r*.28).toFixed(1)}L${(x-r).toFixed(1)} ${y}L${(x-r*.28).toFixed(1)} ${(y-r*.28).toFixed(1)}Z" fill="${sc2}" opacity="${(.5+tw*.5).toFixed(2)}"/>`;});
     for(let i=0;i<4;i++){const a=i/4*2*PI+PI/4+t*.4*(1-.6*st),tw=.3+.7*Math.abs(Sn(t*2.6*(1-.5*st)+i*1.9)),r0=12,r1=r0+2+tw*3+rb*4;
       ry+=`<path d="M${(Cs(a)*r0).toFixed(1)} ${(Sn(a)*r0-1).toFixed(1)}L${(Cs(a)*r1).toFixed(1)} ${(Sn(a)*r1-1).toFixed(1)}" stroke="${sc2}" stroke-width="1" stroke-linecap="round" opacity="${(tw*(.3+calm*.35)).toFixed(2)}"/>`;}
-    RY.innerHTML=ry;
-    G.setAttribute('transform',`translate(${pos.x.toFixed(1)} ${(pos.y+Sn(t*2.2)*1.6).toFixed(1)}) scale(${(z*(1+calm*.08)).toFixed(3)})`);
-    const hl=G.querySelector('.mnHalo');hl.setAttribute('r',(22+calm*8+(t-dart<.5?8*(1-(t-dart)/.5):0)).toFixed(1));
+    RY.innerHTML=slp||foc?'':ry;
+    {const lk=t-loveT,wk=t-wakeT;let rot=0,sc=1;
+      if(lk>=0&&lk<.9)rot=360*(1-Math.pow(1-lk/.9,3));
+      if(mer&&mk>=1.2&&mk<2.7)rot=24*Sn(PI*(mk-1.2)/1.5);
+      if(slp)rot=-14;if(wk>=0&&wk<.6)sc=1+.28*Sn(PI*wk/.6);if(foc)sc*=1+.1*Sn(2*PI*t/5);
+      G.setAttribute('transform',`translate(${pos.x.toFixed(1)} ${(pos.y+Sn(t*(slp?1:2.2))*1.6).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(z*(1+calm*.08)*sc).toFixed(3)})`);}
+    const hl=G.querySelector('.mnHalo');hl.setAttribute('r',foc?(18+16*(.5+.5*Sn(2*PI*t/5))).toFixed(1):(22+calm*8+(t-dart<.5?8*(1-(t-dart)/.5):0)).toFixed(1));
     /* daane: chalte hue zyada, jap par chamak */
-    emitAcc+=dt*((6+sp*1.2)*(1-.55*st)+(dk?40:0)+calm*4);const n=Math.floor(emitAcc);emitAcc-=n;if(n)emit(n,10,h);
+    emitAcc+=dt*((6+sp*1.2)*(1-.55*st)+(dk?40:0)+calm*4)*(slp||foc?.06:1);const n=Math.floor(emitAcc);emitAcc-=n;if(n)emit(n,10,h);
     if(t-spark<.05)emit(16,40,h);
     if(t-pulse>=0&&t-pulse<.05){emit(40,70,h);pulse-=.06;}
+    if(slp&&t-zzT>1.4){zzT=t;parts.push({x:pos.x+10*z,y:pos.y-14*z,vx:5,vy:-11,l:0,L:2.2,s:1,h,zz:true});}
     let s='';parts=parts.filter(p=>(p.l+=dt)<p.L);
     for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;const a=1-p.l/p.L,c=`hsl(${p.h},100%,${lt?55:82}%)`;
+      if(p.zz){s+=`<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" font-size="${(9+p.l*4).toFixed(1)}" font-family="Mukta,sans-serif" font-weight="600" fill="${lt?'#7a5a2a':'#e8f0ff'}" opacity="${(Math.min(1,p.l*2)*a*.9).toFixed(2)}">z</text>`;continue;}
+      if(p.hr){const r=3.2*(.6+.4*a);s+=`<path d="M${p.x.toFixed(1)} ${(p.y+r).toFixed(1)}c${(-r*1.6).toFixed(1)} ${(-r*1.1).toFixed(1)} ${(-r*.9).toFixed(1)} ${(-r*2.4).toFixed(1)} 0 ${(-r*1.4).toFixed(1)}c${(r*.9).toFixed(1)} ${(-r).toFixed(1)} ${(r*1.6).toFixed(1)} ${(r*.3).toFixed(1)} 0 ${(r*1.4).toFixed(1)}z" fill="#ff7aa8" opacity="${a.toFixed(2)}"/>`;continue;}
       if(p.st){const r=p.s*2.2*a;s+=`<path d="M${p.x.toFixed(1)} ${(p.y-r).toFixed(1)}L${(p.x+r*.3).toFixed(1)} ${(p.y-r*.3).toFixed(1)}L${(p.x+r).toFixed(1)} ${p.y.toFixed(1)}L${(p.x+r*.3).toFixed(1)} ${(p.y+r*.3).toFixed(1)}L${p.x.toFixed(1)} ${(p.y+r).toFixed(1)}L${(p.x-r*.3).toFixed(1)} ${(p.y+r*.3).toFixed(1)}L${(p.x-r).toFixed(1)} ${p.y.toFixed(1)}L${(p.x-r*.3).toFixed(1)} ${(p.y-r*.3).toFixed(1)}Z" fill="${c}" opacity="${a.toFixed(2)}"/>`;}
       else s+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.s*(.5+a*.5)*z).toFixed(1)}" fill="${c}" opacity="${(a*.85).toFixed(2)}"/>`;}
     PT.innerHTML=s;
+    visit(dt,foc);
+  }
+  const VIS=['resham','deep','kamal','hans','titli','chandra'];
+  function visit(dt,foc){
+    if(!vis){if(foc||S.fxMnVis===false||!S.gCode||t<nextVis)return;nextVis=t+45+Math.random()*40;
+      let L=[];try{const me=GB&&GB.uid;L=members().filter(m=>m.id!==me&&isLive(m));}catch(e){}if(!L.length)return;
+      const m=L[Math.floor(Math.random()*L.length)],k=VIS[hashId(m.id)%VIS.length],dir=Math.random()<.5?1:-1;
+      const art=MNAV[k]?`<g transform="scale(.42) translate(-80 -76)">${MNAV[k].replace(/class="mn(Ring|Eo|Ec)"/g,'').replace(/mnW([lr])/g,'vW$1')}</g>`
+        :`<circle r="9" fill="#a8d8ff"/><circle r="9" fill="#ffffff" opacity=".35" cx="-2" cy="-3"/><path d="M-5 -1 q1.6 1.8 3.2 0 M1.8 -1 q1.6 1.8 3.2 0" stroke="#10223a" stroke-width="1" fill="none"/><ellipse cx="0" cy="-13" rx="6" ry="1.7" fill="none" stroke="#ffe9a8" stroke-width="1.1"/>`;
+      const nm=String((m.name||'').trim().split(/\s+/)[0]||'').replace(/[<&>]/g,'');
+      VG=document.createElementNS(NS,'g');VG.innerHTML=`<circle r="22" fill="url(#mnGl)" opacity=".5"/><g class="vB">${art}</g><text class="vT" y="-24" text-anchor="middle" font-size="11.5" font-family="Mukta,sans-serif" font-weight="600" fill="${lt?'#8a5a1a':'#ffe7b0'}" opacity="0">${nm} 🙏</text>`;
+      sv.append(VG);vis={t0:t,dir,y:R.top+(R.bot-R.top)*(.3+Math.random()*.4),W:[...VG.querySelectorAll('.vWl,.vWr')].map(e=>({e,l:e.classList.contains('vWl'),p:e.dataset.p}))};}
+    if(!VG||!VG.isConnected){vis=null;return;}
+    const D=8,q=(t-vis.t0)/D;if(q>=1||foc){VG.remove();VG=null;vis=null;return;}
+    const e=q<.4?q/.4*.45:q<.62?.45+.1*(q-.4)/.22:.55+(q-.62)/.38*.45,W=R.W,x=vis.dir>0?-30+e*(W+60):W+30-e*(W+60),mid=q>=.4&&q<.62;
+    const y=vis.y+12*Sn(t*1.6)-(mid?Math.abs(Sn(t*6))*5:0),op=Math.min(1,q*8,(1-q)*8)*.85;
+    VG.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${vis.dir<0?-1:1} 1)`);VG.setAttribute('opacity',op.toFixed(2));
+    const tx=VG.querySelector('.vT');tx.setAttribute('opacity',mid?Math.min(1,(q-.4)*20,(.62-q)*20).toFixed(2):'0');tx.setAttribute('transform',`scale(${vis.dir<0?-1:1} 1)`);
+    const a=(mid?22:10)*(.5+.5*Sn(t*(mid?16:9)));vis.W.forEach(w=>w.e.setAttribute('transform',`rotate(${(w.l?-a:a).toFixed(1)} ${w.p})`));
   }
   function frame(now){requestAnimationFrame(frame);if(!on)return;
-    const b=document.body.classList,foc=b.contains('focus');fade=Math.max(0,Math.min(1,fade+(foc?-.08:.08)));box.style.opacity=fade.toFixed(2);
-    if(document.visibilityState!=='visible'||b.contains('sheeton')||(foc&&fade<=0)){last=now;return;}
+    const b=document.body.classList,foc=b.contains('focus'),ft=foc?(S.fxMnFoc!==false?.75:0):1;fade+=(ft-fade)*.08;if(Math.abs(ft-fade)<.01)fade=ft;box.style.opacity=fade.toFixed(2);
+    if(document.visibilityState!=='visible'||b.contains('sheeton')||(foc&&ft===0&&fade<=.01)){last=now;return;}
+    if(avK()!==pav){paint();R=null;}
+    if(pendM){const ar=document.getElementById('aarti');if(!ar||!ar.classList.contains('on')){pendM=false;meruT=t+.1;pulse=t+1.6;R=null;}}
     if(now-last<33)return;const dt=Math.min(.1,(now-last)/1000||.033);last=now;t+=dt;if(!R)geo();if(!pos)pos={x:R.zones[0][0],y:R.zones[0][1]};draw(dt);}
-  function apply(){on=S.fxMan!==false;box.hidden=!on;if(on){paint();R=null;parts=[];
+  function apply(){on=S.fxMan!==false;box.hidden=!on;if(on){paint();R=null;parts=[];lastC=t;
       if(!S.mnHint3){S.mnHint3=1;save();setTimeout(()=>{if(on)toast(mnTr('mnHintT'),mnTr('mnHintS'),5200);},3500);}}else sv.innerHTML='';}
   addEventListener('resize',()=>{R=null;});
+  document.addEventListener('pointerdown',e=>{if(!on||!pos||fade<.3||document.body.classList.contains('sheeton'))return;
+    if(Math.hypot(e.clientX-pos.x,e.clientY-pos.y)>30*zs())return;
+    if(t-lastC>SLP)wakeT=t;loveT=t;lastC=t;f=Math.min(1,f+.3);
+    for(let i=0;i<9;i++){const a=-PI/2+(Math.random()-.5)*2.2;parts.push({x:pos.x,y:pos.y-6,vx:Cs(a)*28,vy:Sn(a)*34,l:0,L:1.3,s:1,h:340,hr:true});}
+    try{buzz(12);}catch(_){}},true);
   requestAnimationFrame(frame);
-  return{apply,bead(n){if(!on)return;R=null;lastC=t;f=Math.min(1,f+.2);dart=t;if(n%27===0&&n<BEADS)spark=t;},mala(){if(on)pulse=t+.1;}};
+  return{apply,bead(n){if(!on)return;R=null;if(t-lastC>SLP)wakeT=t;lastC=t;f=Math.min(1,f+.2);dart=t;if(n%27===0&&n<BEADS)spark=t;},mala(){if(on)pendM=true;}};
 })();
 
 /* ================= wiring ================= */
@@ -4503,9 +4544,15 @@ Object.assign(T.hi,{apBanned:'आपको इस समूह से हटा�
   apNewT:'🙏 {n} जुड़ना चाहते हैं',apNewS:'जोड़ने के लिए समूह खोलें।',apKickT:'आप अब समूह में नहीं हैं',apKickS:'“{g}” — समूह बनाने वाले ने हटा दिया है।',
   apNoT:'अनुरोध स्वीकार नहीं हुआ',apNoS:'आप समूह बनाने वाले से बात कर सकते हैं।',apYesT:'🎉 अनुरोध मंज़ूर!',apYesS:'“{g}” में स्वागत है 🙏',
   wn1:'🔐 समूह की सुरक्षा: “मंज़ूरी से ही जुड़ें” चालू करें — आपकी हाँ के बिना कोई नहीं जुड़ेगा',wn2:'हटाए गए सदस्य रोक दिए जाते हैं — कोड डालकर वापस नहीं आ सकते',wn3:'✨ रेशमी आत्मा साथ है — माला आगे, मन शांत'});
+Object.assign(T.en,{wnT:"What's new",wn1:'✨ 5 new avatars for the symbol of the mind: Deep pari, Kamal pari, Hans jyoti, Titli aatma, Chandra shishu, or let your mantra choose',
+  wn2:'🙏 Touch it and it twirls with love; it falls asleep when you stop, and bows at the Meru when a mala completes',
+  wn3:'👥 When someone in your group is chanting, their avatar flies by and waves · with eyes closed it stays as a soft, breathing light (Settings › Look)'});
+Object.assign(T.hi,{wnT:'नया क्या है',wn1:'✨ मन के प्रतीक के 5 नए अवतार: दीप-परी, कमल-परी, हंस-ज्योति, तितली-आत्मा, चंद्र-शिशु, या "मंत्र से" चुनें',
+  wn2:'🙏 छूने पर अवतार प्यार से घूमता है, जप रुके तो सो जाता है, और माला पूरी होने पर मेरु पर प्रणाम करता है',
+  wn3:'👥 समूह में कोई जप कर रहा हो तो उसका अवतार उड़कर हाथ हिलाता है · आँखें बंद में अवतार साँस जैसी रोशनी बनकर साथ रहता है (Settings › रूप)'});
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='63';
+const WN='64';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=true;$('#wnBox').hidden=false;};
