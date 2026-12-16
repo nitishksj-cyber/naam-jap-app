@@ -279,7 +279,7 @@ body.bigtxt .mcols b{font-size:27px}
 #fest svg{width:100%;max-width:640px;display:block}
 .tline{color:var(--ink)}
 .tline b{color:var(--gold)}
-#scene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene[hidden]{display:none}#devScene svg{position:absolute;left:0;top:0;overflow:visible;opacity:.92}#scene[hidden]{display:none}#scene canvas{position:absolute;inset:0;width:100%;height:100%}
+#scene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene[hidden]{display:none}#mnBox{position:fixed;inset:0;pointer-events:none;z-index:20;transition:none}#mnBox[hidden]{display:none}#mnBox svg{position:absolute;left:0;top:0;width:100vw;height:100vh;overflow:visible}#devScene svg{position:absolute;left:0;top:0;overflow:visible;opacity:.92}#scene[hidden]{display:none}#scene canvas{position:absolute;inset:0;width:100%;height:100%}
 body.night .app,body.night #decor,body.night #scene,body.night #fest{filter:brightness(.62) saturate(.7)}
 body.night::after{content:"";position:fixed;inset:0;pointer-events:none;background:rgba(20,6,0,.28);z-index:2}
 body.bigtxt .count .n{font-size:clamp(96px,30vw,160px)}
@@ -445,6 +445,7 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1;min-width:44px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 4px;
   font:500 14.5px Mukta,sans-serif;cursor:pointer}
+.mnSz{margin:2px 2px 10px}.mnSz small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
 #sAmb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #sAmb button{min-width:0;padding:11px 8px;line-height:1.25;white-space:normal}
 .seg.num button{font:600 17px 'Cormorant Garamond',serif;padding:8px 0}
@@ -812,6 +813,8 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <div class="seg" id="sTheme"></div>
   <label class="row"><span><span data-t="fxSceneL"></span><small data-t="fxSceneS"></small></span><input type="checkbox" data-k="fxScene"><i class="sw"></i></label>
   <label class="row"><span><span data-t="fxDevL"></span><small data-t="fxDevS"></small></span><input type="checkbox" data-k="fxDev"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxManL"></span><small data-t="fxManS"></small></span><input type="checkbox" data-k="fxMan"><i class="sw"></i></label>
+  <div class="mnSz"><small data-t="mnSzT"></small><div class="seg" id="sMnSz"></div><small data-t="mnColT" style="margin-top:10px"></small><div class="seg" id="sMnCol"></div></div>
   <h3 data-t="nightT"></h3>
   <div class="seg" id="sNight"></div>
   <p class="note" data-t="nAutoS" style="margin:6px 0 0"></p>
@@ -1251,7 +1254,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={fxDev:true,fxScene:true,mfont:'',fxTassel:true,fxTwist:true,fxBel:true,fxKnot:true,fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={mnCol:'blue',mnSize:'md',fxMan:true,fxDev:true,fxScene:true,mfont:'',fxTassel:true,fxTwist:true,fxBel:true,fxKnot:true,fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gOther:{},gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1885,13 +1888,13 @@ function count(){
   let jt=0;if(S.mt&&S.mt.last){const gap=now-S.mt.last;if(gap<20000){S.mt.acc+=gap;S.mt.n++;jt=gap;}}   // pauses over 20 s are not counted as jap time
   S.mt=S.mt||{acc:0,n:0,last:0};S.mt.last=now;
   S.n++;target=POS();glow=1;S.total++;try{nmBump(1);}catch(e){}const td=today();td.b++;if(td.b===1)td.tf=1;if(jt)td.tt=Math.round(((+td.tt||0)+jt/1000)*10)/10;td[mk+'b']=(+td[mk+'b']||0)+1;if(mk==='g')gMark(1);
-  click();playVoice();pulse();if(S.fxRip!==false){fxRips.push(performance.now());}
+  click();playVoice();pulse();try{MN.bead(S.n);}catch(e){}if(S.fxRip!==false){fxRips.push(performance.now());}
   if(S.n%27===0&&S.n<BEADS&&S.marks){setTimeout(chime,60);buzz([18,70,18]);}else buzz(14);
   if(S.n>=BEADS){
     S.malas++;td.m++;td[mk+'m']=(+td[mk+'m']||0)+1;busy=true;
     if(S.mt.n>=60){const sec=S.mt.acc/S.mt.n*BEADS/1000;td.ts=(+td.ts||0)+sec;td.tc=(+td.tc||0)+1;S.lastMala=sec;}else S.lastMala=0;
     S.mt={acc:0,n:0,last:0};
-    bell();buzz([70,60,170]);fxStartWave();try{DV.mala();}catch(e){}
+    bell();buzz([70,60,170]);fxStartWave();try{DV.mala();}catch(e){}try{MN.mala();}catch(e){}
     setTimeout(()=>say(`${td.m} माला पूर्ण`),1600);
     toast(t('tMala',{m:td.m}),t('tMalaS',{d:t(S.turned?'down':'up')}),3000);
     if(S.aarti&&!isFocus())showAarti(td.m);
@@ -2034,7 +2037,7 @@ function applyTheme(){
   FOG=T0.fog;FOGMAX=T0.fm;GLOW=T0.glow;
   document.querySelector('meta[name=theme-color]').content=T0.meta;
   $('#decor').innerHTML=T0.art;
-  try{if(SC.set())$('#decor').innerHTML='';}catch(e){}try{DV.apply();}catch(e){}
+  try{if(SC.set())$('#decor').innerHTML='';}catch(e){}try{DV.apply();}catch(e){}try{MN.apply();}catch(e){}
   if(S.amb==='theme'&&AC)startAmb();
 }
 function applyLang(){
@@ -2116,6 +2119,8 @@ function renderSettings(){
     const l=document.createElement('span');l.textContent=t(k);b.append(i,l);
     b.onclick=()=>{S.thread=k;save();draw();renderSettings();};TH.append(b);});
   seg($('#sTarget'),[1,3,5,11,16,21,108].map(n=>[n,n]),S.target,v=>{S.target=+v;save();updateUI();renderSettings();});
+  seg($('#sMnCol'),[['blue',t('mnCB')],['rang',t('mnCR')],['gold',t('mnCG')]],S.mnCol||'blue',v=>{S.mnCol=v;save();renderSettings();});
+  seg($('#sMnSz'),[['sm',t('mnSm')],['md',t('mnMd')],['lg',t('mnLg')]],S.mnSize||'md',v=>{S.mnSize=v;save();renderSettings();});{const z=$('.mnSz');if(z)z.hidden=S.fxMan===false;}
   seg($('#sAmb'),[['off',t('off')],['theme',t('aTheme')],['bowl',t('aBowl')],['bansuri',t('aBansuri')],['rain',t('aRain')],['sea',t('aSea')],['wind',t('aWind')],['nadi',t('nadi')],['tanpura',t('tanpura')],['om',t('om')]],S.amb,v=>{S.amb=v;save();ensureAudio();if(v==='off')stopAmb();else startAmb();renderSettings();});
   $('#sVol').value=S.vol;
   document.querySelectorAll('[data-k]').forEach(i=>{i.checked=!!S[i.dataset.k];});
@@ -3435,6 +3440,7 @@ function renderSettings2(){
 {const b=document.querySelector('[data-k="fxBel"]'),v=()=>{$('#bel').hidden=S.fxBel===false;};v();if(b)b.addEventListener('change',v);}
 {const i=document.querySelector('[data-k="fxScene"]');if(i)i.addEventListener('change',()=>applyTheme());}
 {const i=document.querySelector('[data-k="fxDev"]');if(i)i.addEventListener('change',()=>{try{DV.apply();}catch(e){}});}
+{const i=document.querySelector('[data-k="fxMan"]');if(i)i.addEventListener('change',()=>{try{MN.apply();}catch(e){}const z=$('.mnSz');if(z)z.hidden=!i.checked;});}
 ['fxKnot','fxTwist','fxTassel'].forEach(k=>{const i=document.querySelector(`[data-k="${k}"]`);if(i)i.addEventListener('change',()=>{if(k==='fxKnot')fvSet();resize();});});
 ['big','fest'].forEach(k=>{const i=document.querySelector(`[data-k="${k}"]`);if(i)i.addEventListener('change',applyLook);});
 ['#bTithi2','#bTithi3'].forEach(id=>$(id).onclick=openTithi);
@@ -4219,6 +4225,102 @@ const DV=(()=>{
   return{apply,mala(){pend=true;}};
 })();
 
+const mnTr=(k,v)=>t(k,v);   // MN ke andar 't' samay hai, isliye anuvaad yahan se
+/* ================= v62: मन का प्रतीक — रोशनी की नन्ही आकृति (poonchh wali, neeli / rang badalti) =================
+   Jap na ho to kinaron par bhatakti hai; manka chalte hi manke ke paas aa jaati hai; chalte hue kirne aur chamakte daane chhodti hai.
+   Ginti ke ank, guru ji ki photo, upar ke dibbe aur neeche bhagwan ke kone se door rehti hai. Halka: ek SVG, koi filter/blur nahi. */
+const MN=(()=>{
+  const NS='http://www.w3.org/2000/svg',box=document.createElement('div');box.id='mnBox';box.setAttribute('aria-hidden','true');
+  const sv=document.createElementNS(NS,'svg');box.append(sv);document.body.append(box);
+  const Sn=Math.sin,Cs=Math.cos,PI=Math.PI,cl=x=>x<0?0:x>1?1:x;
+  let G,PT,RY,body,eyeO,eyeC,stA,stB,stC,stD,SS,TL,tS,ring,lt=false;
+  function paint(){lt=S.theme==='ganga';
+    sv.innerHTML=`<defs>
+      <radialGradient id="mnBody" cx=".42" cy=".38" r=".7"><stop class="s0" offset="0"/><stop class="s1" offset=".4"/><stop class="s2" offset="1"/></radialGradient>
+      <radialGradient id="mnGl"><stop class="g0" offset="0"/><stop class="g1" offset="1" stop-opacity="0"/></radialGradient></defs>
+      <g class="mnP"></g>
+      <linearGradient id="mnTl" gradientUnits="userSpaceOnUse"><stop class="t0" offset="0"/><stop class="t1" offset=".6"/><stop class="t2" offset="1" stop-opacity="0"/></linearGradient>
+      <g class="mnG"><circle class="mnHalo" r="26" fill="url(#mnGl)"/><g class="mnRay"></g>
+        <path class="mnS0" stroke="url(#mnTl)" stroke-width="4" fill="none" stroke-linecap="round"/><path class="mnS1" stroke="url(#mnTl)" stroke-width="5" fill="none" stroke-linecap="round"/><path class="mnS2" stroke="url(#mnTl)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path class="mnBd" d="M8.6 1 Q8 10 3 14 Q0 15 -3 14 Q-8 10 -8.6 1 A8.6 8.6 0 1 1 8.6 1Z" fill="url(#mnBody)"/>
+        <ellipse cx="-3" cy="-4.5" rx="2.6" ry="1.6" fill="#fff" opacity=".8"/>
+        <ellipse class="mnRing" cx="0" cy="-12.8" rx="6.4" ry="1.8" fill="none" stroke="#ffe9a8" stroke-width="1.1"/>
+        <g class="mnEo"><ellipse cx="-3.4" cy="-1" rx="1.5" ry="2" fill="#10223a"/><ellipse cx="3.4" cy="-1" rx="1.5" ry="2" fill="#10223a"/><circle cx="-3" cy="-1.7" r=".55" fill="#fff"/><circle cx="3.8" cy="-1.7" r=".55" fill="#fff"/></g>
+        <path class="mnEc" d="M-5 -1 Q-3.4 .6 -1.8 -1 M1.8 -1 Q3.4 .6 5 -1" stroke="#10223a" stroke-width="1" fill="none" opacity="0"/>
+        <ellipse cx="-5.6" cy="2" rx="1.6" ry="1" fill="#ff9fb8" opacity=".5"/><ellipse cx="5.6" cy="2" rx="1.6" ry="1" fill="#ff9fb8" opacity=".5"/></g>`;
+    const g=c=>sv.querySelector('.'+c);G=g('mnG');PT=g('mnP');RY=g('mnRay');body=g('mnBd');eyeO=g('mnEo');SS=[g('mnS0'),g('mnS1'),g('mnS2')];TL=sv.querySelector('#mnTl');tS=[g('t0'),g('t1'),g('t2')];ring=g('mnRing');eyeC=g('mnEc');
+    stA=g('s0');stB=g('s1');stC=g('s2');stD=[g('g0'),g('g1')];}
+  function hue(){if(S.mnCol==='gold')return 42;if(S.mnCol==='rang'){hT+=.033*24*(1-.75*st);return hT%360;}return 203;}
+  function colors(h){const L=lt?-12:0;
+    stA.setAttribute('stop-color',`hsl(${h},100%,${97+L/3}%)`);stB.setAttribute('stop-color',`hsl(${h},95%,${78+L}%)`);stC.setAttribute('stop-color',`hsl(${(h+25)%360},90%,${62+L}%)`);
+    stC.setAttribute('stop-opacity',lt?'.95':'.85');stD[0].setAttribute('stop-color',`hsl(${h},100%,${lt?60:75}%)`);stD[0].setAttribute('stop-opacity',lt?'.45':'.42');stD[1].setAttribute('stop-color',`hsl(${h},100%,70%)`);
+    tS[0].setAttribute('stop-color',`hsl(${h},100%,${82+L}%)`);tS[0].setAttribute('stop-opacity','.95');tS[1].setAttribute('stop-color',`hsl(${(h+30)%360},90%,${74+L}%)`);tS[1].setAttribute('stop-opacity','.55');tS[2].setAttribute('stop-color',`hsl(${(h+55)%360},90%,82%)`);
+    ring.setAttribute('stroke',lt?'#d98a1e':'#ffe9a8');}
+  let hT=0,on=false,t=0,last=0,pos=null,vel={x:0,y:0},tgt=null,nextT=0,f=0,lastC=-99,dart=-99,pulse=-99,spark=-99,R=null,fade=1,parts=[],emitAcc=0,ang=PI/2;
+  function geo(){
+    const sr=stage.getBoundingClientRect(),cr=cv.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+    let P={x:sr.left+sr.width*.8,y:sr.top+sr.height*.6},C=null;
+    if(S.view==='full'&&CAM&&CAM.thumb){P={x:cr.left+CAM.thumb.x,y:cr.top+CAM.thumb.y};if(CAM.cx!=null)C={x:cr.left+CAM.cx,y:cr.top+CAM.cy,r:(CAM.ar||60)+26};}
+    if(!C)C={x:sr.left+sr.width/2,y:sr.top+sr.height*.45,r:90};
+    const top=sr.top+24,bot=sr.bottom-(S.fxDev!==false?215:70),lx=Math.max(26,sr.left+sr.width*.09),rx=Math.min(W-26,sr.right-sr.width*.09);
+    R={P,C,W,H,zones:[[lx,top+30],[lx,(top+bot)/2],[lx,bot],[rx,top+30],[rx,(top+bot)/2],[rx,bot],[(lx+C.x)/2,top+10],[(rx+C.x)/2,top+10]],top,bot};}
+  function newTarget(){const z=R.zones[Math.floor(Math.random()*R.zones.length)];tgt={x:z[0]+(Math.random()-.5)*30,y:z[1]+(Math.random()-.5)*40};nextT=t+(3.5+Math.random()*3)*(1+st*1.5);}
+  function emit(n,spd,h){for(let i=0;i<n;i++){if(parts.length>70)parts.shift();const a=Math.random()*2*PI,v=spd*(.3+Math.random()*.7),tx=pos.x+Cs(ang)*10*zs(),ty=pos.y+Sn(ang)*10*zs();
+    parts.push({x:tx+(Math.random()-.5)*4,y:ty+(Math.random()-.5)*4,vx:Cs(a)*v*.4-vel.x*.05,vy:Sn(a)*v*.4-vel.y*.05-4,l:0,L:.7+Math.random()*.8,s:.8+Math.random()*1.6,h:(h+(Math.random()-.5)*30+360)%360,st:Math.random()<.18});}}
+  const zs=()=>({sm:.75,md:1,lg:1.3}[S.mnSize]||1);
+  /* sthirta 0..1: maala jitni aage, man utna shaant (aaj ki maalaayein bhi thoda jodti hain) */
+  function steady(){let m=0;try{m=+today().m||0;}catch(e){}return cl(.78*Math.min(S.n||0,BEADS)/BEADS+.22*Math.min(1,m/5));}
+  let st=0;
+  function draw(dt){
+    const idle=t-lastC;f=Math.max(0,f-dt*(idle>3?.12:.03));st+=(steady()-st)*Math.min(1,dt*1.5);const calm=f,P=R.P,h=hue();colors(h);
+    let goal;const away=-16*Math.sign(P.x-R.C.x||1);
+    if(t-pulse<2.2){const k=(t-pulse)/2.2;goal={x:P.x+away*1.6,y:P.y-70-20*Sn(PI*k)};}
+    else if(calm>.05){const r=8+(1-calm)*40,a=t*(1-calm*.5);goal={x:P.x+away+r*Cs(a)*.7,y:P.y-24+r*.5*Sn(a*1.3)};}
+    else{if(!tgt||t>nextT)newTarget();goal={x:tgt.x+(P.x+away*2-tgt.x)*st*.45,y:tgt.y+(P.y-30-tgt.y)*st*.45};}   // shaant man maala se door nahi jaata
+    const dk=t-dart<.45,k=dk?24:calm>.05?6:1.1*(1-.55*st),damp=dk?.82:.9;
+    vel.x=(vel.x+(goal.x-pos.x)*k*dt)*damp;vel.y=(vel.y+(goal.y-pos.y)*k*dt)*damp;
+    const wob=(1-calm)*9*(1-.8*st);pos.x+=vel.x*dt*8+Sn(t*1.1)*wob*dt;pos.y+=vel.y*dt*8+Cs(t*.9)*wob*dt;
+    const dx=pos.x-R.C.x,dy=pos.y-R.C.y,dd=Math.hypot(dx,dy);if(dd<R.C.r&&!dk){const p=(R.C.r-dd)/R.C.r;pos.x+=dx/(dd||1)*p*6;pos.y+=dy/(dd||1)*p*6;}
+    pos.x=Math.max(14,Math.min(R.W-14,pos.x));pos.y=Math.max(R.top,Math.min(R.H-60,pos.y));
+    /* poonchh: chalne ki ulti disha mein, dheere ghoomti */
+    const sp=Math.hypot(vel.x,vel.y),want=sp>1.5?Math.atan2(vel.y,vel.x)+PI:PI/2+.25*Sn(t*1.2);let da=want-ang;while(da>PI)da-=2*PI;while(da<-PI)da+=2*PI;ang+=da*Math.min(1,dt*5);
+    const z=zs(),ca=Cs(ang),sa=Sn(ang),px=-sa,py=ca,wf=5-2.4*st,amp=(1-.55*st)*(1+Math.min(1,sp*.04));
+    [[-4.6,30,1.1],[0,40,0],[4.6,28,2.2]].forEach(([bx,Ln,ph],i)=>{const Lx=Ln*(1+Math.min(.35,sp*.012)),by=9,
+      q=(d,o)=>`${(bx+ca*d+px*o).toFixed(1)} ${(by+sa*d+py*o).toFixed(1)}`,w1=Sn(t*wf+ph)*4*amp,w2=Sn(t*wf+ph-1.5)*5.5*amp,w3=Sn(t*wf+ph-2.8)*6*amp;
+      SS[i].setAttribute('d',`M${q(0,0)} C${q(Lx*.35,w1)} ${q(Lx*.7,w2)} ${q(Lx,w3)}`);});
+    TL.setAttribute('x1',0);TL.setAttribute('y1',9);TL.setAttribute('x2',(ca*44).toFixed(1));TL.setAttribute('y2',(9+sa*44).toFixed(1));
+    ring.setAttribute('transform',`translate(0 ${(Sn(t*2)*.8).toFixed(2)})`);
+    const blink=(t%3.8)<.12,happy=calm>.4;eyeO.setAttribute('opacity',blink||happy?0:1);eyeC.setAttribute('opacity',blink||happy?1:0);
+    /* kirne: sir ke chaaron taraf chhoti chamakti rekhaayein */
+    const rb=t-dart<.5?1:0,sc2=`hsl(${h},100%,${lt?50:92}%)`;let ry='';
+    [[15,-13,1.1,0],[-18,3,.85,1.9],[13,9,.7,3.4]].forEach(([x,y,k,ph])=>{const tw=Math.max(0,Sn(t*(2.2-st)+ph)),r=(2.6+rb*1.5)*k*tw;if(r<.3)return;
+      ry+=`<path d="M${x} ${(y-r).toFixed(1)}L${(x+r*.28).toFixed(1)} ${(y-r*.28).toFixed(1)}L${(x+r).toFixed(1)} ${y}L${(x+r*.28).toFixed(1)} ${(y+r*.28).toFixed(1)}L${x} ${(y+r).toFixed(1)}L${(x-r*.28).toFixed(1)} ${(y+r*.28).toFixed(1)}L${(x-r).toFixed(1)} ${y}L${(x-r*.28).toFixed(1)} ${(y-r*.28).toFixed(1)}Z" fill="${sc2}" opacity="${(.5+tw*.5).toFixed(2)}"/>`;});
+    for(let i=0;i<4;i++){const a=i/4*2*PI+PI/4+t*.4*(1-.6*st),tw=.3+.7*Math.abs(Sn(t*2.6*(1-.5*st)+i*1.9)),r0=12,r1=r0+2+tw*3+rb*4;
+      ry+=`<path d="M${(Cs(a)*r0).toFixed(1)} ${(Sn(a)*r0-1).toFixed(1)}L${(Cs(a)*r1).toFixed(1)} ${(Sn(a)*r1-1).toFixed(1)}" stroke="${sc2}" stroke-width="1" stroke-linecap="round" opacity="${(tw*(.3+calm*.35)).toFixed(2)}"/>`;}
+    RY.innerHTML=ry;
+    G.setAttribute('transform',`translate(${pos.x.toFixed(1)} ${(pos.y+Sn(t*2.2)*1.6).toFixed(1)}) scale(${(z*(1+calm*.08)).toFixed(3)})`);
+    const hl=G.querySelector('.mnHalo');hl.setAttribute('r',(22+calm*8+(t-dart<.5?8*(1-(t-dart)/.5):0)).toFixed(1));
+    /* daane: chalte hue zyada, jap par chamak */
+    emitAcc+=dt*((6+sp*1.2)*(1-.55*st)+(dk?40:0)+calm*4);const n=Math.floor(emitAcc);emitAcc-=n;if(n)emit(n,10,h);
+    if(t-spark<.05)emit(16,40,h);
+    if(t-pulse>=0&&t-pulse<.05){emit(40,70,h);pulse-=.06;}
+    let s='';parts=parts.filter(p=>(p.l+=dt)<p.L);
+    for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;const a=1-p.l/p.L,c=`hsl(${p.h},100%,${lt?55:82}%)`;
+      if(p.st){const r=p.s*2.2*a;s+=`<path d="M${p.x.toFixed(1)} ${(p.y-r).toFixed(1)}L${(p.x+r*.3).toFixed(1)} ${(p.y-r*.3).toFixed(1)}L${(p.x+r).toFixed(1)} ${p.y.toFixed(1)}L${(p.x+r*.3).toFixed(1)} ${(p.y+r*.3).toFixed(1)}L${p.x.toFixed(1)} ${(p.y+r).toFixed(1)}L${(p.x-r*.3).toFixed(1)} ${(p.y+r*.3).toFixed(1)}L${(p.x-r).toFixed(1)} ${p.y.toFixed(1)}L${(p.x-r*.3).toFixed(1)} ${(p.y-r*.3).toFixed(1)}Z" fill="${c}" opacity="${a.toFixed(2)}"/>`;}
+      else s+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.s*(.5+a*.5)*z).toFixed(1)}" fill="${c}" opacity="${(a*.85).toFixed(2)}"/>`;}
+    PT.innerHTML=s;
+  }
+  function frame(now){requestAnimationFrame(frame);if(!on)return;
+    const b=document.body.classList,foc=b.contains('focus');fade=Math.max(0,Math.min(1,fade+(foc?-.08:.08)));box.style.opacity=fade.toFixed(2);
+    if(document.visibilityState!=='visible'||b.contains('sheeton')||(foc&&fade<=0)){last=now;return;}
+    if(now-last<33)return;const dt=Math.min(.1,(now-last)/1000||.033);last=now;t+=dt;if(!R)geo();if(!pos)pos={x:R.zones[0][0],y:R.zones[0][1]};draw(dt);}
+  function apply(){on=S.fxMan!==false;box.hidden=!on;if(on){paint();R=null;parts=[];
+      if(!S.mnHint3){S.mnHint3=1;save();setTimeout(()=>{if(on)toast(mnTr('mnHintT'),mnTr('mnHintS'),5200);},3500);}}else sv.innerHTML='';}
+  addEventListener('resize',()=>{R=null;});
+  requestAnimationFrame(frame);
+  return{apply,bead(n){if(!on)return;R=null;lastC=t;f=Math.min(1,f+.2);dart=t;if(n%27===0&&n<BEADS)spark=t;},mala(){if(on)pulse=t+.1;}};
+})();
+
 /* ================= wiring ================= */
 document.addEventListener('keydown',e=>{
   {const g=e.target;if(g&&(g.tagName==='INPUT'||g.tagName==='TEXTAREA'||g.tagName==='SELECT'||g.isContentEditable))return;}   // typing in a box must never count or undo jap
@@ -4270,9 +4372,25 @@ Object.assign(T.en,{fxDevL:'Bhagwan in the scene',fxDevS:'Behind the mala, at th
   wn1:'🐄 Each design has its own Bhagwan behind the mala: in Vrindavan, Gopal ji grazes cows',wn2:'🔱 Kailash: Shiv ji and Nandi, 🚩 Mandir: Hanuman ji, 🐘 Ganga: Ganesh ji — each has its own moment when a mala completes',wn3:'Settings › Look › Bhagwan in the scene. Background sound buttons now show full names'});
 Object.assign(T.hi,{fxDevL:'भगवान का दृश्य',fxDevS:'माला के पीछे, किनारे पर — हर डिज़ाइन का अपना: वृंदावन · गोपाल जी और गायें, कैलाश · शिव जी और नंदी, मंदिर · हनुमान जी, गंगा · गणेश जी',
   wn1:'🐄 माला के पीछे हर डिज़ाइन के अपने भगवान: वृंदावन में गोपाल जी गायें चराते हैं',wn2:'🔱 कैलाश में शिव जी और नंदी, 🚩 मंदिर में हनुमान जी, 🐘 गंगा घाट पर गणेश जी — माला पूरी होने पर हर एक की अपनी लीला',wn3:'Settings › रूप › भगवान का दृश्य। पृष्ठभूमि ध्वनि के बटन अब पूरे नाम के साथ'});
+/* v60 strings */
+Object.assign(T.en,{fxManL:'Symbol of the mind',fxManS:'Narad Muni ji 🪕 on a little cloud: he roams when there is no jap, and comes to your bead with his veena as soon as you pull one',mnSzT:'Narad ji size',mnSm:'Small',mnMd:'Medium',mnLg:'Large',mnHintT:'🪕 Narad Muni ji, your mind\'s companion',mnHintS:'He roams when you stop. Pull a bead and he comes to play his veena — on a full mala he says Narayan Narayan.',
+  wn1:'🕊️ New: symbol of the mind — a little winged light that wanders, and comes to the bead the moment you chant',wn2:'The steadier your jap, the closer, calmer and brighter it stays. On a full mala it sends out waves of light',wn3:'Turn it off any time: Settings › Look › Symbol of the mind'});
+Object.assign(T.hi,{fxManL:'मन का प्रतीक',fxManS:'नारद मुनि जी 🪕 बादल पर: जप न हो तो लोक-लोक घूमते हैं, मनका चलाते ही वीणा लेकर पास आ जाते हैं',mnSzT:'नारद जी का आकार',mnSm:'छोटा',mnMd:'मध्यम',mnLg:'बड़ा',mnHintT:'🪕 नारद मुनि जी — आपके मन के साथी',mnHintS:'जप रुके तो घूमने निकल जाते हैं। मनका चलाएँ तो पास आकर वीणा बजाते हैं — माला पूरी होने पर नारायण नारायण!',
+  wn1:'🕊️ नया: मन का प्रतीक — रोशनी का छोटा पंखों वाला प्रतीक, जो भटकता है और जप करते ही मनके के पास आ जाता है',wn2:'जितना लगातार जप, उतना पास, शांत और उजला। माला पूरी होने पर रोशनी की लहरें',wn3:'बंद करना हो तो: Settings › रूप › मन का प्रतीक'});
+/* v61 strings */
+Object.assign(T.en,{wn1:'🕊️ The symbol of the mind is now a white dove — it wanders, and flies to the bead the moment you chant',wn2:'Choose its size: small, medium or large (Settings › Look › Symbol of the mind)',wn3:'The steadier your jap, the closer and calmer it stays'});
+Object.assign(T.hi,{wn1:'🕊️ मन का प्रतीक अब सफ़ेद कबूतर — भटकता है, और जप करते ही उड़कर मनके के पास आ जाता है',wn2:'आकार चुनें: छोटा, मध्यम या बड़ा (Settings › रूप › मन का प्रतीक)',wn3:'जितना लगातार जप, उतना पास और शांत'});
+/* v62 strings */
+Object.assign(T.en,{wn1:'🪕 Narad Muni ji joins your jap — on a little cloud with his veena',wn2:'When you stop he roams; pull a bead and he comes to play beside it. On a full mala: Narayan Narayan!',wn3:'Size: small, medium or large (Settings › Look › Symbol of the mind)'});
+Object.assign(T.hi,{wn1:'🪕 नारद मुनि जी आपके जप में — बादल पर, वीणा के साथ',wn2:'जप रुके तो घूमने निकलते हैं, मनका चलाते ही पास आकर वीणा बजाते हैं। माला पूरी — नारायण नारायण!',wn3:'आकार: छोटा, मध्यम या बड़ा (Settings › रूप › मन का प्रतीक)'});
+/* v62b strings */
+Object.assign(T.en,{fxManS:'Silky spirit — a tiny being of light with three flowing tails and a halo: it wanders when there is no jap, comes to your bead when you chant, and grows calmer as the mala goes on',mnSzT:'Size',mnColT:'Colour',mnCB:'💙 Blue',mnCR:'🌈 Changing',mnCG:'💛 Golden',mnHintT:'✨ This is your mind',mnHintS:'It wanders when you stop. Pull a bead and it comes close — the further the mala goes, the calmer it becomes.',
+  wn1:'✨ The symbol of the mind is now a silky spirit — a golden halo, three flowing tails, twinkling stars and sparks',wn2:'The further your mala goes, the calmer it becomes; a new mala, and it is a little restless again',wn3:'Pick blue, changing or golden, and small, medium or large (Settings › Look › Symbol of the mind)'});
+Object.assign(T.hi,{fxManS:'रेशमी आत्मा — रोशनी की नन्ही आकृति, तीन लहराती पूँछें और प्रभामंडल: जप न हो तो भटकती है, मनका चलाते ही पास आती है, और माला आगे बढ़ते-बढ़ते शांत होती जाती है',mnSzT:'आकार',mnColT:'रंग',mnCB:'💙 नीला',mnCR:'🌈 बदलता',mnCG:'💛 सुनहरा',mnHintT:'✨ ये आपका मन है',mnHintS:'जप रुके तो भटकता है। मनका चलाएँ तो पास आता है — माला जितनी आगे, मन उतना शांत।',
+  wn1:'✨ मन का प्रतीक अब रेशमी आत्मा — सुनहरा प्रभामंडल, तीन लहराती पूँछें, चमकते तारे और दाने',wn2:'माला जितनी आगे बढ़ती है, मन उतना शांत; नई माला पर फिर थोड़ा चंचल',wn3:'रंग चुनें: नीला, बदलता या सुनहरा · आकार: छोटा, मध्यम, बड़ा (Settings › रूप › मन का प्रतीक)'});
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='59';
+const WN='62';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=true;$('#wnBox').hidden=false;};
