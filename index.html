@@ -279,7 +279,7 @@ body.bigtxt .mcols b{font-size:27px}
 #fest svg{width:100%;max-width:640px;display:block}
 .tline{color:var(--ink)}
 .tline b{color:var(--gold)}
-#scene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene[hidden]{display:none}#devScene svg{position:absolute;left:0;top:0;overflow:visible}#scene[hidden]{display:none}#scene canvas{position:absolute;inset:0;width:100%;height:100%}
+#scene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene[hidden]{display:none}#devScene svg{position:absolute;left:0;top:0;overflow:visible;opacity:.92}#scene[hidden]{display:none}#scene canvas{position:absolute;inset:0;width:100%;height:100%}
 body.night .app,body.night #decor,body.night #scene,body.night #fest{filter:brightness(.62) saturate(.7)}
 body.night::after{content:"";position:fixed;inset:0;pointer-events:none;background:rgba(20,6,0,.28);z-index:2}
 body.bigtxt .count .n{font-size:clamp(96px,30vw,160px)}
@@ -4140,16 +4140,16 @@ const DV=(()=>{
   const NS='http://www.w3.org/2000/svg',box=document.createElement('div');box.id='devScene';box.setAttribute('aria-hidden','true');
   const sv=document.createElementNS(NS,'svg');box.append(sv);
   {const sc=document.getElementById('scene');if(sc&&sc.nextSibling)document.body.insertBefore(box,sc.nextSibling);else document.body.insertBefore(box,document.body.firstChild);}
-  const KIND={krishna:'gopal',bansuri:'gopal',mor:'gopal',shiv:'shiv',trishul:'shiv',damru:'shiv',hanuman:'hanuman',gada:'hanuman',dhwaj:'hanuman',ganesh:'ganesh',swastik:'ganesh'};
+  const KIND={vrindavan:'gopal',kailash:'shiv',mandir:'hanuman',ganga:'ganesh'};   // har design ka apna bhagwan
   const Sn=Math.sin,PI=Math.PI,cl=x=>x<0?0:x>1?1:x,es=x=>{x=cl(x);return x*x*(3-2*x);};
   let w=0,h=0,kind='',th='',t=0,last=0,evT=-99,R={},fx=null;
   const q=(r,c)=>r.querySelectorAll('.'+c);
   const set=(r,c,v)=>q(r,c).forEach(e=>e.setAttribute('transform',v));
   const pl=(g,x,y,s,f)=>g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(s*(f||1)).toFixed(3)} ${s})`);
   const note=(x,y,a,s,ch)=>a<=0?'':`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${s.toFixed(1)}" fill="#ffd56b" opacity="${a.toFixed(2)}" font-family="serif" text-anchor="middle">${ch}</text>`;
-  const want=()=>S.fxDev!==false&&!!KIND[S.sym||'diya'];
+  const want=()=>S.fxDev!==false&&!!KIND[S.theme];
   function build(){
-    w=Math.min(innerWidth,640);h=innerHeight;kind=KIND[S.sym||'diya']||'';th=S.theme;
+    w=Math.min(innerWidth,640);h=innerHeight;kind=KIND[S.theme]||'';th=S.theme;
     sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.setAttribute('width',w);sv.setAttribute('height',h);
     const by=h-100;let html=`<defs><radialGradient id="dvGlow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#f2b84b" stop-opacity="0"/></radialGradient></defs>`;
     if(kind==='gopal'){let tf='';for(let i=0;i<Math.round(26*w/412);i++){const x=(i*37)%w,y=by-50+((i*53)%40);tf+=`<path d="M${x} ${y} l2 -7 l2 7 l2 -5 l1 5" fill="none" stroke="#5fa86a" stroke-width="1.4" opacity=".7"/>`;}
@@ -4266,13 +4266,13 @@ Object.assign(T.en,{mJour:'The road ahead',gmT:'Group meter',gmT1:'Group daily a
 Object.assign(T.hi,{mJour:'आगे का सफ़र',gmT:'समूह मीटर',gmT1:'समूह का रोज़ औसत',mT1s2:'रोज़ {n} माला',gmT2:'आज की माला',gmT3:'{n} अभी जप में',gmT4g:'लक्ष्य कब',gmNote:'तारीख़ें इस महीने की समूह की रफ़्तार से हैं।',
   wn1:'🕉️ समूह मीटर: पूरे समूह का गोल मीटर — अगली सीढ़ी, 1 करोड़ और तारीख़ें',wn2:'🛤️ आगे का सफ़र: 2 लाख, 3 लाख, 4 लाख… फिर 1 करोड़ और 14 करोड़ — हर एक की अंदाज़न तारीख़',wn3:'📊 जप मीटर और समूह में "सबका चार्ट"'});
 /* v58 strings */
-Object.assign(T.en,{fxDevL:'Bhagwan in the scene',fxDevS:'Behind the mala, at the edge: Gopal with cows, Shiv ji with Nandi, Hanuman ji with little monkeys, Ganesh ji with Mushak — follows My jyoti',
-  wn1:'🐄 Behind the mala: Gopal ji grazes cows and plays the flute (choose Krishna, bansuri or mor pankh in My jyoti)',wn2:'🔱 Shiv ji with Nandi, 🚩 Hanuman ji with kartal and little monkeys, 🐘 Ganesh ji with Mushak — each has its own moment when a mala completes',wn3:'Settings › Look › Bhagwan in the scene. Background sound buttons now show full names'});
-Object.assign(T.hi,{fxDevL:'भगवान का दृश्य',fxDevS:'माला के पीछे, किनारे पर: गोपाल जी और गायें, शिव जी और नंदी, हनुमान जी और वानर, गणेश जी और मूषक — मेरी ज्योति के हिसाब से',
-  wn1:'🐄 माला के पीछे: गोपाल जी गायें चराते हैं और बाँसुरी बजाते हैं (मेरी ज्योति में कृष्ण, बाँसुरी या मोर पंख चुनें)',wn2:'🔱 शिव जी और नंदी, 🚩 हनुमान जी करताल और वानरों के साथ, 🐘 गणेश जी और मूषक — माला पूरी होने पर हर एक की अपनी लीला',wn3:'Settings › रूप › भगवान का दृश्य। पृष्ठभूमि ध्वनि के बटन अब पूरे नाम के साथ'});
+Object.assign(T.en,{fxDevL:'Bhagwan in the scene',fxDevS:'Behind the mala, at the edge — each design has its own: Vrindavan · Gopal and cows, Kailash · Shiv ji and Nandi, Mandir · Hanuman ji, Ganga · Ganesh ji',
+  wn1:'🐄 Each design has its own Bhagwan behind the mala: in Vrindavan, Gopal ji grazes cows',wn2:'🔱 Kailash: Shiv ji and Nandi, 🚩 Mandir: Hanuman ji, 🐘 Ganga: Ganesh ji — each has its own moment when a mala completes',wn3:'Settings › Look › Bhagwan in the scene. Background sound buttons now show full names'});
+Object.assign(T.hi,{fxDevL:'भगवान का दृश्य',fxDevS:'माला के पीछे, किनारे पर — हर डिज़ाइन का अपना: वृंदावन · गोपाल जी और गायें, कैलाश · शिव जी और नंदी, मंदिर · हनुमान जी, गंगा · गणेश जी',
+  wn1:'🐄 माला के पीछे हर डिज़ाइन के अपने भगवान: वृंदावन में गोपाल जी गायें चराते हैं',wn2:'🔱 कैलाश में शिव जी और नंदी, 🚩 मंदिर में हनुमान जी, 🐘 गंगा घाट पर गणेश जी — माला पूरी होने पर हर एक की अपनी लीला',wn3:'Settings › रूप › भगवान का दृश्य। पृष्ठभूमि ध्वनि के बटन अब पूरे नाम के साथ'});
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='58';
+const WN='59';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=true;$('#wnBox').hidden=false;};
