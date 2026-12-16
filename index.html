@@ -279,7 +279,7 @@ body.bigtxt .mcols b{font-size:27px}
 #fest svg{width:100%;max-width:640px;display:block}
 .tline{color:var(--ink)}
 .tline b{color:var(--gold)}
-#scene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#scene[hidden]{display:none}#scene canvas{position:absolute;inset:0;width:100%;height:100%}
+#scene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene{position:fixed;inset:0;pointer-events:none;z-index:0;max-width:640px;margin:0 auto}#devScene[hidden]{display:none}#devScene svg{position:absolute;left:0;top:0;overflow:visible}#scene[hidden]{display:none}#scene canvas{position:absolute;inset:0;width:100%;height:100%}
 body.night .app,body.night #decor,body.night #scene,body.night #fest{filter:brightness(.62) saturate(.7)}
 body.night::after{content:"";position:fixed;inset:0;pointer-events:none;background:rgba(20,6,0,.28);z-index:2}
 body.bigtxt .count .n{font-size:clamp(96px,30vw,160px)}
@@ -445,6 +445,8 @@ textarea.field{font:12px ui-monospace,Menlo,monospace;height:64px;resize:none;us
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1;min-width:44px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 4px;
   font:500 14.5px Mukta,sans-serif;cursor:pointer}
+#sAmb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sAmb button{min-width:0;padding:11px 8px;line-height:1.25;white-space:normal}
 .seg.num button{font:600 17px 'Cormorant Garamond',serif;padding:8px 0}
 .seg button.sel{background:linear-gradient(180deg,var(--btn1),var(--btn2));color:var(--btnInk);border-color:transparent;font-weight:600}
 .vol{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
@@ -809,6 +811,7 @@ footer:has(.hint:not(:empty)) .dbtn{margin:0}
   <h3 data-t="theme"></h3>
   <div class="seg" id="sTheme"></div>
   <label class="row"><span><span data-t="fxSceneL"></span><small data-t="fxSceneS"></small></span><input type="checkbox" data-k="fxScene"><i class="sw"></i></label>
+  <label class="row"><span><span data-t="fxDevL"></span><small data-t="fxDevS"></small></span><input type="checkbox" data-k="fxDev"><i class="sw"></i></label>
   <h3 data-t="nightT"></h3>
   <div class="seg" id="sNight"></div>
   <p class="note" data-t="nAutoS" style="margin:6px 0 0"></p>
@@ -1248,7 +1251,7 @@ const MANTRAS=[
 
 /* ================= state ================= */
 const KEY='naamjap.v1';
-const DEF={fxScene:true,mfont:'',fxTassel:true,fxTwist:true,fxBel:true,fxKnot:true,fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
+const DEF={fxDev:true,fxScene:true,mfont:'',fxTassel:true,fxTwist:true,fxBel:true,fxKnot:true,fxWave:true,fxPol:true,fxSmk:true,fxRip:true,fxAk:true,ram:true,aartiNm:true,push:'',wn:'',nmAuto:true,lang:(navigator.language||'').toLowerCase().startsWith('hi')?'hi':'en',theme:'mandir',view:'full',
   mantra:'radhe',custom:'',bead:'rudraksha',thread:'red',target:1,sound:true,bell:true,marks:true,haptic:true,voice:true,wake:true,
   amb:'off',vol:.5,hideIntro:false,gCode:null,gName:'',gTotal:0,gOther:{},gDoneFor:null,gSeen:0,gPrayer:null,voiceOn:true,vachanAuto:true,vachanSeen:'',anu:null,anuDone:'',night:'off',big:false,sym:'diya',sanyam:'off',sanyamSec:0,lastBackup:0,pathDay:null,pathTot:{},pathPos:{},pathLog:{},pathSize:1,aarti:true,fest:true,ekTarget:0,remind:'04:30',sessAlert:'',n:0,turned:false,hist:{},total:0,malas:0};
 let S=Object.assign({},DEF);
@@ -1888,7 +1891,7 @@ function count(){
     S.malas++;td.m++;td[mk+'m']=(+td[mk+'m']||0)+1;busy=true;
     if(S.mt.n>=60){const sec=S.mt.acc/S.mt.n*BEADS/1000;td.ts=(+td.ts||0)+sec;td.tc=(+td.tc||0)+1;S.lastMala=sec;}else S.lastMala=0;
     S.mt={acc:0,n:0,last:0};
-    bell();buzz([70,60,170]);fxStartWave();
+    bell();buzz([70,60,170]);fxStartWave();try{DV.mala();}catch(e){}
     setTimeout(()=>say(`${td.m} माला पूर्ण`),1600);
     toast(t('tMala',{m:td.m}),t('tMalaS',{d:t(S.turned?'down':'up')}),3000);
     if(S.aarti&&!isFocus())showAarti(td.m);
@@ -2031,7 +2034,7 @@ function applyTheme(){
   FOG=T0.fog;FOGMAX=T0.fm;GLOW=T0.glow;
   document.querySelector('meta[name=theme-color]').content=T0.meta;
   $('#decor').innerHTML=T0.art;
-  try{if(SC.set())$('#decor').innerHTML='';}catch(e){}
+  try{if(SC.set())$('#decor').innerHTML='';}catch(e){}try{DV.apply();}catch(e){}
   if(S.amb==='theme'&&AC)startAmb();
 }
 function applyLang(){
@@ -2570,7 +2573,7 @@ function renderGroup(){
     const sg=el('div','symgrid');
     const drawSym=()=>{sg.innerHTML='';const me={id:GB&&GB.uid,day:dkey(),malas:today().m,sanyam:S.sanyam!=='off',streak:streak()};
       SYMS.forEach(k=>{const ok=symOpen(k),b=el('button',(S.sym||'diya')===k?'sel':(ok?'':'lk'));b.innerHTML=jyoti({...me,sym:k},false);b.append(el('span',null,ok?t('sym_'+k):'🔒 '+lakhTxt(SYM_LOCK[k])));
-        b.onclick=()=>{if(!ok){toast(t('symLock',{n:lakhTxt(SYM_LOCK[k]),c:fmt(S.total||0)}),'',2600);return;}S.sym=k;save();drawSym();gDirty=true;gPush();renderModeBar();};sg.append(b);});};
+        b.onclick=()=>{if(!ok){toast(t('symLock',{n:lakhTxt(SYM_LOCK[k]),c:fmt(S.total||0)}),'',2600);return;}S.sym=k;save();drawSym();try{DV.apply();}catch(e){}gDirty=true;gPush();renderModeBar();};sg.append(b);});};
     drawSym();B.append(gsec('🪔','symT','gsSymS',false,bd=>bd.append(sg,el('p','note',t('symNote')))));
     const more=gsec('⚙️','gsMore','gsMoreS',false,()=>{}),mb=more.querySelector('.sgb');B.append(more);
     const ft=el('div','gfoot');
@@ -3431,6 +3434,7 @@ function renderSettings2(){
 }
 {const b=document.querySelector('[data-k="fxBel"]'),v=()=>{$('#bel').hidden=S.fxBel===false;};v();if(b)b.addEventListener('change',v);}
 {const i=document.querySelector('[data-k="fxScene"]');if(i)i.addEventListener('change',()=>applyTheme());}
+{const i=document.querySelector('[data-k="fxDev"]');if(i)i.addEventListener('change',()=>{try{DV.apply();}catch(e){}});}
 ['fxKnot','fxTwist','fxTassel'].forEach(k=>{const i=document.querySelector(`[data-k="${k}"]`);if(i)i.addEventListener('change',()=>{if(k==='fxKnot')fvSet();resize();});});
 ['big','fest'].forEach(k=>{const i=document.querySelector(`[data-k="${k}"]`);if(i)i.addEventListener('change',applyLook);});
 ['#bTithi2','#bTithi3'].forEach(id=>$(id).onclick=openTithi);
@@ -4121,6 +4125,100 @@ const SC=(()=>{
   return{set};
 })();
 
+/* v58 bhagwan ke drishya ke chitra (khud banaye, flat SVG) */
+const DV_GOPAL=`<g class="gp"><path d="M-12 100 L-16 126" stroke="#4f86d9" stroke-width="9" stroke-linecap="round"/><path d="M10 100 L-2 124" stroke="#4f86d9" stroke-width="9" stroke-linecap="round"/><ellipse cx="-18" cy="128" rx="8" ry="4" fill="#4f86d9"/><ellipse cx="-5" cy="127" rx="8" ry="4" fill="#4f86d9"/><circle cx="-15" cy="122" r="2.2" fill="#ffd34d"/><circle cx="-1" cy="121" r="2.2" fill="#ffd34d"/><path d="M-24 56 L24 56 L22 104 Q0 110 -24 104Z" fill="#f5be2e"/><path d="M-6 60 L-4 104 M8 60 L10 102" stroke="#d9951a" stroke-width="2"/><path d="M-24 58 L24 58" stroke="#e8483b" stroke-width="3"/><g class="gtorso"><rect x="-23" y="14" width="46" height="50" rx="20" fill="#4f86d9"/><path d="M-23 30 Q0 40 23 22 L23 34 Q0 50 -23 42Z" fill="#f5be2e" opacity=".95"/><path d="M-15 18 Q0 40 15 18" fill="none" stroke="#e8483b" stroke-width="3" stroke-dasharray="1 4.2" stroke-linecap="round"/><path d="M-15 18 Q0 40 15 18" fill="none" stroke="#ffe08a" stroke-width="1.2"/><g class="ghead"><circle cx="-30" cy="-12" r="6" fill="#4f86d9"/><circle cx="30" cy="-12" r="6" fill="#4f86d9"/><circle cx="-31" cy="-3" r="3.4" fill="#ffd34d"/><circle cx="31" cy="-3" r="3.4" fill="#ffd34d"/><circle cx="0" cy="-14" r="30" fill="#5b92e0"/><path d="M-30 -16 Q-30 -46 0 -46 Q30 -46 30 -16 Q22 -30 8 -28 Q0 -36 -8 -28 Q-22 -30 -30 -16Z" fill="#1d1a2e"/><path d="M-26 -36 Q0 -50 26 -36 L22 -44 Q0 -56 -22 -44Z" fill="#f2b84b"/><circle cx="0" cy="-47" r="4" fill="#e8483b"/><circle cx="-12" cy="-44" r="2" fill="#fff0b8"/><circle cx="12" cy="-44" r="2" fill="#fff0b8"/><g class="gmor" transform="translate(12 -50) rotate(28)"><path d="M0 0 Q-10 -22 0 -44 Q10 -22 0 0Z" fill="#1f8a5b"/><ellipse cx="0" cy="-30" rx="5.5" ry="8" fill="#2fb3a0"/><ellipse cx="0" cy="-30" rx="3.4" ry="5" fill="#1b4fa0"/><ellipse cx="0" cy="-31" rx="1.6" ry="2.4" fill="#0f1f4a"/><path d="M0 0 L0 -40" stroke="#c9e86a" stroke-width="1"/></g><path d="M-5 -30 Q0 -22 5 -30" fill="none" stroke="#ffd34d" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-26" r="1.6" fill="#e8483b"/><g class="geo"><ellipse cx="-11" cy="-12" rx="3.6" ry="4.6" fill="#1d1a2e"/><ellipse cx="11" cy="-12" rx="3.6" ry="4.6" fill="#1d1a2e"/><circle cx="-10" cy="-14" r="1.3" fill="#fff"/><circle cx="12" cy="-14" r="1.3" fill="#fff"/></g><g class="gec" opacity="0"><path d="M-15 -11 Q-11 -7 -7 -11 M7 -11 Q11 -7 15 -11" fill="none" stroke="#1d1a2e" stroke-width="2.2" stroke-linecap="round"/></g><circle cx="-19" cy="-3" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="19" cy="-3" r="5" fill="#ff8fa3" opacity=".45"/><path class="gmouth" d="M-5 1 Q0 6 5 1" fill="none" stroke="#7a2232" stroke-width="2.2" stroke-linecap="round"/></g><g class="gflute"><path d="M-22 24 Q-14 10 2 4" fill="none" stroke="#4f86d9" stroke-width="10" stroke-linecap="round"/><path d="M22 26 Q30 14 26 6" fill="none" stroke="#4f86d9" stroke-width="10" stroke-linecap="round"/><g transform="translate(-4 4) rotate(-10)"><rect x="0" y="-3.5" width="66" height="7" rx="3.5" fill="#a0561f"/><rect x="6" y="-3.5" width="4" height="7" fill="#f2c25a"/><rect x="56" y="-3.5" width="4" height="7" fill="#f2c25a"/><circle cx="22" cy="0" r="1.3" fill="#3a1a08"/><circle cx="30" cy="0" r="1.3" fill="#3a1a08"/><circle cx="38" cy="0" r="1.3" fill="#3a1a08"/><circle cx="46" cy="0" r="1.3" fill="#3a1a08"/><path d="M60 3 Q64 14 58 20" fill="none" stroke="#e8483b" stroke-width="1.6"/><circle cx="58" cy="21" r="2" fill="#f2c25a"/></g><circle cx="4" cy="4" r="6" fill="#5b92e0"/><circle cx="27" cy="2" r="6" fill="#5b92e0"/></g></g></g>`;
+const DV_COW=`<g class="cow"><path class="ctail" d="M-26 -4 Q-34 8 -31 20" fill="none" stroke="#e8dfcf" stroke-width="2.6" stroke-linecap="round"/><ellipse class="ctuft" cx="-31" cy="22" rx="3" ry="4.5" fill="#6b4a33"/><rect x="-20" y="6" width="5" height="20" rx="2" fill="#e2d8c6"/><rect x="-11" y="6" width="5" height="20" rx="2" fill="#efe7da"/><rect x="11" y="6" width="5" height="20" rx="2" fill="#e2d8c6"/><rect x="19" y="6" width="5" height="20" rx="2" fill="#efe7da"/><rect x="-20" y="23" width="5" height="4" fill="#4a3324"/><rect x="-11" y="23" width="5" height="4" fill="#4a3324"/><rect x="11" y="23" width="5" height="4" fill="#4a3324"/><rect x="19" y="23" width="5" height="4" fill="#4a3324"/><ellipse cx="0" cy="0" rx="28" ry="14" fill="#f4ede1"/><path d="M8 -13 Q16 -20 22 -10" fill="#f4ede1"/><ellipse cx="-10" cy="-3" rx="9" ry="6" fill="#b07a4f" opacity=".85"/><ellipse cx="6" cy="5" rx="6" ry="4" fill="#b07a4f" opacity=".7"/><path d="M-28 2 Q0 18 28 2" fill="none" stroke="#d8cdb9" stroke-width="1.5"/><g class="chead"><path d="M20 -10 Q30 -10 34 -2 L28 8 Q20 6 18 -2Z" fill="#f4ede1"/><path d="M22 4 Q26 10 30 6" fill="none" stroke="#c62f2f" stroke-width="1.6"/><circle cx="27" cy="10" r="3" fill="#f2b84b"/><g transform="translate(36 2)"><path d="M-4 -10 Q-8 -18 -2 -20" fill="none" stroke="#c9a46b" stroke-width="2.4" stroke-linecap="round"/><path d="M4 -10 Q8 -18 3 -21" fill="none" stroke="#c9a46b" stroke-width="2.4" stroke-linecap="round"/><ellipse class="cear" cx="-8" cy="-6" rx="6" ry="2.6" fill="#e9dfcf" transform="rotate(-20 -8 -6)"/><ellipse cx="0" cy="0" rx="8" ry="10" fill="#f6f0e6"/><ellipse cx="0" cy="8" rx="6" ry="4.4" fill="#f2b8a8"/><circle cx="-2" cy="8" r="1" fill="#7a4a3a"/><circle cx="2" cy="8" r="1" fill="#7a4a3a"/><circle cx="-3.4" cy="-2" r="1.6" fill="#2a1a10"/><circle cx="3.4" cy="-2" r="1.6" fill="#2a1a10"/><circle cx="0" cy="-8" r="1.4" fill="#e8483b"/></g></g></g>`;
+const DV_SHIV=`<g class="sv"><path d="M-64 112 Q-70 90 -50 84 L50 82 Q72 88 66 112Z" fill="#5d6b86"/><path d="M-56 90 Q0 80 56 88" fill="none" stroke="#8a98b5" stroke-width="2"/><path d="M-44 92 Q-52 74 -24 70 L24 70 Q52 74 44 92 Q0 102 -44 92Z" fill="#d98a3a"/><path d="M-30 80 l4 -5 M-10 84 l4 -6 M12 84 l4 -6 M30 80 l3 -5" stroke="#5a2e12" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="-34" cy="86" rx="9" ry="5" fill="#8fb0d0"/><ellipse cx="34" cy="86" rx="9" ry="5" fill="#8fb0d0"/><g class="svb"><rect x="-23" y="18" width="46" height="58" rx="20" fill="#8fb0d0"/><path d="M-20 28 Q-34 54 -36 76" fill="none" stroke="#8fb0d0" stroke-width="10" stroke-linecap="round"/><path d="M20 28 Q34 54 36 76" fill="none" stroke="#8fb0d0" stroke-width="10" stroke-linecap="round"/><circle cx="-36" cy="78" r="6.5" fill="#a3c0dc"/><circle cx="36" cy="78" r="6.5" fill="#a3c0dc"/><path d="M-15 20 Q0 48 15 20" fill="none" stroke="#6b3a1f" stroke-width="3.4" stroke-dasharray=".1 5" stroke-linecap="round"/><path class="svsn" d="M-18 22 Q-6 36 10 30 Q20 26 20 14" fill="none" stroke="#3f8f4a" stroke-width="4.5" stroke-linecap="round"/><g class="svsh"><ellipse cx="21" cy="11" rx="4.6" ry="3.6" fill="#3f8f4a"/><circle cx="22.5" cy="10" r=".9" fill="#111"/><path d="M25 12 l4 1" stroke="#c62f2f" stroke-width="1"/></g><g class="svh"><path d="M-24 -10 Q-34 30 -22 42 L-14 20Z M24 -10 Q34 30 22 42 L14 20Z" fill="#3b2a22"/><circle cx="-26" cy="-4" r="5" fill="#8fb0d0"/><circle cx="26" cy="-4" r="5" fill="#8fb0d0"/><circle cx="-27" cy="4" r="3" fill="#ffd34d"/><circle cx="27" cy="4" r="3" fill="#ffd34d"/><circle cx="0" cy="-6" r="26" fill="#8fb0d0"/><path d="M-26 -10 Q-26 -32 0 -34 Q26 -32 26 -10 Q16 -22 0 -22 Q-16 -22 -26 -10Z" fill="#3b2a22"/><ellipse cx="0" cy="-46" rx="15" ry="17" fill="#3b2a22"/><path d="M-14 -40 Q0 -34 14 -40" fill="none" stroke="#6b3a1f" stroke-width="3" stroke-dasharray=".1 4.5" stroke-linecap="round"/><path d="M-20 -56 A10 10 0 1 0 -8 -66 A7.5 7.5 0 1 1 -20 -56Z" fill="#fffbe8"/><path class="svg" d="M6 -62 Q14 -84 30 -78 Q44 -72 40 -52" fill="none" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" opacity=".9"/><path d="M-11 -16 L11 -16 M-11 -12.5 L11 -12.5 M-11 -9 L11 -9" stroke="#fff" stroke-width="1.6"/><ellipse cx="0" cy="-19.5" rx="1.6" ry="3" fill="#e8483b"/><path d="M-13 -2 Q-9 1 -5 -2 M5 -2 Q9 1 13 -2" fill="none" stroke="#1d2433" stroke-width="2" stroke-linecap="round"/><path d="M-4 9 Q0 12 4 9" fill="none" stroke="#5a2a3a" stroke-width="2" stroke-linecap="round"/></g></g><g transform="translate(58 0)"><rect x="-2" y="-76" width="4" height="190" rx="2" fill="#c9b27a"/><path d="M0 -76 L0 -100 M-14 -78 Q-16 -94 -10 -102 M14 -78 Q16 -94 10 -102 M-15 -78 L15 -78" fill="none" stroke="#e6d6a8" stroke-width="3.6" stroke-linecap="round"/><path d="M-4 -104 L0 -114 L4 -104Z M-13 -104 L-10 -110 L-7 -102Z M13 -104 L10 -110 L7 -102Z" fill="#e6d6a8"/><g class="svd" transform="translate(0 -60)"><path d="M0 0 Q4 8 2 14" stroke="#c62f2f" stroke-width="1.6" fill="none"/><g transform="translate(2 22)"><path d="M-8 -8 L8 -8 L0 0 L8 8 L-8 8 L0 0Z" fill="#b5651d"/><path d="M-8 -8 L8 -8 M-8 8 L8 8" stroke="#f2c25a" stroke-width="2"/><circle cx="-6" cy="0" r="1.6" fill="#f2c25a"/><circle cx="6" cy="0" r="1.6" fill="#f2c25a"/></g></g></g></g>`;
+const DV_NANDI=`<g class="nd"><path class="ndt" d="M30 4 Q42 10 40 22" fill="none" stroke="#e5ddcd" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="4" cy="6" rx="34" ry="15" fill="#f1ece2"/><path d="M-8 -6 Q4 -20 16 -6Z" fill="#f1ece2"/><path d="M-14 -6 Q8 -14 28 -4 L26 8 Q6 0 -12 6Z" fill="#c62f2f"/><path d="M-14 -6 Q8 -14 28 -4" fill="none" stroke="#f2c25a" stroke-width="2"/><ellipse cx="-14" cy="18" rx="12" ry="5" fill="#e5ddcd"/><ellipse cx="22" cy="18" rx="12" ry="5" fill="#e5ddcd"/><g class="ndh"><path d="M-20 -2 Q-30 -6 -36 2 L-32 14 Q-24 12 -18 8Z" fill="#f1ece2"/><circle cx="-26" cy="10" r="3" fill="#f2b84b"/><g transform="translate(-40 0)"><path d="M-5 -10 Q-10 -20 -4 -24 M5 -10 Q10 -20 4 -24" fill="none" stroke="#c9a46b" stroke-width="2.6" stroke-linecap="round"/><ellipse class="nde" cx="9" cy="-6" rx="6" ry="2.6" fill="#e5ddcd" transform="rotate(20 9 -6)"/><ellipse cx="0" cy="0" rx="8.5" ry="11" fill="#f6f2ea"/><ellipse cx="0" cy="8" rx="6.4" ry="4.6" fill="#e9b7a6"/><circle cx="-3.4" cy="-2" r="1.6" fill="#2a1a10"/><circle cx="3.4" cy="-2" r="1.6" fill="#2a1a10"/><path d="M-3 -8 L3 -8 M-3 -10.5 L3 -10.5" stroke="#bbb" stroke-width="1"/></g></g></g>`;
+const DV_HANU=`<g class="hs"><ellipse cx="0" cy="96" rx="52" ry="12" fill="#7a3a12"/><path d="M-46 92 Q-48 70 -20 66 L20 66 Q48 70 46 92 Q0 104 -46 92Z" fill="#c62f2f"/><path d="M-44 88 Q0 98 44 88" fill="none" stroke="#f2c25a" stroke-width="2.4"/><ellipse cx="-36" cy="92" rx="9" ry="5" fill="#e0662e"/><ellipse cx="36" cy="92" rx="9" ry="5" fill="#e0662e"/><path class="hst" d="M40 86 Q78 80 70 40 Q66 18 80 6" fill="none" stroke="#d9542b" stroke-width="6" stroke-linecap="round"/><g class="hsb"><path d="M-26 70 L-24 30 Q-20 14 0 14 Q20 14 24 30 L26 70Z" fill="#e0662e"/><path d="M-16 20 Q0 40 16 20" fill="none" stroke="#f2c25a" stroke-width="3"/><g class="hsh" transform="translate(0 -12) scale(.82)"><g class="hhead"><circle cx="-30" cy="0" r="8" fill="#e0662e"/><circle cx="30" cy="0" r="8" fill="#e0662e"/><circle cx="-30" cy="0" r="4" fill="#f4b27a"/><circle cx="30" cy="0" r="4" fill="#f4b27a"/><circle cx="0" cy="-2" r="30" fill="#e0662e"/><path d="M-22 -2 Q-24 -24 0 -24 Q24 -24 22 -2 Q24 22 0 26 Q-24 22 -22 -2Z" fill="#f4b27a"/><path d="M-30 -18 L-26 -52 L-14 -40 L0 -62 L14 -40 L26 -52 L30 -18 Q0 -28 -30 -18Z" fill="#f2b84b"/><path d="M-30 -18 Q0 -28 30 -18 L30 -24 Q0 -34 -30 -24Z" fill="#c9731a"/><circle cx="0" cy="-42" r="4.5" fill="#e8483b"/><circle cx="-16" cy="-30" r="2.2" fill="#2fb3a0"/><circle cx="16" cy="-30" r="2.2" fill="#2fb3a0"/><path d="M-4 -20 L0 -10 L4 -20" fill="#e8483b"/><ellipse cx="-10" cy="-6" rx="3.6" ry="4.4" fill="#2a1004"/><ellipse cx="10" cy="-6" rx="3.6" ry="4.4" fill="#2a1004"/><circle cx="-9" cy="-8" r="1.3" fill="#fff"/><circle cx="11" cy="-8" r="1.3" fill="#fff"/><path d="M-16 -13 Q-10 -16 -5 -13 M5 -13 Q10 -16 16 -13" fill="none" stroke="#7a3a12" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="0" cy="10" rx="13" ry="9" fill="#f8c99a"/><path d="M-7 12 Q0 18 7 12" fill="none" stroke="#7a2a12" stroke-width="2.2" stroke-linecap="round"/><circle cx="-3" cy="5" r="1.2" fill="#7a3a12"/><circle cx="3" cy="5" r="1.2" fill="#7a3a12"/></g></g><g class="hsl"><path d="M-20 26 Q-30 40 -12 46" fill="none" stroke="#e0662e" stroke-width="9" stroke-linecap="round"/><circle cx="-11" cy="46" r="6" fill="#f4b27a"/><ellipse cx="-8" cy="46" rx="3" ry="8" fill="#f2b84b"/><ellipse cx="-8" cy="46" rx="1.4" ry="4" fill="#c9731a"/></g><g class="hsr"><path d="M20 26 Q30 40 12 46" fill="none" stroke="#e0662e" stroke-width="9" stroke-linecap="round"/><circle cx="11" cy="46" r="6" fill="#f4b27a"/><ellipse cx="8" cy="46" rx="3" ry="8" fill="#f2b84b"/><ellipse cx="8" cy="46" rx="1.4" ry="4" fill="#c9731a"/></g></g><g class="hsg" transform="translate(-58 92) rotate(-12)"><rect x="-3" y="-70" width="6" height="74" rx="3" fill="#a0561f"/><circle cx="0" cy="-82" r="17" fill="#f2b84b"/><path d="M-17 -82 Q0 -76 17 -82 M-15 -90 Q0 -84 15 -90" fill="none" stroke="#c9731a" stroke-width="2"/><path d="M-3 -98 L0 -106 L3 -98Z" fill="#f2b84b"/><circle class="hsglint" cx="-6" cy="-88" r="4" fill="#fffbe8" opacity=".5"/></g></g>`;
+const DV_MONKEY=`<g class="mk"><path class="mkt" d="M10 10 Q28 8 24 -6 Q22 -14 30 -16" fill="none" stroke="#8a5a34" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="8" rx="12" ry="13" fill="#8a5a34"/><ellipse cx="0" cy="11" rx="7" ry="8" fill="#e8c39a"/><ellipse cx="-8" cy="20" rx="5" ry="3" fill="#8a5a34"/><ellipse cx="8" cy="20" rx="5" ry="3" fill="#8a5a34"/><g class="mkh"><circle cx="-11" cy="-10" r="4.5" fill="#e8c39a"/><circle cx="11" cy="-10" r="4.5" fill="#e8c39a"/><circle cx="0" cy="-10" r="11" fill="#8a5a34"/><path d="M-8 -10 Q-8 -18 0 -16 Q8 -18 8 -10 Q8 0 0 0 Q-8 0 -8 -10Z" fill="#e8c39a"/><circle cx="-3.2" cy="-10" r="1.6" fill="#2a1004"/><circle cx="3.2" cy="-10" r="1.6" fill="#2a1004"/><path d="M-3 -4 Q0 -1.5 3 -4" fill="none" stroke="#6b3a1f" stroke-width="1.3" stroke-linecap="round"/></g></g>`;
+const DV_GANESH=`<g class="gn"><ellipse cx="0" cy="100" rx="58" ry="11" fill="#b5651d"/><ellipse cx="0" cy="94" rx="54" ry="10" fill="#e08a2a"/><path d="M-50 92 Q-52 66 -20 62 L20 62 Q52 66 50 92 Q0 104 -50 92Z" fill="#f5be2e"/><path d="M-48 88 Q0 98 48 88" fill="none" stroke="#c62f2f" stroke-width="3"/><ellipse cx="-38" cy="90" rx="9" ry="5" fill="#f3a26b"/><ellipse cx="38" cy="90" rx="9" ry="5" fill="#f3a26b"/><g class="gnb"><path d="M-26 66 Q-34 30 -18 16 L18 16 Q34 30 26 66Z" fill="#f3a26b"/><circle cx="0" cy="50" r="22" fill="#f6b07e"/><circle cx="0" cy="52" r="2" fill="#c96a3a"/><path d="M-16 24 Q0 36 16 24" fill="none" stroke="#c62f2f" stroke-width="3"/><path d="M-16 24 Q0 36 16 24" fill="none" stroke="#f2c25a" stroke-width="1.2"/><g class="gnl"><path d="M-22 24 Q-38 40 -30 54" fill="none" stroke="#f3a26b" stroke-width="10" stroke-linecap="round"/><circle cx="-30" cy="56" r="6.5" fill="#f6b07e"/><path d="M-30 46 Q-36 52 -30 58 Q-24 52 -30 46Z" fill="#fff3d6"/></g><g class="gnh"><ellipse class="gnel" cx="-30" cy="-6" rx="18" ry="22" fill="#f3a26b"/><ellipse class="gner" cx="30" cy="-6" rx="18" ry="22" fill="#f3a26b"/><ellipse cx="-30" cy="-6" rx="11" ry="15" fill="#f8c3a0" class="gnel2"/><ellipse cx="30" cy="-6" rx="11" ry="15" fill="#f8c3a0" class="gner2"/><circle cx="0" cy="-10" r="24" fill="#f3a26b"/><path d="M-20 -26 L-16 -52 L-6 -42 L0 -60 L6 -42 L16 -52 L20 -26 Q0 -34 -20 -26Z" fill="#f2b84b"/><path d="M-20 -26 Q0 -34 20 -26 L20 -31 Q0 -39 -20 -31Z" fill="#c9731a"/><circle cx="0" cy="-42" r="4" fill="#e8483b"/><path d="M-4 -24 L0 -16 L4 -24" fill="#e8483b"/><path d="M-6 -20 L6 -20" stroke="#fff" stroke-width="1.4"/><circle cx="-9" cy="-10" r="2.6" fill="#2a1004"/><circle cx="9" cy="-10" r="2.6" fill="#2a1004"/><circle cx="-8.4" cy="-11" r=".9" fill="#fff"/><circle cx="9.6" cy="-11" r=".9" fill="#fff"/><path d="M8 2 Q16 6 14 14" fill="none" stroke="#fffbe8" stroke-width="4" stroke-linecap="round"/><path class="gnt" d="M0 -4 Q2 16 -6 26 Q-14 36 -22 30 Q-28 26 -22 22" fill="none" stroke="#f3a26b" stroke-width="10" stroke-linecap="round"/></g><g class="gnr"><path d="M22 24 Q46 26 52 8" fill="none" stroke="#f3a26b" stroke-width="10" stroke-linecap="round"/><path d="M46 8 L46 -10 Q52 -14 58 -10 L58 8Z" fill="#f6b07e"/><circle cx="52" cy="-2" r="2.4" fill="#e8483b"/></g></g><g transform="translate(-6 104)"><ellipse cx="0" cy="0" rx="26" ry="6" fill="#f2b84b"/><ellipse cx="0" cy="-1" rx="22" ry="4.4" fill="#ffd56b"/><path d="M-14 -2 Q-18 -10 -10 -14 Q-6 -8 -8 -2Z M-4 -2 Q-6 -12 2 -16 Q6 -8 4 -2Z M8 -2 Q8 -10 14 -12 Q18 -6 16 -2Z" fill="#fff3d6" stroke="#e8c47a" stroke-width=".8"/></g></g>`;
+const DV_MOUSE=`<g class="ms"><path class="mst" d="M-14 4 Q-26 2 -30 10 Q-34 16 -40 12" fill="none" stroke="#8a8a96" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="0" cy="2" rx="15" ry="9" fill="#9a9aa8"/><path d="M10 -2 Q22 0 24 4 Q18 8 8 6Z" fill="#a8a8b6"/><circle cx="24" cy="4" r="1.8" fill="#e8838f"/><circle cx="9" cy="-6" r="5" fill="#a8a8b6"/><circle cx="9" cy="-6" r="2.8" fill="#f2b8c0"/><circle cx="17" cy="0" r="1.4" fill="#1d1a2e"/><path d="M-8 10 l-2 3 M6 10 l2 3" stroke="#7a7a86" stroke-width="2" stroke-linecap="round"/></g>`;
+/* ================= v58: bhagwan ka drishya — maala ke peeche, kinare par (Gopal+gaayein, Shiv+Nandi, Hanuman+vanar, Ganesh+Mushak) =================
+   Halka: ek SVG, sirf transform/opacity; ~30 fps; focus, sheet ya app peeche jaane par ruk jaata hai. Koi filter/blur/shadow nahi. */
+const DV=(()=>{
+  const NS='http://www.w3.org/2000/svg',box=document.createElement('div');box.id='devScene';box.setAttribute('aria-hidden','true');
+  const sv=document.createElementNS(NS,'svg');box.append(sv);
+  {const sc=document.getElementById('scene');if(sc&&sc.nextSibling)document.body.insertBefore(box,sc.nextSibling);else document.body.insertBefore(box,document.body.firstChild);}
+  const KIND={krishna:'gopal',bansuri:'gopal',mor:'gopal',shiv:'shiv',trishul:'shiv',damru:'shiv',hanuman:'hanuman',gada:'hanuman',dhwaj:'hanuman',ganesh:'ganesh',swastik:'ganesh'};
+  const Sn=Math.sin,PI=Math.PI,cl=x=>x<0?0:x>1?1:x,es=x=>{x=cl(x);return x*x*(3-2*x);};
+  let w=0,h=0,kind='',th='',t=0,last=0,evT=-99,R={},fx=null;
+  const q=(r,c)=>r.querySelectorAll('.'+c);
+  const set=(r,c,v)=>q(r,c).forEach(e=>e.setAttribute('transform',v));
+  const pl=(g,x,y,s,f)=>g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(s*(f||1)).toFixed(3)} ${s})`);
+  const note=(x,y,a,s,ch)=>a<=0?'':`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${s.toFixed(1)}" fill="#ffd56b" opacity="${a.toFixed(2)}" font-family="serif" text-anchor="middle">${ch}</text>`;
+  const want=()=>S.fxDev!==false&&!!KIND[S.sym||'diya'];
+  function build(){
+    w=Math.min(innerWidth,640);h=innerHeight;kind=KIND[S.sym||'diya']||'';th=S.theme;
+    sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.setAttribute('width',w);sv.setAttribute('height',h);
+    const by=h-100;let html=`<defs><radialGradient id="dvGlow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#f2b84b" stop-opacity="0"/></radialGradient></defs>`;
+    if(kind==='gopal'){let tf='';for(let i=0;i<Math.round(26*w/412);i++){const x=(i*37)%w,y=by-50+((i*53)%40);tf+=`<path d="M${x} ${y} l2 -7 l2 7 l2 -5 l1 5" fill="none" stroke="#5fa86a" stroke-width="1.4" opacity=".7"/>`;}
+      html+=`<defs><linearGradient id="dvGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b3e" stop-opacity="0"/><stop offset=".35" stop-color="#2f6b3e" stop-opacity=".7"/><stop offset="1" stop-color="#1f4d2c" stop-opacity=".9"/></linearGradient></defs>
+      <path d="M0 ${by-64} Q${w*.15} ${by-80} ${w*.32} ${by-68} Q${w*.51} ${by-54} ${w*.7} ${by-70} Q${w*.87} ${by-82} ${w} ${by-68} L${w} ${by} L0 ${by}Z" fill="url(#dvGr)"/>${tf}
+      <g transform="translate(0 ${by-792})"><path d="M14 760 Q20 700 10 640" stroke="#4a2f1e" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="6" cy="630" r="34" fill="#1f5a35"/><circle cx="34" cy="646" r="24" fill="#24683d"/><circle cx="-6" cy="660" r="22" fill="#1b4f2f"/>
+      ${[[0,612],[22,632],[38,652],[8,646],[-8,640],[28,618]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#f6b93b"/>`).join('')}</g>
+      <g class="dvA">${DV_GOPAL}</g><g class="dvB">${DV_COW}</g><g class="dvC">${DV_COW}</g><g class="dvD">${DV_COW}</g>`;}
+    if(kind==='shiv')html+=`<g class="dvA">${DV_SHIV}</g><g class="dvB">${DV_NANDI}</g>`;
+    if(kind==='hanuman')html+=`<g class="dvA">${DV_HANU}</g><g class="dvB">${DV_MONKEY}</g><g class="dvC">${DV_MONKEY}</g>`;
+    if(kind==='ganesh'){const gy=th==='ganga'?h*.834:by-4,lx=th==='ganga'?76:Math.min(w-30,170);html+=`<circle cx="${lx}" cy="${gy-2}" r="5" fill="#f6b93b" stroke="#d98a1e" stroke-width="1"/><g class="dvA">${DV_GANESH}</g><g class="dvB">${DV_MOUSE}</g>`;}
+    html+=`<g class="dvFx"></g>`;sv.innerHTML=html;
+    R={A:sv.querySelector('.dvA'),B:sv.querySelector('.dvB'),C:sv.querySelector('.dvC'),D:sv.querySelector('.dvD')};fx=sv.querySelector('.dvFx');
+  }
+  function eyes(r,closed){q(r,'geo').forEach(e=>e.setAttribute('opacity',closed?0:1));q(r,'gec').forEach(e=>e.setAttribute('opacity',closed?1:0));}
+  function draw(){
+    const by=h-100,ek=t-evT,ev=ek>=0&&ek<3.5?Math.min(es(ek/.5),1-es((ek-2.8)/.7)):0;let f='';const{A,B,C,D}=R;if(!A)return;
+    if(kind==='gopal'){
+      const kx=50,ky=by-20-128*.62;pl(A,kx,ky,.62);const sw=3.5*Sn(2*PI*t/2.4)*(1+ev*.6);
+      set(A,'gtorso',`translate(0 64) rotate(${sw.toFixed(2)}) translate(0 -64)`);set(A,'ghead',`translate(0 14) rotate(${(2.5*Sn(2*PI*t/2.4+.7)).toFixed(2)}) translate(0 -14)`);
+      set(A,'gmor',`translate(12 -50) rotate(${(28+5*Sn(2*PI*t/1.1)).toFixed(1)})`);eyes(A,(t%3.3)<.12||ev>.3);
+      const nN=ev>0?7:3;for(let i=0;i<nN;i++){const p=((t/(ev>0?.55:.9))+i/nN)%1;f+=note(kx+28+p*(40+ev*50)+5*Sn(p*8+i),ky+50-p*(80+ev*60),(1-p)*(.75+ev*.25),12+p*6+ev*4,i%2?'♫':'♪');}
+      if(ev>0)f+=`<circle cx="${kx+10}" cy="${ky+50}" r="${50+ev*20}" fill="url(#dvGlow)" opacity="${ev.toFixed(2)}"/>`;
+      [[B,w*128/412,by-20,.62,1,0],[C,w-94,by-24,.7,-1,1],[D,w*226/412+24*Sn(t*.12),by-10,.56,1,2]].forEach(([g,x,y,s,dir,i])=>{pl(g,x,y,s,dir);
+        set(g,'chead',`rotate(${((1-ev)*(30+8*Sn(2*PI*t/(1.3+i*.3)+i))-ev*8).toFixed(1)} 20 -4)`);const tl=`rotate(${(14*Sn(2*PI*t/(1.6+i*.4)+i)).toFixed(1)} -26 -4)`;set(g,'ctail',tl);set(g,'ctuft',tl);
+        if(ev>.2){const r=(t*2.2+i*.3)%1;f+=`<circle cx="${(x+dir*27*s).toFixed(1)}" cy="${(y+12*s).toFixed(1)}" r="${(3+r*9).toFixed(1)}" fill="none" stroke="#ffe08a" stroke-width="1.2" opacity="${((1-r)*ev).toFixed(2)}"/>`;}});
+    }
+    if(kind==='shiv'){
+      const x=58,y=by-112*.6;pl(A,x,y,.6);set(A,'svb',`translate(0 76) scale(1 ${(1+.012*Sn(2*PI*t/4)).toFixed(4)}) translate(0 -76)`);
+      q(A,'svg').forEach(e=>e.setAttribute('stroke-dashoffset',(-t*14).toFixed(1)));set(A,'svsh',`rotate(${(8*Sn(2*PI*t/2.6)).toFixed(1)} 18 14)`);
+      set(A,'svd',`translate(0 -60) rotate(${(ev>0?28*Sn(ek*26)*ev:6*Sn(2*PI*t/3)).toFixed(1)})`);
+      if(ev>0){const dx=x+58*.6,dy=y-38*.6;for(let i=0;i<3;i++){const r=((ek*1.8)+i/3)%1;f+=`<circle cx="${dx}" cy="${dy}" r="${(4+r*26).toFixed(1)}" fill="none" stroke="#bfe6ff" stroke-width="1.4" opacity="${((1-r)*ev).toFixed(2)}"/>`;}
+        f+=`<circle cx="${x}" cy="${y+20}" r="70" fill="url(#dvGlow)" opacity="${(ev*.8).toFixed(2)}"/>`;}
+      pl(B,w-74,by-8,.72);set(B,'ndh',`rotate(${(-10*ev+2*Sn(2*PI*t/5)).toFixed(1)} -20 4)`);set(B,'nde',`rotate(${20+((t%2.7)<.2?25:0)} 9 -6)`);set(B,'ndt',`rotate(${(12*Sn(2*PI*t/2)).toFixed(1)} 30 4)`);
+    }
+    if(kind==='hanuman'){
+      const x=74,y=by-4-108*.6;pl(A,x,y,.6);const cl2=Math.abs(Sn(PI*((t%.6)/.6))),gap=ev>.3?0:cl2*5;
+      set(A,'hsl',`translate(${(-gap).toFixed(1)} 0)`);set(A,'hsr',`translate(${gap.toFixed(1)} 0)`);set(A,'hsh',`translate(0 -12) rotate(${(3*Sn(2*PI*t/1.2)).toFixed(1)}) scale(.82)`);set(A,'hst',`rotate(${(5*Sn(2*PI*t/1.8)).toFixed(1)} 40 86)`);
+      q(A,'hsglint').forEach(e=>e.setAttribute('opacity',(.4+ev*.6).toFixed(2)));
+      if(gap<.6&&ev<.3)f+=`<circle cx="${x}" cy="${(y+46*.6).toFixed(1)}" r="7" fill="#fff3c4" opacity=".6"/>`;
+      if(ev>0){const p=cl(ek/2.6);f+=`<text x="${x}" y="${(y-40-p*70).toFixed(1)}" text-anchor="middle" font-family="'Tiro Devanagari Hindi',serif" font-size="${(22+p*6).toFixed(1)}" fill="#ffd56b" opacity="${(Math.min(1,ek*2)*(1-p)).toFixed(2)}">राम</text><circle cx="${(x-58*.6).toFixed(1)}" cy="${(y+6).toFixed(1)}" r="${30+ev*10}" fill="url(#dvGlow)" opacity="${ev.toFixed(2)}"/>`;}
+      pl(B,w-150,by-10-Math.abs(Sn(PI*t/.7))*12*(1+ev*1.5),.8);set(B,'mkt',`rotate(${(15*Sn(2*PI*t/1.3)).toFixed(1)} 10 10)`);
+      pl(C,w-90,by-10-(ev>0?Math.abs(Sn(PI*t/.55))*14*ev:0),.8,-1);set(C,'mkh',`rotate(${(10*Sn(2*PI*t/2.2)).toFixed(1)} 0 0)`);set(C,'mkt',`rotate(${(20*Sn(2*PI*t/1.7)).toFixed(1)} 10 10)`);
+    }
+    if(kind==='ganesh'){
+      const gg=th==='ganga',x=66,y=(gg?h*.798:by)-104*.6;pl(A,x,y,.6);const fl=(1-.12*Math.abs(Sn(2*PI*t/(ev>0?.5:1.6)))).toFixed(3);
+      set(A,'gnel',`translate(-30 -6) scale(${fl} 1) translate(30 6)`);set(A,'gnel2',`translate(-30 -6) scale(${fl} 1) translate(30 6)`);
+      set(A,'gner',`translate(30 -6) scale(${fl} 1) translate(-30 6)`);set(A,'gner2',`translate(30 -6) scale(${fl} 1) translate(-30 6)`);
+      set(A,'gnt',`rotate(${(4*Sn(2*PI*t/2.4)-ev*28).toFixed(1)} 0 -4)`);set(A,'gnb',`translate(0 66) scale(1 ${(1+.01*Sn(2*PI*t/3)).toFixed(4)}) translate(0 -66)`);
+      if(ev>0)f+=`<circle cx="${(x+52*.6).toFixed(1)}" cy="${(y-1).toFixed(1)}" r="${(18+ev*14).toFixed(1)}" fill="url(#dvGlow)" opacity="${ev.toFixed(2)}"/>`;
+      const cyc=t%6,run=cyc<2?cyc/2:cyc<3.2?1:cyc<5.2?1-(cyc-3.2)/2:0,dir=(cyc<2||cyc>=5.2)?1:-1,x0=gg?10:Math.min(w-80,116),span=gg?52:40,my=gg?h*.836:by-6;
+      const mx=x0+run*span,jump=ev>0?Math.abs(Sn(PI*ek/.45))*16*ev:0,hop=(cyc<2||(cyc>=3.2&&cyc<5.2))?Math.abs(Sn(PI*t*5))*2:0;
+      pl(B,mx,my-jump-hop,.6,dir);set(B,'mst',`rotate(${(10*Sn(2*PI*t*1.5)).toFixed(1)} -14 4)`);
+      if(cyc>=2&&cyc<3.2&&ev<.2)f+=`<circle cx="${(mx+16).toFixed(1)}" cy="${(my-9).toFixed(1)}" r="1.6" fill="#f6b93b" opacity="${(.8*Math.abs(Sn(PI*t*4))).toFixed(2)}"/>`;
+    }
+    fx.innerHTML=f;
+  }
+  let on=false,pend=false;
+  function frame(now){requestAnimationFrame(frame);if(!on)return;
+    const b=document.body.classList,run=document.visibilityState==='visible'&&!b.contains('focus')&&!b.contains('sheeton');if(!run){last=now;return;}
+    if(now-last<33)return;t+=Math.min(.1,(now-last)/1000||.033);last=now;
+    if(pend){const ar=document.getElementById('aarti');if(!ar||!ar.classList.contains('on')){pend=false;evT=t+.25;}}   // aarti wali screen hatne ke baad leela
+    draw();}
+  function apply(){on=want();box.hidden=!on;if(on){build();draw();}else sv.innerHTML='';}
+  addEventListener('resize',()=>{if(on){build();draw();}});
+  requestAnimationFrame(frame);
+  return{apply,mala(){pend=true;}};
+})();
+
 /* ================= wiring ================= */
 document.addEventListener('keydown',e=>{
   {const g=e.target;if(g&&(g.tagName==='INPUT'||g.tagName==='TEXTAREA'||g.tagName==='SELECT'||g.isContentEditable))return;}   // typing in a box must never count or undo jap
@@ -4167,9 +4265,14 @@ Object.assign(T.en,{mJour:'The road ahead',gmT:'Group meter',gmT1:'Group daily a
   wn1:'🕉️ Group meter: a round meter for the whole group, with the next step, 1 crore and dates',wn2:'🛤️ The road ahead: 2 lakh, 3 lakh, 4 lakh… then 1 crore and 14 crore, each with an estimated date',wn3:'📊 Jap meter and "Everyone\'s chart" in the group'});
 Object.assign(T.hi,{mJour:'आगे का सफ़र',gmT:'समूह मीटर',gmT1:'समूह का रोज़ औसत',mT1s2:'रोज़ {n} माला',gmT2:'आज की माला',gmT3:'{n} अभी जप में',gmT4g:'लक्ष्य कब',gmNote:'तारीख़ें इस महीने की समूह की रफ़्तार से हैं।',
   wn1:'🕉️ समूह मीटर: पूरे समूह का गोल मीटर — अगली सीढ़ी, 1 करोड़ और तारीख़ें',wn2:'🛤️ आगे का सफ़र: 2 लाख, 3 लाख, 4 लाख… फिर 1 करोड़ और 14 करोड़ — हर एक की अंदाज़न तारीख़',wn3:'📊 जप मीटर और समूह में "सबका चार्ट"'});
+/* v58 strings */
+Object.assign(T.en,{fxDevL:'Bhagwan in the scene',fxDevS:'Behind the mala, at the edge: Gopal with cows, Shiv ji with Nandi, Hanuman ji with little monkeys, Ganesh ji with Mushak — follows My jyoti',
+  wn1:'🐄 Behind the mala: Gopal ji grazes cows and plays the flute (choose Krishna, bansuri or mor pankh in My jyoti)',wn2:'🔱 Shiv ji with Nandi, 🚩 Hanuman ji with kartal and little monkeys, 🐘 Ganesh ji with Mushak — each has its own moment when a mala completes',wn3:'Settings › Look › Bhagwan in the scene. Background sound buttons now show full names'});
+Object.assign(T.hi,{fxDevL:'भगवान का दृश्य',fxDevS:'माला के पीछे, किनारे पर: गोपाल जी और गायें, शिव जी और नंदी, हनुमान जी और वानर, गणेश जी और मूषक — मेरी ज्योति के हिसाब से',
+  wn1:'🐄 माला के पीछे: गोपाल जी गायें चराते हैं और बाँसुरी बजाते हैं (मेरी ज्योति में कृष्ण, बाँसुरी या मोर पंख चुनें)',wn2:'🔱 शिव जी और नंदी, 🚩 हनुमान जी करताल और वानरों के साथ, 🐘 गणेश जी और मूषक — माला पूरी होने पर हर एक की अपनी लीला',wn3:'Settings › रूप › भगवान का दृश्य। पृष्ठभूमि ध्वनि के बटन अब पूरे नाम के साथ'});
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='57';
+const WN='58';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=true;$('#wnBox').hidden=false;};
