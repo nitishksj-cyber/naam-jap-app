@@ -361,6 +361,13 @@ body.sz3 .sheet,body.sz3 .wcard{zoom:1.2}
 .podium .blk b{font:600 24px/1 'Cormorant Garamond',serif}
 .podium .blk small{font-size:12px;font-weight:600}
 .podium .p1 .blk{background:linear-gradient(#ffd36b,#e09a2a)}
+.apwait{text-align:center;border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin:10px 0 6px;background:var(--card)}
+.apwait .apic{font-size:38px;line-height:1}.apwait b{display:block;font-size:17px;margin:6px 0 2px;color:var(--mantra)}.apwait p{margin:0 0 10px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.apbadge{display:inline-block;margin-left:6px;background:#e8483b;color:#fff;border-radius:99px;font-size:11px;padding:0 7px;letter-spacing:0;vertical-align:middle}
+.apreq{border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:var(--card)}
+.aptop{display:flex;align-items:center;gap:10px}.aptop .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(242,184,75,.16);color:var(--gold);font-weight:600}.aptop .who small{display:block;color:var(--muted);font-size:12px}
+.apbtns{display:flex;gap:8px;margin-top:9px}.apbtns .btn{flex:1;padding:8px 6px;font-size:14.5px}
+.apsw{border:1px solid rgba(242,184,75,.4);border-radius:14px;padding:10px 12px!important;background:rgba(242,184,75,.07)}
 .dupbox{background:rgba(255,138,31,.12);border:1px solid rgba(255,160,70,.45);border-radius:14px;padding:10px 12px;margin-top:12px}
 .dupbox p{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:var(--ink)}
 .mrow.dup{background:rgba(255,138,31,.1);border-radius:10px}
@@ -2374,6 +2381,17 @@ async function firebaseBackend(cfg){
     async addPrayer(code,data){await F.addDoc(F.collection(db,'groups',code,'prayers'),{...data,uid,count:0,by:{},at:F.serverTimestamp()});},
     async incPrayer(code,id){await F.updateDoc(F.doc(db,'groups',code,'prayers',id),{count:F.increment(1),['by.'+uid]:F.increment(1)});},
     async delPrayer(code,id){await F.deleteDoc(F.doc(db,'groups',code,'prayers',id));},
+    /* v63: manzoori se judna */
+    async requestJoin(code,name){await F.setDoc(F.doc(db,'groups',code,'reqs',uid),{name,at:F.serverTimestamp()});},
+    async cancelReq(code){await F.deleteDoc(F.doc(db,'groups',code,'reqs',uid));},
+    watchReqs(code,cb,onE){return F.onSnapshot(F.collection(db,'groups',code,'reqs'),qs=>cb(qs.docs.map(d=>{const x=d.data({serverTimestamps:'estimate'});return{...x,id:d.id,atMs:x.at&&x.at.toMillis?x.at.toMillis():Date.now()};})),onE||(()=>{}));},
+    watchMyReq(code,cb){const u1=F.onSnapshot(F.doc(db,'groups',code),s=>cb('g',s.exists()?s.data():null),()=>{});
+      const u2=F.onSnapshot(F.doc(db,'groups',code,'reqs',uid),s=>cb('r',s.exists()),()=>{});return()=>{u1();u2();};},
+    async approve(code,id){await F.updateDoc(F.doc(db,'groups',code),{['ok.'+id]:true});try{await F.deleteDoc(F.doc(db,'groups',code,'reqs',id));}catch(e){}},
+    async reject(code,id){await F.deleteDoc(F.doc(db,'groups',code,'reqs',id));},
+    async block(code,id,name){await F.updateDoc(F.doc(db,'groups',code),{['ban.'+id]:{n:String(name||'—').slice(0,30),at:Date.now()},['ok.'+id]:F.deleteField()});try{await F.deleteDoc(F.doc(db,'groups',code,'reqs',id));}catch(e){}},
+    async unblock(code,id){await F.updateDoc(F.doc(db,'groups',code),{['ban.'+id]:F.deleteField()});},
+    async setAppr(code,on,ids){const d={appr:!!on};if(on)ids.forEach(id=>{d['ok.'+id]=true;});await F.updateDoc(F.doc(db,'groups',code),d);},
     watchPrayers(code,cb,onE){return F.onSnapshot(F.query(F.collection(db,'groups',code,'prayers'),F.orderBy('at','desc'),F.limit(30)),
       qs=>cb(qs.docs.map(d=>({...d.data({serverTimestamps:'estimate'}),id:d.id}))),onE);},
     watchMsgs(code,cb,onE){
@@ -2387,7 +2405,9 @@ async function firebaseBackend(cfg){
   };
 }
 function mockBackend(){   // ?demo=1 : sample members so the group screens can be tried without Firebase
-  const uid='me',groups={},members={},subs=[],msgs={},msubs=[];
+  const uid='me',groups={},members={},subs=[],msgs={},msubs=[],reqs={},rsubs=[];
+  const remit=code=>rsubs.filter(x=>x.code===code).forEach(x=>{if(x.me){x.cb('g',groups[code]||null);x.cb('r',!!(reqs[code]||{})[uid]);}
+    else x.cb(Object.entries(reqs[code]||{}).filter(([id])=>id!==uid).map(([id,r])=>({...r,id})));});
   const memit=code=>msubs.filter(x=>x.code===code).forEach(x=>x.cb((msgs[code]||[]).slice(-40)));
   const prs={},psubs=[],pemit=code=>psubs.filter(x=>x.code===code).forEach(x=>x.cb((prs[code]||[]).map(p=>({...p,by:{...p.by}}))));
   const names=['Sita Devi','Ramesh','Gopal ji','Anita','Meera'];
@@ -2398,7 +2418,8 @@ function mockBackend(){   // ?demo=1 : sample members so the group screens can b
   setInterval(()=>{for(const code in msgs){if(Math.random()<.6)continue;const i=Math.floor(Math.random()*names.length);
     msgs[code].push({id:'m'+Date.now(),uid:'u'+i,name:names[i],kind:'bless',b:['pranam','flower','jaiho','radhe'][Math.floor(Math.random()*4)],atMs:Date.now()});memit(code);}},9000);
   return{uid,
-    async getGroup(code){return groups[code]||(code==='RADHE-1008'?(groups[code]={name:'सत्संग मंडल',goal:100000,code,createdBy:uid},seed(code),groups[code]):null);},
+    async getGroup(code){return groups[code]||(code==='RADHE-1008'?(groups[code]={name:'सत्संग मंडल',goal:100000,code,createdBy:uid},seed(code),groups[code])
+      :code==='SHIV-2024'?(groups[code]={name:'शिव परिवार',goal:51000,code,createdBy:'u1',appr:true,ok:{}},seed(code),groups[code]):null);},
     async createGroup(code,data){groups[code]={...data,code,createdBy:uid};seed(code);},
     async updateGroup(code,data){Object.assign(groups[code],data);emit(code);},
     async getMember(code){return (members[code]||{})[uid]||null;},
@@ -2411,11 +2432,21 @@ function mockBackend(){   // ?demo=1 : sample members so the group screens can b
     async addPrayer(code,data){(prs[code]=prs[code]||[]).unshift({...data,uid,id:'p'+Date.now(),count:0,by:{}});pemit(code);},
     async incPrayer(code,id){const x=(prs[code]||[]).find(p=>p.id===id);if(x){x.count++;x.by[uid]=(+x.by[uid]||0)+1;pemit(code);}},
     async delPrayer(code,id){prs[code]=(prs[code]||[]).filter(p=>p.id!==id);pemit(code);},
+    async requestJoin(code,name){(reqs[code]=reqs[code]||{})[uid]={name,atMs:Date.now()};remit(code);},
+    async cancelReq(code){if(reqs[code])delete reqs[code][uid];remit(code);},
+    watchReqs(code,cb){const x={code,cb};rsubs.push(x);setTimeout(()=>remit(code),80);return()=>{rsubs.splice(rsubs.indexOf(x),1);};},
+    watchMyReq(code,cb){const x={code,cb:(k,v)=>cb(k,v),me:true};rsubs.push(x);setTimeout(()=>remit(code),80);return()=>{rsubs.splice(rsubs.indexOf(x),1);};},
+    async approve(code,id){const g=groups[code];g.ok={...(g.ok||{}),[id]:true};if(reqs[code]){const r=reqs[code][id];delete reqs[code][id];
+      if(r&&id!==uid)(members[code]=members[code]||{})[id]={name:r.name,today:0,malas:0,day:dkey(),total:0,streak:0,lastMs:Date.now()};}emit(code);remit(code);},
+    async reject(code,id){if(reqs[code])delete reqs[code][id];remit(code);},
+    async block(code,id,name){const g=groups[code];g.ban={...(g.ban||{}),[id]:{n:name||'—',at:Date.now()}};if(g.ok)delete g.ok[id];if(reqs[code])delete reqs[code][id];emit(code);remit(code);},
+    async unblock(code,id){const g=groups[code];if(g.ban)delete g.ban[id];emit(code);},
+    async setAppr(code,on,ids){const g=groups[code];g.appr=!!on;if(on){g.ok=g.ok||{};ids.forEach(id=>g.ok[id]=true);}emit(code);},
     watchPrayers(code,cb){const x={code,cb};psubs.push(x);setTimeout(()=>pemit(code),70);return()=>{psubs.splice(psubs.indexOf(x),1);};},
     watchMsgs(code,cb){const x={code,cb};msubs.push(x);setTimeout(()=>memit(code),60);return()=>{msubs.splice(msubs.indexOf(x),1);};},
     watch(code,onG,onM){const x={code,onG,onM};subs.push(x);setTimeout(()=>emit(code),50);return()=>{subs.splice(subs.indexOf(x),1);};}
   };
-  function seed(code){members[code]=members[code]||{};names.forEach((n,i)=>{const td=200+i*317;
+  function seed(code){if(code==='RADHE-1008'&&!reqs[code])reqs[code]={r1:{name:'रमेश',atMs:Date.now()-60e3},r2:{name:'Sonal jii',atMs:Date.now()-300e3}};members[code]=members[code]||{};names.forEach((n,i)=>{const td=200+i*317;
     members[code]['u'+i]={name:n,today:td,malas:Math.floor(td/108),day:dkey(),total:td*7+i*911,streak:3+i,lastMs:i<2?Date.now():Date.now()-3600e3,
       wkKey:weekKey(),wkB:td*5+i*300,wkM:Math.floor((td*5+i*300)/108),moKey:monthKey(),moB:td*18+i*900,moM:Math.floor((td*18+i*900)/108),pace:[260,410,95,520,340][i],sanyam:i===1||i===3,sym:['kalash','pital','shankh','kamal','tulsi'][i],streak:[9,2,12,4,1][i]};});
     members[code].old1={name:'Anita',today:0,malas:0,day:'2026-11-20',total:3240,streak:0,lastMs:Date.now()-20*864e5};
@@ -2479,7 +2510,8 @@ async function gPush(){
   if(!S.gCode||!gDirty||!GB)return;gDirty=false;const td=today();
   const gp=part(td,'g'),j=gJap;gJap=false;try{await GB.setMember(S.gCode,{name:S.gName||'—',today:gp.b,malas:gp.m,day:dkey(),total:S.gTotal||0,streak:streak(),...periodRow(),...(S.push?{push:S.push}:{}),...(j?{jl:'now'}:{})});}
   catch(e){gDirty=true;if(j)gJap=true;}
-  for(const c in (S.gOther||{})){try{await GB.setMember(c,{name:S.gName||'—',today:gp.b,malas:gp.m,day:dkey(),total:+S.gOther[c].t||0,streak:streak(),...periodRow(),...(S.push?{push:S.push}:{}),...(j?{jl:'now'}:{})});}catch(e){gDirty=true;}}
+  for(const c in (S.gOther||{})){try{await GB.setMember(c,{name:S.gName||'—',today:gp.b,malas:gp.m,day:dkey(),total:+S.gOther[c].t||0,streak:streak(),...periodRow(),...(S.push?{push:S.push}:{}),...(j?{jl:'now'}:{})});}
+    catch(e){gDirty=true;try{const g=await GB.getGroup(c);if(g&&g.ban&&g.ban[GB.uid]){delete S.gOther[c];save();toast(t('apKickT'),t('apKickS',{g:g.name||c}),5000);}}catch(e2){}}}
 }
 /* v52: kai samooh — jap sab samoohon mein judta hai; ek samay ek samooh dikhta hai */
 let gAdding=false;
@@ -2492,14 +2524,34 @@ function gSwitchRow(B){const row=el('div','gsw'),all=[S.gCode,...Object.keys(S.g
   L.forEach(([c,n])=>{const b=el('button',c===S.gCode&&!gAdding?'on':'',n);b.onclick=()=>gSwitch(c);row.append(b);});
   const ad=el('button',gAdding?'on':'',t('gAdd'));ad.onclick=()=>{gAdding=true;renderGroup();};row.append(ad);B.append(row);
   if(L.length>1)B.append(el('p','note',t('gAllNote')));}
-function gUnwatch(){if(gUnsub){gUnsub();gUnsub=null;}if(gMsgUnsub){gMsgUnsub();gMsgUnsub=null;}if(gPrUnsub){gPrUnsub();gPrUnsub=null;}}
+let gReqs=[],gReqUnsub=null,gReqCode=null,gReqSeen=0;
+function agoTxt(ms){const m=Math.max(0,Math.round((Date.now()-(+ms||Date.now()))/60000));return m<1?t('apNow'):m<60?t('apMin',{n:m}):m<1440?t('apHr',{n:Math.round(m/60)}):t('apDay',{n:Math.round(m/1440)});}
+function gReqWatch(){if(!GB||!GB.watchReqs||!gGroup||gGroup.createdBy!==GB.uid||gReqUnsub)return;gReqCode=S.gCode;
+  gReqUnsub=GB.watchReqs(S.gCode,rs=>{rs.sort((a,b)=>(b.atMs||0)-(a.atMs||0));const nw=rs.filter(r=>(r.atMs||0)>gReqSeen);
+    if(gReqs.length<rs.length&&nw.length&&document.visibilityState==='visible')toast(t('apNewT',{n:nw[0].name||''}),t('apNewS'),4200);
+    gReqSeen=Math.max(gReqSeen,...rs.map(r=>r.atMs||0));gReqs=rs;gLiveSoon();updateBadge();});}
+function gKicked(name){   // v63: samooh banane wale ne hata diya
+  gUnwatch();{const nx=Object.keys(S.gOther||{})[0];if(nx)gLoad(nx);else{S.gCode=null;S.gTotal=0;S.gPrayer=null;}}
+  gGroup=null;gMembers=[];gMsgs=[];gPrayers=[];gTab='members';gStatus='idle';save();renderStrip();renderGroup();updateBadge();updateUI();if(S.gCode)gWatch();
+  toast(t('apKickT'),t('apKickS',{g:name||''}),5000);}
+const reqW={};
+function reqStop(c){if(reqW[c]){try{reqW[c].u&&reqW[c].u();}catch(e){}delete reqW[c];}}
+function reqWatch(c){if(reqW[c]||!(S.gReq||{})[c])return;reqW[c]={seen:false};
+  backend().then(b=>{if(!b||!b.watchMyReq||!reqW[c]||reqW[c].u)return;
+    reqW[c].u=b.watchMyReq(c,(k,v)=>{const R=reqW[c];if(!R||!(S.gReq||{})[c])return;
+      if(k==='g'&&v){if(v.ban&&v.ban[b.uid]){reqStop(c);delete S.gReq[c];save();renderGroup();toast(t('apNoT'),t('apNoS'),4500);return;}
+        if(v.ok&&v.ok[b.uid]){reqStop(c);delete S.gReq[c];save();toast(t('apYesT'),t('apYesS',{g:v.name||c}),4500);enterGroup(c,v,0).catch(()=>{});return;}}
+      if(k==='r'){if(v)R.seen=true;else if(R.seen){setTimeout(()=>{if(reqW[c]&&(S.gReq||{})[c]){reqStop(c);delete S.gReq[c];save();renderGroup();toast(t('apNoT'),t('apNoS'),4500);}},2500);}}});
+  }).catch(()=>{delete reqW[c];});}
+setTimeout(()=>{for(const c in (S.gReq||{}))reqWatch(c);},2500);
+function gUnwatch(){if(gReqUnsub){gReqUnsub();gReqUnsub=null;gReqs=[];}if(gUnsub){gUnsub();gUnsub=null;}if(gMsgUnsub){gMsgUnsub();gMsgUnsub=null;}if(gPrUnsub){gPrUnsub();gPrUnsub=null;}}
 let gPrayers=[],gPrUnsub=null;
 let gMsgs=[],gMsgUnsub=null,gTab='members',lastSend=0;
 async function gWatch(){
   if(!S.gCode||gUnsub||document.visibilityState==='hidden')return;
   try{const b=await backend();if(!b||gUnsub||!S.gCode)return;
     const code=S.gCode;
-    gUnsub=b.watch(code,g=>{const first=!gGroup;gGroup=g;gStatus='in';renderStrip();gLiveSoon();
+    gUnsub=b.watch(code,g=>{if(g&&g.ban&&g.ban[b.uid]&&S.gCode===code){gKicked(g.name);return;}const first=!gGroup;gGroup=g;gStatus='in';renderStrip();gLiveSoon();gReqWatch();
       if(first&&$('#shGroup').classList.contains('open'))renderGroup();},
       ms=>{const before=groupTotal();gMembers=ms;gStatus='in';renderStrip();gLiveSoon();checkGoal(before);},
       ()=>{gStatus='error';gUnwatch();renderStrip();});
@@ -2600,6 +2652,10 @@ function renderGroup(){
     return;
   }
   // not in a group yet (or adding one more): name, join, create
+  for(const c in (S.gReq||{})){const q=S.gReq[c],w=el('div','apwait');
+    w.append(el('div','apic','🙏'),el('b',null,t('apWaitT',{g:q.gn||c})),el('p',null,t('apWaitS')));
+    const cx=el('button','btn',t('apCancel'));cx.onclick=async()=>{cx.disabled=true;try{const b=await backend();await b.cancelReq(c);}catch(e){}reqStop(c);delete S.gReq[c];save();renderGroup();};
+    w.append(cx);B.append(w);reqWatch(c);}
   B.append(el('h3',null,t('yourName')));
   const nm=el('input','field');nm.maxLength=30;nm.placeholder=t('namePh');nm.value=S.gName||'';nm.id='gNameIn';B.append(nm);
   B.append(el('h3',null,t('joinT')));
@@ -2618,6 +2674,11 @@ function renderGroup(){
   const busyBtn=(b,on)=>{b.disabled=on;};
   jb.onclick=async()=>{er.textContent='';if(!needName())return;const code=normCode(ci.value);if(!code){ci.focus();return;}if(code===S.gCode||(S.gOther||{})[code]){gSwitch(code);return;}
     busyBtn(jb,true);try{const b=await backend();const g=await b.getGroup(code);if(!g){er.textContent=t('noSuch');return;}
+      if(g.ban&&g.ban[b.uid]){er.textContent=t('apBanned');return;}
+      if(g.appr===true&&g.createdBy!==b.uid&&!(g.ok&&g.ok[b.uid])){   // v63: manzoori chahiye
+        if(!b.requestJoin){er.textContent=t('gOffline');return;}
+        await b.requestJoin(code,S.gName||'—');S.gReq=S.gReq||{};S.gReq[code]={gn:g.name||code,at:Date.now()};save();reqWatch(code);
+        toast(t('apSentT'),t('apSentS'),4000);renderGroup();return;}
       const mine=await b.getMember(code);await enterGroup(code,g,mine?(+mine.total||0):0);}
     catch(e){er.textContent=t('gOffline');}finally{busyBtn(jb,false);}};
   cb.onclick=async()=>{er.textContent='';if(!needName())return;const name=gn.value.trim().slice(0,40);if(!name){er.textContent=t('needGName');gn.focus();return;}
@@ -2646,12 +2707,25 @@ function dupIds(){
   return out;
 }
 async function removeMember(m,isDup){
-  try{if(isDup&&(+m.total||0)>0)await GB.addCarry(S.gCode,+m.total||0);await GB.removeMember(S.gCode,m.id);return true;}
+  try{if(isDup&&(+m.total||0)>0)await GB.addCarry(S.gCode,+m.total||0);
+    if(!isDup&&GB.block)await GB.block(S.gCode,m.id,m.name);   // v63: hataya hua wapas code daal kar nahi aa sakta
+    await GB.removeMember(S.gCode,m.id);return true;}
   catch(e){toast(t('rmFail'),'',2400);return false;}
 }
 function gLive(){
   const A0=$('#gLiveArea');if(!A0||!gGroup)return;const A=document.createElement('div');
   const tot=groupTotal(),goal=+gGroup.goal||0,me=GB&&GB.uid,creator=GB&&gGroup.createdBy===GB.uid;
+  if(creator&&gReqs.length){   // v63: judne ke anurodh
+    const h=el('h3',null,t('apReqs'));h.append(el('span','apbadge',String(gReqs.length)));A.append(h);
+    gReqs.forEach(r=>{const c=el('div','apreq'),top=el('div','aptop');
+      top.append(el('div','av',((r.name||'?').trim()[0]||'?').toUpperCase()));const w=el('div','who');w.append(el('div',null,r.name||'—'),el('small',null,agoTxt(r.atMs)));top.append(w);c.append(top);
+      const bt=el('div','apbtns'),ok=el('button','btn gold',t('apOk')),no=el('button','btn',t('apNo')),bl=el('button','btn danger',t('apBlock'));
+      ok.onclick=async()=>{ok.disabled=true;try{await GB.approve(S.gCode,r.id);toast(t('apOkT',{n:r.name||''}),'',2200);}catch(e){ok.disabled=false;toast(t('rmFail'),'',2200);}};
+      no.onclick=async()=>{no.disabled=true;try{await GB.reject(S.gCode,r.id);}catch(e){no.disabled=false;}};
+      let armed=false;bl.onclick=async()=>{if(!armed){armed=true;bl.textContent=t('rmConfirm');setTimeout(()=>{armed=false;bl.textContent=t('apBlock');},3000);return;}
+        bl.disabled=true;try{await GB.block(S.gCode,r.id,r.name);}catch(e){bl.disabled=false;}};
+      bt.append(ok,no,bl);c.append(bt);A.append(c);});
+    A.append(el('p','note',t('apBlockNote')));}
   A.append(gMeter());
   const sm=el('div','gsum');
   [[fmt(groupToday()),t('gToday')],[members().length,t('gMembers')],[members().filter(isLive).length,t('gLive')]].forEach(([a,b])=>{
@@ -2687,6 +2761,18 @@ function gLive(){
     A.append(r);});
   const sh=el('button','btn wa',t('shareWA'));sh.style.cssText='width:100%;margin-top:14px';sh.onclick=()=>shareGroupCard(gPeriod);A.append(sh);
   if(creator)A.append(el('p','note',t('rmOnly')));
+  if(creator&&GB.setAppr){   // v63: samooh ki suraksha
+    A.append(el('h3',null,t('apSec')));
+    const lb=el('label','row apsw'),sp=el('span');sp.append(el('span',null,t('apOnL')),el('small',null,t('apOnS')));
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=gGroup.appr===true;const sw=el('i','sw');lb.append(sp,cb,sw);
+    cb.onchange=async()=>{cb.disabled=true;try{await GB.setAppr(S.gCode,cb.checked,members().map(m=>m.id).concat(me?[me]:[]));toast(t(cb.checked?'apOnT':'apOffT'),cb.checked?t('apOnTS'):'',3200);}
+      catch(e){cb.checked=!cb.checked;toast(t('rmFail'),'',2400);}cb.disabled=false;};
+    A.append(lb);
+    const bans=Object.entries(gGroup.ban||{});
+    if(bans.length){A.append(el('h3',null,t('apBanned2')));
+      bans.sort((a,b)=>((b[1]||{}).at||0)-((a[1]||{}).at||0)).forEach(([id,x])=>{const r=el('div','mrow');r.append(el('div','av',(((x||{}).n||'?').trim()[0]||'?').toUpperCase()));
+        const w=el('div','who');w.append(el('div',null,(x||{}).n||'—'),el('small',null,t('apBanWhen',{w:agoTxt((x||{}).at)})));r.append(w);
+        const ub=el('button','rm',t('apUnblock'));ub.onclick=async()=>{ub.disabled=true;try{await GB.unblock(S.gCode,id);}catch(e){ub.disabled=false;}};r.append(ub);A.append(r);});}}
   const nm=h=>h.replace(/j\d+/g,'');if(nm(A.innerHTML)!==nm(A0.innerHTML))A0.replaceChildren(...A.childNodes);   // same picture: leave the screen alone
 }
 // live updates arrive often while people chant; redraw at most every 2 s and never mid-scroll
@@ -2700,7 +2786,7 @@ function postEvent(data,id){if(!S.gCode||!GB||!GB.sendMsg)return;GB.sendMsg(S.gC
 function unread(){const me=GB&&GB.uid;return gMsgs.filter(m=>m.atMs>(S.gSeen||0)&&m.uid!==me).length;}
 function updateBadge(){
   const n=unread(),b=$('#chatBadge');if(b){b.textContent=n?(n>9?'9+':String(n)):'';b.style.display=n?'':'none';}
-  $('#bGroup').classList.toggle('has',n>0);
+  $('#bGroup').classList.toggle('has',n>0||(typeof gReqs!=='undefined'&&gReqs.length>0));
 }
 function chatOpen(){return $('#shGroup').classList.contains('open')&&gTab==='chat'&&S.gCode;}
 function onMsgs(){
@@ -4388,9 +4474,26 @@ Object.assign(T.en,{fxManS:'Silky spirit — a tiny being of light with three fl
   wn1:'✨ The symbol of the mind is now a silky spirit — a golden halo, three flowing tails, twinkling stars and sparks',wn2:'The further your mala goes, the calmer it becomes; a new mala, and it is a little restless again',wn3:'Pick blue, changing or golden, and small, medium or large (Settings › Look › Symbol of the mind)'});
 Object.assign(T.hi,{fxManS:'रेशमी आत्मा — रोशनी की नन्ही आकृति, तीन लहराती पूँछें और प्रभामंडल: जप न हो तो भटकती है, मनका चलाते ही पास आती है, और माला आगे बढ़ते-बढ़ते शांत होती जाती है',mnSzT:'आकार',mnColT:'रंग',mnCB:'💙 नीला',mnCR:'🌈 बदलता',mnCG:'💛 सुनहरा',mnHintT:'✨ ये आपका मन है',mnHintS:'जप रुके तो भटकता है। मनका चलाएँ तो पास आता है — माला जितनी आगे, मन उतना शांत।',
   wn1:'✨ मन का प्रतीक अब रेशमी आत्मा — सुनहरा प्रभामंडल, तीन लहराती पूँछें, चमकते तारे और दाने',wn2:'माला जितनी आगे बढ़ती है, मन उतना शांत; नई माला पर फिर थोड़ा चंचल',wn3:'रंग चुनें: नीला, बदलता या सुनहरा · आकार: छोटा, मध्यम, बड़ा (Settings › रूप › मन का प्रतीक)'});
+/* v63 strings */
+Object.assign(T.en,{apBanned:'You were removed from this group. Please talk to the person who made it.',apSentT:'🙏 Request sent',apSentS:'You will join as soon as the group maker approves.',
+  apWaitT:'Waiting to join “{g}”',apWaitS:'Request sent — you will join automatically once it is approved. Your jap keeps counting on this phone.',apCancel:'Withdraw request',
+  apReqs:'Requests to join',apOk:'✓ Add',apNo:'✕ No',apBlock:'🚫 Block',apOkT:'{n} has joined 🙏',apBlockNote:'“Block” stops that phone from asking again. Removed members are blocked automatically.',
+  apSec:'Group safety',apOnL:'🔐 Join only with my approval',apOnS:'Even with the code, nobody can join until you approve. Everyone already in stays in.',apOnT:'🔐 Approval is on',apOnTS:'New people will now send a request first.',apOffT:'Approval is off — anyone with the code can join',
+  apBanned2:'Blocked',apBanWhen:'removed · {w}',apUnblock:'Unblock',apNow:'just now',apMin:'{n} min ago',apHr:'{n} hr ago',apDay:'{n} days ago',
+  apNewT:'🙏 {n} wants to join',apNewS:'Open the group to add them.',apKickT:'You are no longer in the group',apKickS:'“{g}” — the group maker removed you.',
+  apNoT:'Request not accepted',apNoS:'You can talk to the group maker.',apYesT:'🎉 Request approved!',apYesS:'Welcome to “{g}” 🙏',
+  wn1:'🔐 Group safety: turn on “Join only with my approval” — nobody joins without your yes',wn2:'Removed members are blocked and can no longer come back with the code',wn3:'✨ Silky spirit stays with you, calmer as your mala goes on'});
+Object.assign(T.hi,{apBanned:'आपको इस समूह से हटाया गया है। समूह बनाने वाले से बात करें।',apSentT:'🙏 अनुरोध भेज दिया गया',apSentS:'समूह बनाने वाले की मंज़ूरी मिलते ही आप जुड़ जाएँगे।',
+  apWaitT:'“{g}” में जुड़ने का इंतज़ार',apWaitS:'अनुरोध भेज दिया गया — मंज़ूरी मिलते ही आप अपने-आप जुड़ जाएँगे। तब तक आपका जप इसी फ़ोन में गिनता रहेगा।',apCancel:'अनुरोध वापस लें',
+  apReqs:'जुड़ने के अनुरोध',apOk:'✓ जोड़ें',apNo:'✕ नहीं',apBlock:'🚫 रोकें',apOkT:'{n} जुड़ गए 🙏',apBlockNote:'“रोकें” = उस फ़ोन से दोबारा अनुरोध भी नहीं आएगा। “हटाएँ” किए सदस्य अपने-आप रोके जाते हैं।',
+  apSec:'समूह की सुरक्षा',apOnL:'🔐 मंज़ूरी से ही जुड़ें',apOnS:'कोड जानने वाला भी बिना आपकी मंज़ूरी के नहीं जुड़ पाएगा। अभी के सब सदस्य जुड़े रहेंगे।',apOnT:'🔐 मंज़ूरी चालू',apOnTS:'अब नए लोग पहले अनुरोध भेजेंगे।',apOffT:'मंज़ूरी बंद — कोड वाला कोई भी जुड़ सकता है',
+  apBanned2:'रोके गए',apBanWhen:'हटाया गया · {w}',apUnblock:'छोड़ें',apNow:'अभी-अभी',apMin:'{n} मिनट पहले',apHr:'{n} घंटे पहले',apDay:'{n} दिन पहले',
+  apNewT:'🙏 {n} जुड़ना चाहते हैं',apNewS:'जोड़ने के लिए समूह खोलें।',apKickT:'आप अब समूह में नहीं हैं',apKickS:'“{g}” — समूह बनाने वाले ने हटा दिया है।',
+  apNoT:'अनुरोध स्वीकार नहीं हुआ',apNoS:'आप समूह बनाने वाले से बात कर सकते हैं।',apYesT:'🎉 अनुरोध मंज़ूर!',apYesS:'“{g}” में स्वागत है 🙏',
+  wn1:'🔐 समूह की सुरक्षा: “मंज़ूरी से ही जुड़ें” चालू करें — आपकी हाँ के बिना कोई नहीं जुड़ेगा',wn2:'हटाए गए सदस्य रोक दिए जाते हैं — कोड डालकर वापस नहीं आ सकते',wn3:'✨ रेशमी आत्मा साथ है — माला आगे, मन शांत'});
 applyTheme();applyLook();renderSound();applyLang();resize();
 /* one-time "what's new" card */
-const WN='62';
+const WN='63';
 function wnBar(){$('#wnPill').classList.toggle('unseen',S.wn!==WN);}
 function wnClose(){S.wn=WN;save();$('#wnBox').hidden=true;wnBar();}
 $('#wnPill').onclick=()=>{$('#wnGo').hidden=true;$('#wnBox').hidden=false;};
